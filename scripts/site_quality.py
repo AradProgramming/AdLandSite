@@ -186,9 +186,9 @@ def main() -> int:
         card_count = len(re.findall(r'<article class="app\b', home))
         if card_count != len(apps):
             errors.append(f"Homepage product cards ({card_count}) do not match app-manifest entries ({len(apps)}).")
-        if 'id="alProductTotal">15</b> PRODUCTS' not in home:
+        if 'id="alProductTotal">16</b> PRODUCTS' not in home:
             errors.append("Homepage hero product total is stale.")
-        if "13 DESKTOP · 1 WEB · 1 CROSS-PLATFORM" not in home:
+        if "13 DESKTOP · 1 WEB · 1 CROSS-PLATFORM · 1 ANDROID" not in home:
             errors.append("Homepage platform breakdown is stale.")
         if "const filters=[...qsa('.productFilter')" in home:
             errors.append("Legacy inline filters conflict with the unified catalogue controller.")
