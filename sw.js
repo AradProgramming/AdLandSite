@@ -4,11 +4,13 @@ const CACHE_NAME='adland-studio-shell-v2';
 const BASE='/AdLandSite/';
 const SHELL=[
   BASE,BASE+'index.html',BASE+'404.html',BASE+'manifest.json',
-  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'learning/',
+  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'promo/',
+  BASE+'learning/app-inventor/',BASE+'learning/html-css/',BASE+'learning/python/',BASE+'learning/scratch/',BASE+'learning/tkinter/',
   BASE+'assets/adland-system.css',BASE+'assets/adland-system.js',BASE+'assets/adland-ui.css',
   BASE+'assets/adland-studio-3d.css',BASE+'assets/adland-studio-3d.js',
   BASE+'assets/adland-ecosystem.js',BASE+'assets/adland-language.js',BASE+'assets/adland-face2face.js',
   BASE+'assets/adland-universal-glass.css',BASE+'assets/adland-universal-motion.js',
+  BASE+'assets/learning.css',BASE+'assets/learning-site.js',BASE+'app-manifest.json',BASE+'sitemap.xml',
   BASE+'assets/logo/adland-logo.svg',BASE+'assets/logo/adland-logo-transparent.svg',
   BASE+'assets/icons/projects/KeepKit_icon.svg'
 ];
