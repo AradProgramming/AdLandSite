@@ -44,6 +44,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.
 
 <link rel="stylesheet" href="../assets/adland-universal-glass.css?v=20261110">
 <script defer src="../assets/adland-universal-motion.js?v=20261110"></script>
+<link rel="stylesheet" href="../assets/adland-signature.css?v=20261202-brand1">
 </head>
 <body>
 <header class="top">
@@ -88,36 +89,36 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.
     <div class="panel active" id="panel-prompt">
       <div class="note">Prompt Architect فعلاً local است و برایت prompt ساختاریافته می‌سازد. در معماری محصول، لایه AI بعداً می‌تواند از همین ورودی امن و تمیز استفاده کند.</div>
       <div class="two">
-        <div class="field"><label>چه چیزی می‌خواهی بسازی؟</label><textarea id="promptGoal" data-fa-placeholder="مثلاً: یک داشبورد ساده برای مدیریت کتاب‌ها" data-en-placeholder="e.g. a simple dashboard for managing a library" placeholder="مثلاً: یک داشبورد ساده برای مدیریت کتاب‌ها"></textarea></div>
-        <div class="field"><label>جزئیات مهم</label><textarea id="promptDetails" data-fa-placeholder="کاربر، سبک، امکانات، محدودیت‌ها و خروجی موردنظر..." data-en-placeholder="Audience, style, features, constraints and desired output..." placeholder="کاربر، سبک، امکانات، محدودیت‌ها و خروجی موردنظر..."></textarea></div>
+        <div class="field"><label>چه چیزی می‌خواهی بسازی؟</label><textarea id="promptGoal" data-fa-placeholder="مثلاً: یک داشبورد ساده برای مدیریت کتاب‌ها" data-en-placeholder="e.g. a simple dashboard for managing a library" placeholder="مثلاً: یک داشبورد ساده برای مدیریت کتاب‌ها" aria-label="Prompt purpose"></textarea></div>
+        <div class="field"><label>جزئیات مهم</label><textarea id="promptDetails" data-fa-placeholder="کاربر، سبک، امکانات، محدودیت‌ها و خروجی موردنظر..." data-en-placeholder="Audience, style, features, constraints and desired output..." placeholder="کاربر، سبک، امکانات، محدودیت‌ها و خروجی موردنظر..." aria-label="Additional prompt details"></textarea></div>
       </div>
       <div class="row"><button class="btn primary" id="buildPrompt">BUILD PROMPT</button><button class="btn" id="copyPrompt">COPY</button></div>
       <div class="out" id="promptOut">Prompt شما اینجا ساخته می‌شود…</div>
     </div>
 
     <div class="panel" id="panel-json">
-      <div class="field"><label>JSON</label><textarea id="jsonInput" data-fa-placeholder='{"name":"Ethan","version":3,"ready":true}' data-en-placeholder='{"name":"Ethan","version":3,"ready":true}' placeholder='{"name":"Ethan","version":3,"ready":true}'></textarea></div>
+      <div class="field"><label>JSON</label><textarea id="jsonInput" data-fa-placeholder='{"name":"Ethan","version":3,"ready":true}' data-en-placeholder='{"name":"Ethan","version":3,"ready":true}' placeholder='{"name":"Ethan","version":3,"ready":true}' aria-label="JSON input"></textarea></div>
       <div class="row"><button class="btn primary" id="formatJson">FORMAT</button><button class="btn" id="minifyJson">MINIFY</button><button class="btn" id="copyJson">COPY</button></div>
       <div class="out" id="jsonOut">نتیجه…</div>
     </div>
 
     <div class="panel" id="panel-text">
-      <div class="field"><label>TEXT</label><textarea id="textInput" placeholder="متن خودت را اینجا قرار بده..."></textarea></div>
+      <div class="field"><label>TEXT</label><textarea id="textInput" placeholder="متن خودت را اینجا قرار بده..." aria-label="Text input"></textarea></div>
       <div class="row"><button class="btn" data-case="upper">UPPER</button><button class="btn" data-case="lower">lower</button><button class="btn" data-case="title">Title</button><button class="btn" id="cleanText">CLEAN SPACES</button></div>
       <div class="metricRow"><div class="metric"><small>CHARACTERS</small><b id="chars">0</b></div><div class="metric"><small>WORDS</small><b id="words">0</b></div><div class="metric"><small>READING</small><b id="read">0 min</b></div></div>
       <div class="out" id="textOut">آمار متن به صورت زنده اینجا نمایش داده می‌شود.</div>
     </div>
 
     <div class="panel" id="panel-base64">
-      <div class="field"><label>TEXT</label><textarea id="b64Input" data-fa-placeholder="سلام از طرف Ethan" data-en-placeholder="Hello from Ethan" placeholder="سلام از طرف Ethan"></textarea></div>
+      <div class="field"><label>TEXT</label><textarea id="b64Input" data-fa-placeholder="سلام از طرف Ethan" data-en-placeholder="Hello from Ethan" placeholder="سلام از طرف Ethan" aria-label="Base64 input"></textarea></div>
       <div class="row"><button class="btn primary" id="encode64">ENCODE</button><button class="btn" id="decode64">DECODE</button><button class="btn" id="copy64">COPY</button></div>
       <div class="out" id="b64Out">نتیجه…</div>
     </div>
 
     <div class="panel" id="panel-regex">
       <div class="two">
-        <div class="field"><label>REGEX</label><input id="regexInput" value="\\\\bEthan\\\\b"><label style="margin-top:10px">FLAGS</label><input id="regexFlags" value="gi"></div>
-        <div class="field"><label>TEXT</label><textarea id="regexText">Ethan builds tools. Ethan writes clean test examples.</textarea></div>
+        <div class="field"><label>REGEX</label><input id="regexInput" value="\\\\bEthan\\\\b" aria-label="Regular expression"><label style="margin-top:10px">FLAGS</label><input id="regexFlags" value="gi" aria-label="Regular expression flags"></div>
+        <div class="field"><label>TEXT</label><textarea id="regexText" aria-label="Text to test against the regular expression">Ethan builds tools. Ethan writes clean test examples.</textarea></div>
       </div>
       <div class="row"><button class="btn primary" id="testRegex">TEST</button></div>
       <div class="out" id="regexOut">نتیجه…</div>
@@ -125,8 +126,8 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.
 
     <div class="panel" id="panel-dev">
       <div class="two">
-        <div class="field"><label>UUID</label><input id="uuidOut" readonly><div class="row"><button class="btn primary" id="newUuid">GENERATE UUID</button><button class="btn" id="copyUuid">COPY</button></div></div>
-        <div class="field"><label>RANDOM TEST DATA</label><input id="dataLen" type="number" min="1" max="100" value="12"><div class="row"><button class="btn primary" id="makeData">GENERATE</button><button class="btn" id="copyData">COPY</button></div><div class="out" id="dataOut" style="min-height:100px">—</div></div>
+        <div class="field"><label for="uuidOut">UUID</label><input id="uuidOut" readonly><div class="row"><button class="btn primary" id="newUuid">GENERATE UUID</button><button class="btn" id="copyUuid">COPY</button></div></div>
+        <div class="field"><label for="dataLen">RANDOM TEST DATA</label><input id="dataLen" type="number" min="1" max="100" value="12"><div class="row"><button class="btn primary" id="makeData">GENERATE</button><button class="btn" id="copyData">COPY</button></div><div class="out" id="dataOut" style="min-height:100px">—</div></div>
       </div>
     </div>
   </div>
@@ -138,7 +139,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.
   </div>
 </section>
 </main>
-<footer class="footer wrap"><div class="footerIn"><span><b>ADLAND STUDIO</b> · AdLand AI Tools</span><span>Creativity : Ulimited</span></div></footer>
+<footer class="footer wrap"><div class="footerIn"><span><b>ADLAND STUDIO</b> · AdLand AI Tools</span><span>Creativity : Unlimited</span></div></footer>
 
 <script>
 (()=> {
@@ -201,5 +202,6 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.
   $('#newUuid').click();$('#makeData').click();textStats();
 })();
 </script><script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
-<script defer src="../assets/adland-language.js"></script><script defer src="../assets/adland-ai-language.js?v=20261023-ulimited"></script><script defer src="../assets/adland-ecosystem.js?v=20261004-mac-live"></script></body>
+<script defer src="../assets/adland-language.js"></script><script defer src="../assets/adland-ai-language.js?v=20261023-ulimited"></script><script defer src="../assets/adland-ecosystem.js?v=20261004-mac-live"></script><script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
+</body>
 </html>

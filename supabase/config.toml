@@ -1,0 +1,4 @@
+project_id = "pnfenluypujlqidwreyd"
+
+[functions.manage-brand-member]
+verify_jwt = true

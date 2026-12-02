@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#090a0c">
+  <title>AdLand Brand Engine — Private Console</title>
+  <meta name="description" content="Private AdLand Studio brand management console.">
+  <link rel="icon" href="../assets/brand/adland-signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/adland-signature.css">
+  <link rel="stylesheet" href="brand-engine.css?v=1">
+  <script defer src="../assets/brand-engine-config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+  <script defer src="brand-engine.js?v=1"></script>
+</head>
+<body class="brand-engine">
+  <div class="be-noise" aria-hidden="true"></div>
+  <header class="be-topbar">
+    <a class="be-brand" href="../" aria-label="AdLand Studio">
+      <span class="be-mark"><img src="../assets/brand/adland-signal.svg" alt="" width="44" height="44"></span>
+      <span><b>ADLAND</b><small>BRAND ENGINE</small></span>
+    </a>
+    <div class="be-top-actions">
+      <span class="be-private"><i></i><span data-i18n="private">PRIVATE CONSOLE</span></span>
+      <button id="languageToggle" class="be-language" type="button" aria-label="Change language">EN</button>
+    </div>
+  </header>
+
+  <main class="be-main">
+    <section id="setupNotice" class="be-notice" hidden>
+      <div class="be-notice-icon">◇</div>
+      <div>
+        <span class="be-kicker" data-i18n="setup_required">INITIAL CONNECTION REQUIRED</span>
+        <h1 data-i18n="setup_title">Brand Engine is prepared. Secure backend is not connected yet.</h1>
+        <p data-i18n="setup_body">This private console requires the AdLand database and verified email authentication. No sample metrics or fake activity are shown.</p>
+        <div class="be-setup-path"><b data-i18n="setup_path_label">Setup guide</b><code>05_Documentation / Brand-Engine / BRAND-ENGINE-SETUP.md</code></div>
+        <p class="be-muted" data-i18n="setup_hint">The connected Supabase project currently needs to be restored and checked before it can store management data. This page will not pretend to be live until that is done.</p>
+      </div>
+    </section>
+
+    <section id="authView" class="be-auth-card" hidden>
+      <div class="be-auth-side">
+        <div class="be-signal-large"><img src="../assets/brand/adland-signal.svg" alt="AdLand Signal" width="116" height="116"></div>
+        <span class="be-kicker">ADLAND / OPERATIONS</span>
+        <h1 data-i18n="auth_title">One studio. One command layer.</h1>
+        <p data-i18n="auth_desc">A private workspace for the people entrusted with AdLand Studio.</p>
+        <div class="be-auth-foot"><span>CREATIVITY : UNLIMITED</span><span>EST. ADLAND STUDIO</span></div>
+      </div>
+      <div class="be-auth-form">
+        <span class="be-kicker" data-i18n="secure_signin">SECURE SIGN IN</span>
+        <h2 data-i18n="welcome">Welcome back.</h2>
+        <p data-i18n="magic_link_help">Enter an invited email address. We will send a one-time sign-in link.</p>
+        <form id="signInForm">
+          <label for="emailInput" data-i18n="email_address">Email address</label>
+          <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <button class="be-primary" id="sendLinkButton" type="submit"><span data-i18n="send_link">Send secure link</span><b>↗</b></button>
+        </form>
+        <div id="authFeedback" class="be-feedback" role="status" aria-live="polite"></div>
+        <p class="be-auth-note" data-i18n="access_note">Access is invitation-only. The owner controls membership and roles.</p>
+      </div>
+    </section>
+
+    <section id="accessDenied" class="be-denied" hidden>
+      <div class="be-denied-mark">×</div>
+      <span class="be-kicker" data-i18n="access_restricted">ACCESS RESTRICTED</span>
+      <h1 data-i18n="not_authorized">This account has not been granted access.</h1>
+      <p data-i18n="ask_owner">Ask the AdLand owner to invite your verified email address.</p>
+      <button id="deniedSignOut" class="be-secondary" type="button" data-i18n="sign_out">Sign out</button>
+    </section>
+
+    <section id="engineApp" class="be-app" hidden>
+      <aside class="be-sidebar">
+        <div class="be-workspace-label" data-i18n="workspace">WORKSPACE</div>
+        <nav id="engineNav" class="be-nav" aria-label="Brand Engine sections">
+          <button type="button" data-view="overview" class="active"><span>◈</span><b data-i18n="overview">Overview</b></button>
+          <button type="button" data-view="content"><span>▤</span><b data-i18n="content_calendar">Content & calendar</b></button>
+          <button type="button" data-view="social"><span>◎</span><b data-i18n="social">Social presence</b></button>
+          <button type="button" data-view="campaigns"><span>↗</span><b data-i18n="campaigns">Campaigns</b></button>
+          <button type="button" data-view="analytics"><span>⌁</span><b data-i18n="analytics">Traffic & analytics</b></button>
+          <button type="button" data-view="products"><span>▦</span><b data-i18n="products">Projects & products</b></button>
+          <button type="button" data-view="assets"><span>◇</span><b data-i18n="assets">Official asset vault</b></button>
+          <button type="button" data-view="reports"><span>▥</span><b data-i18n="reports">Growth reports</b></button>
+          <button type="button" data-view="team" id="teamNav" hidden><span>♧</span><b data-i18n="team">People & access</b></button>
+          <button type="button" data-view="assistant" id="assistantNav" hidden><span>?</span><b>AdLand Intelligence</b></button>
+        </nav>
+        <div class="be-sidebar-bottom">
+          <div class="be-safety-note"><span>●</span><span data-i18n="private_data_note">Private workspace · role protected</span></div>
+          <button id="signOutButton" class="be-signout" type="button">↪ <span data-i18n="sign_out">Sign out</span></button>
+        </div>
+      </aside>
+
+      <section class="be-content">
+        <header class="be-page-head">
+          <div>
+            <span class="be-kicker" id="viewEyebrow">ADLAND / CONTROL ROOM</span>
+            <h1 id="viewTitle">Overview</h1>
+            <p id="viewDescription" data-i18n="overview_desc">A clear view of the brand's actual activity.</p>
+          </div>
+          <div class="be-user-chip"><span class="be-avatar" id="userAvatar">A</span><span><b id="userEmail">—</b><small id="userRole">—</small></span></div>
+        </header>
+        <div id="viewPanel" class="be-view-panel" aria-live="polite"></div>
+        <footer class="be-footer"><span>ADLAND SIGNAL · BRAND ENGINE</span><span data-i18n="metrics_disclaimer">Numbers are shown only when entered or connected and verified.</span></footer>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="permissionDialog" class="be-dialog">
+    <form id="permissionForm" method="dialog">
+      <div class="be-dialog-head"><div><span class="be-kicker">ADLAND / ACCESS CONTROL</span><h2 id="permissionTitle">Member permissions</h2></div><button class="be-icon-button" type="button" id="closePermissionDialog" aria-label="Close">?</button></div>
+      <p class="be-muted">Choose exactly what this member can view, manage, approve or publish in each module.</p>
+      <div id="permissionFields" class="be-fields"></div>
+      <div class="be-dialog-actions"><button type="button" class="be-secondary" id="cancelPermissions">Cancel</button><button type="submit" class="be-primary">Save permissions</button></div>
+    </form>
+  </dialog>
+  <dialog id="recordDialog" class="be-dialog">
+    <form id="recordForm" method="dialog">
+      <div class="be-dialog-head"><div><span class="be-kicker" id="dialogEyebrow">ADLAND / EDITOR</span><h2 id="dialogTitle"></h2></div><button class="be-icon-button" value="cancel" aria-label="Close">×</button></div>
+      <div id="dialogFields" class="be-fields"></div>
+      <div class="be-dialog-actions"><button type="button" class="be-secondary" id="cancelRecord" data-i18n="cancel">Cancel</button><button type="submit" class="be-primary" id="saveRecord" data-i18n="save_changes">Save changes</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="be-toast" role="status" aria-live="polite"></div>
+<script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
+</body>
+</html>

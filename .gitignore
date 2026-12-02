@@ -1,0 +1,38 @@
+# Local Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.local
+*.sqlite
+*.sqlite3
+*.db
+
+# Secrets and signing material
+gateway-token.txt
+credentials.json
+*service-role*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local exports and private release packages
+*.exe
+*.msi
+*.apk
+*.aab
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Editor/OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

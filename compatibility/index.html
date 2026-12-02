@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="ماتریس سازگاری محصولات AdLand Studio؛ وضعیت رسمی هر محصول برای ویندوز، macOS، اندروید، iOS و وب.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aradprogramming.github.io/AdLandSite/compatibility/">
+<link rel="icon" href="../assets/logo/adland-logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compatibility Matrix | AdLand Studio">
+<meta property="og:description" content="Compare declared platform availability and architectures across AdLand products.">
+<meta property="og:url" content="https://aradprogramming.github.io/AdLandSite/compatibility/">
+<meta property="og:image" content="https://aradprogramming.github.io/AdLandSite/assets/logo/adland-logo-transparent.svg">
+<title>ماتریس سازگاری | AdLand Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080a0e;--panel:#11151c;--ink:#f4f0e5;--muted:#a19b8d;--gold:#d9b55d;--gold2:#f3df9c;--line:#d9b55d24;--ok:#8ce4c5;--pending:#e8c47b;--build:#a6b0bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#6e542014,transparent 36%),radial-gradient(ellipse at 10% 70%,#d9b55d08,transparent 38%),var(--bg);color:var(--ink);font-family:Manrope,Vazirmatn,sans-serif}body[dir=rtl]{font-family:Vazirmatn,Manrope,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{width:min(1200px,calc(100% - 32px));margin:auto}
+.nav{position:sticky;top:10px;z-index:5;width:min(1200px,calc(100% - 24px));height:62px;margin:10px auto 0;padding:8px 12px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:17px;background:#090b10e8;backdrop-filter:blur(20px);box-shadow:0 18px 65px #0009}.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.04em}.brand img{width:39px;height:39px;object-fit:contain;filter:drop-shadow(0 0 12px #d9b55d38)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em}.navActions{display:flex;gap:8px;margin-inline-start:auto}.navActions a,.navActions button{border:1px solid var(--line);border-radius:10px;background:#ffffff05;color:#d9c99d;padding:9px 12px;font-size:11px;cursor:pointer}.navActions a:hover,.navActions button:hover{border-color:#d9b55d72;color:var(--gold2)}
+.hero{padding:70px 0 22px}.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.18em}.heroGrid{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.hero h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.05em;line-height:1.15;margin:13px 0}.hero h1 span{color:var(--gold2)}.hero p{max-width:760px;color:var(--muted);font-size:14px;line-height:2;margin:0}.heroMark{width:140px;height:140px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:34px;background:radial-gradient(circle,#d9b55d16,transparent 68%),#ffffff03;box-shadow:0 28px 80px #0007;transform:rotate(7deg)}.heroMark img{width:94px;transform:rotate(-7deg);filter:drop-shadow(0 0 22px #d9b55d55)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0 15px}.metric{padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#d9b55d0a,#ffffff02)}.metric b{display:block;font:800 27px Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold2)}.metric span{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.6}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:#ffffff04}.search{display:flex;align-items:center;gap:9px;flex:1 1 270px;min-width:190px;height:42px;padding:0 12px;border:1px solid #d9b55d24;border-radius:11px;background:#06080c;color:var(--gold2)}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.search input::placeholder{color:#898274}.filter,.refresh{min-height:38px;padding:0 12px;border:1px solid #d9b55d24;border-radius:10px;background:#ffffff04;color:#c5b88f;font-size:11px;cursor:pointer}.filter[aria-pressed=true]{border-color:#d9b55d85;background:#d9b55d18;color:var(--gold2)}.refresh{color:#171208;background:linear-gradient(115deg,#c59a3d,#f3df9c);font-weight:900}.refresh:disabled{opacity:.55;cursor:wait}.state{display:flex;align-items:center;gap:8px;min-height:28px;color:#a19b8d;font-size:10px}.state:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px #8ce4c588}.state[data-state=offline]:before{background:var(--pending)}.state[data-state=error]:before{background:#f08b8b}
+.matrixWrap{overflow:auto;border:1px solid var(--line);border-radius:17px;background:#0b0e13;margin:12px 0 10px;box-shadow:0 24px 70px #0006}.matrix{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:12px}.matrix th,.matrix td{padding:13px 12px;text-align:start;border-bottom:1px solid #ffffff0b;vertical-align:middle}.matrix thead th{position:sticky;top:0;background:#17140e;color:var(--gold2);font-size:10px;letter-spacing:.06em;z-index:1}.matrix tbody tr:hover{background:#d9b55d08}.matrix tbody tr:last-child td{border-bottom:0}.productName{font-weight:900;color:#f5edda}.productVersion{display:block;color:var(--muted);font:10px Manrope,sans-serif;margin-top:4px}.cellState{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #ffffff14;border-radius:999px;font-size:10px;white-space:nowrap}.cellState[data-state=available]{color:var(--ok);border-color:#8ce4c533;background:#8ce4c30b}.cellState[data-state=pending]{color:var(--pending);border-color:#e8c47b35;background:#e8c47b0b}.cellState[data-state=build]{color:var(--build);border-color:#a6b0bd2e;background:#a6b0bd08}.arch{display:block;color:#a49d8f;font-size:9px;line-height:1.65;margin-top:5px;max-width:140px;white-space:normal}.notListed{color:#706b61;font-size:10px}.productLink{color:var(--gold2);font-size:10px;font-weight:800;white-space:nowrap}.note{margin:12px 0 52px;padding:15px 17px;border-inline-start:3px solid var(--gold);border-radius:0 12px 12px 0;background:#d9b55d09;color:#b5ae9f;font-size:11px;line-height:1.9}.footer{padding:22px 0 36px;border-top:1px solid var(--line);color:#908879;font-size:10px}.footerInner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{color:var(--gold2)}
+@media(max-width:720px){.hero{padding-top:48px}.heroMark{display:none}.metrics{grid-template-columns:repeat(3,1fr)}.metric{padding:12px}.nav{height:56px}.brand img{width:34px;height:34px}.shell{width:calc(100% - 26px)}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.toolbar{padding:9px}.search{flex-basis:100%}.filter{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AdLand Studio Compatibility Matrix","url":"https://aradprogramming.github.io/AdLandSite/compatibility/","isPartOf":{"@type":"WebSite","name":"AdLand Studio","url":"https://aradprogramming.github.io/AdLandSite/"}}</script>
+<link rel="stylesheet" href="../assets/adland-signature.css?v=20261202-brand1">
+</head>
+<body>
+<header class="nav"><a class="brand" href="../"><img src="../assets/logo/adland-logo-transparent.svg" alt="AdLand Studio"><span>ADLAND<small>STUDIO / COMPATIBILITY</small></span></a><div class="navActions"><a href="../updates/" data-fa="وضعیت انتشار" data-en="Release status">وضعیت انتشار</a><a href="../support/" data-fa="راهنما" data-en="Help">راهنما</a><button id="language" type="button" aria-label="Change language">EN</button></div></header>
+<main class="shell">
+<section class="hero"><div class="heroGrid"><div><span class="eyebrow">ADLAND / PLATFORM MATRIX</span><h1 data-fa="قبل از نصب، <span>سازگاری را ببین.</span>" data-en="Check compatibility <span>before installing.</span>">قبل از نصب، <span>سازگاری را ببین.</span></h1><p data-fa="وضعیت رسمی پلتفرم‌ها، نسخه و معماری اعلام‌شدهٔ هر محصول را در یک جدول مقایسه کن. اطلاعات مستقیماً از manifest اکوسیستم خوانده می‌شود." data-en="Compare each product's declared platform status, version and architecture in one place. Data is read directly from the ecosystem manifest.">وضعیت رسمی پلتفرم‌ها، نسخه و معماری اعلام‌شدهٔ هر محصول را در یک جدول مقایسه کن. اطلاعات مستقیماً از manifest اکوسیستم خوانده می‌شود.</p></div><div class="heroMark"><img src="../assets/logo/adland-logo-transparent.svg" alt="AdLand Studio logo"></div></div></section>
+<section class="metrics" aria-live="polite"><div class="metric"><b id="productCount">—</b><span data-fa="محصول در فهرست" data-en="Products indexed">محصول در فهرست</span></div><div class="metric"><b id="platformCount">—</b><span data-fa="وضعیت پلتفرم ثبت‌شده" data-en="Platform entries">وضعیت پلتفرم ثبت‌شده</span></div><div class="metric"><b id="availableCount">—</b><span data-fa="وضعیت در دسترس" data-en="Available entries">وضعیت در دسترس</span></div></section>
+<div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" aria-label="Search products" placeholder="جست‌وجوی محصول…" data-fa-placeholder="جست‌وجوی محصول…" data-en-placeholder="Search products…"></label><button class="filter" data-filter="all" aria-pressed="true" data-fa="همه" data-en="All">همه</button><button class="filter" data-filter="windows" aria-pressed="false">Windows</button><button class="filter" data-filter="macos" aria-pressed="false">macOS</button><button class="filter" data-filter="android" aria-pressed="false">Android</button><button class="filter" data-filter="ios" aria-pressed="false">iOS</button><button class="filter" data-filter="web" aria-pressed="false">Web</button><button class="refresh" id="refresh" type="button" data-fa="بررسی دوباره" data-en="Refresh">بررسی دوباره</button></div>
+<div class="state" id="state" data-state="loading" role="status" aria-live="polite">در حال دریافت اطلاعات…</div>
+<div class="matrixWrap" role="region" aria-label="Platform compatibility table" tabindex="0"><table class="matrix"><thead><tr><th data-fa="محصول / نسخه" data-en="Product / version">محصول / نسخه</th><th>Windows</th><th>macOS</th><th>Android</th><th>iOS</th><th>Web</th><th data-fa="جزئیات" data-en="Details">جزئیات</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+<p class="note" data-fa="نکته: «در دسترس» یعنی این وضعیت در manifest رسمی ثبت شده است؛ این جدول به‌تنهایی امضای دیجیتال، سلامت فایل دانلودی یا نصب موفق روی دستگاه شما را تأیید نمی‌کند. «ثبت نشده» نیز به معنی ناسازگاری قطعی نیست." data-en="Note: “Available” reflects the status declared in the official manifest. This table does not independently verify a file's signature, integrity or successful installation. “Not listed” does not necessarily mean incompatible.">نکته: «در دسترس» یعنی این وضعیت در manifest رسمی ثبت شده است؛ این جدول به‌تنهایی امضای دیجیتال، سلامت فایل دانلودی یا نصب موفق روی دستگاه شما را تأیید نمی‌کند. «ثبت نشده» نیز به معنی ناسازگاری قطعی نیست.</p>
+</main>
+<footer class="footer"><div class="shell footerInner"><span>© 2026 AdLand Studio</span><a href="../">ADLAND STUDIO ↗</a><a href="../support/">راهنما و پشتیبانی</a><span id="manifestDate">MANIFEST / —</span></div></footer>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const key='adland-language-v2';let lang=(localStorage.getItem(key)||document.documentElement.lang||'fa').startsWith('en')?'en':'fa';
+const t=(fa,en)=>lang==='fa'?fa:en,pick=a=>a[lang==='fa'?0:1];
+const labels={available:['در دسترس','Available'],pending:['در انتظار انتشار','Release pending'],unsigned:['نیازمند امضای نهایی','Awaiting final signing'],build:['در حال ساخت','In development'],guide:['راهنمای ساخت موجود','Build guide available'],unknown:['وضعیت نامشخص','Unknown'],missing:['ثبت نشده','Not listed']};
+const names={windows:'Windows',macos:'macOS',android:'Android',ios:'iOS',web:'Web'};
+let apps=[],platformFilter='all',busy=false;
+function statusKind(v){if(v==='available')return'available';if(v==='release-pending'||v==='unsigned-build')return'pending';if(v==='build'||v==='build-guide-available')return'build';return'build';}
+function statusLabel(v){if(v==='available')return pick(labels.available);if(v==='release-pending')return pick(labels.pending);if(v==='unsigned-build')return pick(labels.unsigned);if(v==='build')return pick(labels.build);if(v==='build-guide-available')return pick(labels.guide);return pick(labels.unknown);}
+function safeRoute(value){return typeof value==='string'&&/^[a-z0-9-]+\/$/i.test(value)?'../'+value:'../';}
+function render(){
+const q=$('#search').value.trim().toLocaleLowerCase();
+const filtered=apps.filter(app=>{
+const platforms=app.platforms||{};
+const hasPlatform=platformFilter==='all'||Object.prototype.hasOwnProperty.call(platforms,platformFilter);
+const hay=[app.name,app.version,app.descFa,app.descEn,app.site,Object.keys(platforms).join(' ')].join(' ').toLocaleLowerCase();
+return hasPlatform&&(!q||hay.includes(q));
+});
+const body=$('#matrixBody');body.replaceChildren();
+filtered.forEach(app=>{
+const tr=document.createElement('tr');
+const name=document.createElement('td');const strong=document.createElement('strong');strong.className='productName';strong.textContent=app.name;const version=document.createElement('small');version.className='productVersion';version.textContent='v'+(app.version||'—');name.append(strong,version);tr.append(name);
+['windows','macos','android','ios','web'].forEach(platform=>{
+const td=document.createElement('td'),value=(app.platforms||{})[platform];
+if(!value){const missing=document.createElement('span');missing.className='notListed';missing.textContent=pick(labels.missing);td.append(missing);}
+else{const state=statusKind(value.status),badge=document.createElement('span');badge.className='cellState';badge.dataset.state=state;badge.textContent=statusLabel(value.status);td.append(badge);const parts=[];if(value.version)parts.push('v'+value.version);if(Array.isArray(value.architectures)&&value.architectures.length)parts.push(value.architectures.join(' · '));if(parts.length){const arch=document.createElement('small');arch.className='arch';arch.textContent=parts.join(' / ');td.append(arch);}}
+tr.append(td);
+});
+const action=document.createElement('td'),link=document.createElement('a');link.className='productLink';link.href=safeRoute(app.site);link.textContent=t('صفحه محصول ↗','Product page ↗');action.append(link);tr.append(action);body.append(tr);
+});
+$('#productCount').textContent=String(apps.length);
+const entries=apps.reduce((n,a)=>n+Object.keys(a.platforms||{}).length,0);
+const available=apps.reduce((n,a)=>n+Object.values(a.platforms||{}).filter(v=>v.status==='available').length,0);
+$('#platformCount').textContent=String(entries);$('#availableCount').textContent=String(available);
+if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='notListed';td.textContent=t('موردی پیدا نشد. فیلتر یا عبارت جست‌وجو را تغییر بده.','No matching products. Change the filter or search term.');tr.append(td);body.append(tr);}
+}
+function localize(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.body.dir=document.documentElement.dir;
+$$('[data-fa][data-en]').forEach(n=>n.innerHTML=lang==='fa'?n.dataset.fa:n.dataset.en);
+$$('[data-fa-placeholder][data-en-placeholder]').forEach(n=>n.placeholder=lang==='fa'?n.dataset.faPlaceholder:n.dataset.enPlaceholder);
+$('#language').textContent=lang==='fa'?'EN':'فا';render();
+}
+async function load(force=false){
+if(busy)return;busy=true;$('#refresh').disabled=true;$('#state').dataset.state='loading';$('#state').textContent=t('در حال دریافت اطلاعات…','Loading manifest…');
+try{const url=new URL('../app-manifest.json',location.href);if(force)url.searchParams.set('check',String(Date.now()));const response=await fetch(url.href,{cache:force?'reload':'default',credentials:'same-origin'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.apps))throw new Error('Invalid manifest');apps=data.apps;render();$('#manifestDate').textContent='MANIFEST / '+(data.generatedAt||'—');$('#state').dataset.state=navigator.onLine?'ok':'offline';$('#state').textContent=navigator.onLine?t('اطلاعات از manifest رسمی خوانده شد.','Loaded from the official manifest.'):t('آفلاین؛ از نسخهٔ کش‌شده استفاده می‌شود، اگر موجود باشد.','Offline; using cached manifest if available.');}
+catch(error){$('#state').dataset.state='error';$('#state').textContent=t('دریافت اطلاعات ناموفق بود. اتصال را بررسی کن.','Could not load manifest. Check the connection.');}
+finally{busy=false;$('#refresh').disabled=false;}
+}
+$('#language').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';localStorage.setItem(key,lang);localize();});
+$('#search').addEventListener('input',render);$('#refresh').addEventListener('click',()=>load(true));
+$$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{platformFilter=button.dataset.filter;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));render();}));
+window.addEventListener('online',()=>load(true));
+window.addEventListener('offline',()=>{if(apps.length){$('#state').dataset.state='offline';$('#state').textContent=t('آفلاین؛ از نسخهٔ کش‌شده استفاده می‌شود.','Offline; cached data is in use.');}});
+localize();load(false);
+})();
+</script>
+<script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
+</body></html>
