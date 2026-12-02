@@ -105,11 +105,12 @@
     });
   }
 
-  let appsBySlug=new Map(), busy=false;
+  let appsBySlug=new Map(), busy=false, manifestDate='—', lastMessage='';
   function applyManifest(manifest){
     if(!manifest||!Array.isArray(manifest.apps)) throw new Error('Invalid app manifest');
     const apps=manifest.apps, bySlug=new Map(apps.map(app=>[slugFromApp(app),app]));
     appsBySlug=bySlug;
+    manifestDate=manifest.generatedAt||'—';
     let matched=0;
     $$('.al-app-card[data-app-slug]').forEach(card=>{
       const app=bySlug.get((card.dataset.appSlug||'').toLowerCase());
@@ -137,7 +138,7 @@
     state.dataset.state=navigator.onLine?'ok':'offline';
     state.textContent=navigator.onLine?pick(words.loaded):pick(words.offline);
     const updated=$('#alRadarUpdated');
-    updated.textContent=pick(words.updated)+': '+(manifest.generatedAt||'—');
+    updated.textContent=pick(words.updated)+': '+manifestDate;
     const missing=Math.max(0,apps.length-matched);
     if(missing){state.dataset.state='error';state.textContent+=' · '+(lang()==='fa'?missing+' کارت محصول در صفحه پیدا نشد.':missing+' product card(s) missing from this page.');}
   }
@@ -167,6 +168,13 @@
     $('.al-radar-kicker',panel).textContent=pick(words.kicker);
     $('.al-radar-head h3',panel).textContent=pick(words.title);
     $('.al-radar-head p',panel).textContent=pick(words.intro);
+    $('#alRadarUpdated').textContent=pick(words.updated)+': '+manifestDate;
+    const state=$('#alRadarState');
+    if(state){
+      if(state.dataset.state==='offline')state.textContent=pick(words.offline);
+      else if(state.dataset.state==='error')state.textContent=pick(words.failed);
+      else if(appsBySlug.size)state.textContent=pick(words.loaded);
+    }
     const button=$('#alRadarRefresh',panel); if(button&&!busy)button.textContent=pick(words.refresh);
     $$('.al-app-release').forEach(chip=>{
       const slug=chip.closest('[data-app-slug]')?.dataset.appSlug?.toLowerCase();
