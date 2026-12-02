@@ -288,7 +288,7 @@
       const table = document.createElement('table'); table.className = 'al-compare-table';
       const rows = [
         [text('محصول','Product'), card => $('.appCopy h3', card)?.textContent.trim() || getSlug(card)],
-        [text('دسته','Category'), card => Object.entries(categoryMap).find(([, slugs]) => slugs.includes(getSlug(card)))?.[0] || '—'],
+        [text('دسته','Category'), card => { const key=Object.entries(categoryMap).find(([, slugs]) => slugs.includes(getSlug(card)))?.[0]; const labels={focus:text('تمرکز','Focus'),creative:text('خلاقیت','Creative'),developer:text('توسعه‌دهنده','Developer'),system:text('سیستم','System'),utility:text('کاربردی','Utility')}; return labels[key] || '—'; }],
         [text('نسخه','Version'), card => $('.al-app-version', card)?.textContent.trim() || '—'],
         [text('پلتفرم','Platform'), card => $('.al-app-platform', card)?.textContent.trim() || $('.appTag', card)?.textContent.trim() || '—'],
         [text('توضیحات','Description'), card => $('.appCopy p', card)?.textContent.trim() || '—']
@@ -334,8 +334,9 @@
       const valid = new Set(cards.map(getSlug));
       const imported = data.favorites.filter(slug => typeof slug === 'string' && valid.has(slug)).slice(0, cards.length);
       favorites.clear(); imported.forEach(slug => favorites.add(slug));
-      writeJSON(STORAGE.favorites,[...favorites]); renderCatalog();
-      showToast(text(imported.length+' علاقه‌مندی بازیابی شد.','Restored '+imported.length+' favorites.'));
+      if (Array.isArray(data.recent)) recent = data.recent.filter(slug => typeof slug === 'string' && valid.has(slug)).slice(0, 12);
+      writeJSON(STORAGE.favorites,[...favorites]); writeJSON(STORAGE.recent,recent); renderCatalog();
+      showToast(text(imported.length+' علاقه‌مندی و تاریخچه بازیابی شد.','Restored '+imported.length+' favorites and recent history.'));
     } catch (_) { showToast(text('فایل تنظیمات معتبر نیست.','This preferences file is not valid.')); }
     finally { favoritesFile.value=''; }
   });
