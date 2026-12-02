@@ -321,7 +321,7 @@
     const payload = {schemaVersion:1, exportedAt:new Date().toISOString(), favorites:[...favorites], recent};
     const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
     const url = URL.createObjectURL(blob), link = document.createElement('a');
-    link.href=url; link.download='adland-preferences.json'; link.click(); URL.revokeObjectURL(url);
+    link.href=url; link.download='adland-preferences.json'; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
     showToast(text('فایل تنظیمات دانلود شد.','Preferences file exported.'));
   });
   $('#alImportFavorites')?.addEventListener('click', () => favoritesFile?.click());
