@@ -15,6 +15,10 @@ The home-page Release Radar reads `app-manifest.json` from the same origin. It:
 
 The manifest is public release metadata. The widget does not collect visitor details or send analytics.
 
+## Release Center
+
+The bilingual `/updates/` page presents all products and their per-platform states. Search and status filters operate locally in the browser; versions, platform states, and summary counts come from the same public manifest. It is included in the offline shell and sitemap.
+
 ## Offline shell
 
 The service worker uses a versioned cache. During installation, each shell resource is fetched and cached independently so a single missing optional resource does not cancel the entire offline cache.
