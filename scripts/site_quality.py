@@ -170,8 +170,8 @@ def main() -> int:
             if old.casefold() in source.casefold():
                 errors.append(f"{path.relative_to(ROOT)}: legacy slogan remains: {old}")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
-    if 'data-fa="Creativity : Ulimited" data-en="Creativity : Ulimited"' not in home:
-        errors.append("Homepage hero must use the exact slogan in both language variants.")
+    if 'data-fa="Creativity : Unlimited" data-en="Creativity : Unlimited"' not in home:
+        errors.append("Homepage hero must use the approved slogan, Creativity : Unlimited, in both language variants.")
     if 'data-app-slug="face2face"' not in home or 'assets/adland-face2face.js' not in home:
         errors.append("Homepage is missing the Face2Face catalogue card or enhancement script.")
     if not (ROOT / "face2face" / "index.html").is_file():
