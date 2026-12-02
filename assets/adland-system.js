@@ -493,5 +493,28 @@
     top.setAttribute('aria-label', text('رفتن به بالای صفحه','Back to top'));
     updateHealth();
   });
+  // Installable, offline-ready studio shell. The service worker caches only public static assets.
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/AdLandSite/sw.js', {scope:'/AdLandSite/'})
+      .catch(error => rememberError('Offline shell registration failed: ' + (error?.message || error)));
+  }
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); deferredInstallPrompt = event;
+    const actions = $('.al-nav-actions');
+    if (!actions || $('#alInstallApp')) return;
+    const button = document.createElement('button');
+    button.type='button'; button.id='alInstallApp'; button.className='al-icon-button al-install-button';
+    button.textContent=text('نصب سایت','Install'); button.title=text('نصب AdLand روی دستگاه','Install AdLand on this device');
+    button.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt=null; button.remove();
+    });
+    actions.insertBefore(button, actions.firstChild);
+  });
+  window.addEventListener('appinstalled', () => { deferredInstallPrompt=null; $('#alInstallApp')?.remove(); showToast(text('AdLand نصب شد.','AdLand was installed.')); });
+
   setTimeout(() => runSelfCheck(false), 1200);
 })();
