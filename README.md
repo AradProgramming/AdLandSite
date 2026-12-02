@@ -7,7 +7,7 @@ This repository contains the bilingual Persian/English AdLand Studio website, pr
 ## AdLand Studio brand film
 
 - Promo landing page: [promo/](promo/) — English-first 3D CGI studio film, product catalogue, and responsive playback page.
-- Brand slogan: **Creativity : Ulimited**
+- Brand slogan: **Creativity : Unlimited**
 - Film master (35 seconds, 1920×1080, 60 fps, H.264 + AAC, motion-interpolated, electronic score and SFX, no narration): [Watch / download the MP4](https://d2ol7oe51mr4n9.cloudfront.net/user_3L5mG1wji8zJmcoSnEFi79BUGBZ/10e4ea24-1482-43f9-87ef-ead7a2deef0f.mp4)
 - Mobile/low-decode stream: 720p at 60 fps, selected automatically on narrow screens in the promo player.
 
