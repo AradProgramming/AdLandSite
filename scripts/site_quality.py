@@ -188,7 +188,7 @@ def main() -> int:
         card_count = len(re.findall(r'<article class="app\b', home))
         if card_count != len(apps):
             errors.append(f"Homepage product cards ({card_count}) do not match app-manifest entries ({len(apps)}).")
-        if not re.search(r'id="alProductTotal">\\d+</b> PRODUCTS', home):
+        if not re.search(r'id="alProductTotal">\d+</b> PRODUCTS', home):
             errors.append("Homepage hero product total is stale.")
         if "13 DESKTOP · 1 WEB · 1 CROSS-PLATFORM · 1 ANDROID" not in home:
             errors.append("Homepage platform breakdown is stale.")
