@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22",
+  "generatedAt": "2026-12-02",
   "manager": {
     "name": "Orbit",
     "version": "1.0.0",
@@ -423,6 +423,24 @@
           "notesEn": "Product page and Windows build guide are published; a downloadable source bundle and prebuilt signed installer are not hosted on the website yet."
         }
       }
+    },
+    {
+      "name": "KeepKit",
+      "version": "1.0.0",
+      "tag": "keepkit-v1.0.0",
+      "icon": "assets/icons/projects/KeepKit_icon.svg",
+      "site": "keepkit/",
+      "descFa": "گاوصندوق آفلاین برای وسایل، رسیدها، گارانتی‌ها و اسناد شخصی.",
+      "descEn": "An offline-first vault for belongings, receipts, warranties and personal documents.",
+      "platforms": {
+        "android": {
+          "status": "preview",
+          "minSdk": 26,
+          "architecture": "universal"
+        }
+      },
+      "releaseStatus": "preview",
+      "releaseNote": "Public downloads are pending a signed, verified release build."
     }
   ],
   "platformPolicy": {

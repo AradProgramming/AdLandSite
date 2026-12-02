@@ -119,7 +119,7 @@
     creative: ['canvas', 'frame', 'prism', 'echo', 'anidiary'],
     developer: ['forge', 'ai-tools', 'face2face'],
     system: ['pulse', 'atlas', 'orbit', 'chrono'],
-    utility: ['relay']
+    utility: ['relay', 'keepkit']
   };
   function getSlug(card) {
     if (card.dataset.appSlug) return card.dataset.appSlug.toLowerCase();

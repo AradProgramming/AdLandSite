@@ -55,3 +55,15 @@ The site is published using GitHub Pages from the repository. Keep asset paths r
 ## AdLand system refresh
 
 The homepage includes a browser-only self-test (also available from the navigation health control), product search, category filters, favorites and recently opened products. Preferences are stored only in the current browser. Brand marks use an SVG-first loading path with a second local SVG and inline-vector fallback; the PWA manifest contains distinct SVG and PNG icon entries. The self-test reports page structure, logo rendering, core script references, image loading, network state and runtime errors without sending telemetry.
+
+## KeepKit — Android preview
+
+- Product page: [KeepKit](https://aradprogramming.github.io/AdLandSite/keepkit/)
+- Purpose: private, local-first inventory for belongings, receipts, warranties, maintenance history and attachments.
+- Architecture: Kotlin, Jetpack Compose, Room, Hilt, DataStore, WorkManager, CameraX and on-device ML Kit OCR.
+- Privacy direction: records and attachments are intended to remain in the app's private device storage; the app is designed to work offline.
+- Release status: **Preview — public download is not enabled yet.** The submitted APK/AAB are unsigned, and the uploaded source archive is missing the MainActivity source referenced by the manifest. A signed build and a complete source tree must pass build, lint and device smoke tests before a public download is offered.
+
+## Repository and public-site visibility
+
+This repository currently contains the GitHub Pages publishing source and is public. On GitHub Free, changing this repository to private automatically unpublishes its GitHub Pages site. Keep it public until the site is moved to a separate public deployment (for example, a static-hosting service connected to a private source repository), then switch the source repository to private only after the new deployment is verified. Never place secrets, signing keys or private data in the public repository.
