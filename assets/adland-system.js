@@ -112,6 +112,7 @@
   const cards = $$('.appsGrid .app');
   const favorites = new Set(readJSON(STORAGE.favorites, []).filter(x => typeof x === 'string'));
   let recent = readJSON(STORAGE.recent, []).filter(x => typeof x === 'string');
+  const compared = new Set();
   let activeFilter = 'all';
   let searchTerm = '';
   const categoryMap = {
@@ -146,7 +147,41 @@
       });
       head.insertBefore(button, $('.appTag', head) || null);
     }
-    $$('a[href]', card).forEach(link => {
+    if (head && !$('.al-compare', head)) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'al-compare';
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = '＋';
+      button.title = text('افزودن به مقایسه', 'Add to comparison');
+      button.setAttribute('aria-label', button.title);
+      button.addEventListener('click', event => {
+        event.preventDefault(); event.stopPropagation();
+        if (compared.has(slug)) compared.delete(slug);
+        else if (compared.size >= 3) { showToast(text('حداکثر ۳ محصول را می‌توان مقایسه کرد.','You can compare up to 3 products.')); return; }
+        else compared.add(slug);
+        renderCompareControls();
+      });
+      head.insertBefore(button, $('.appTag', head) || null);
+    }
+    if (head && !$('.al-share', head)) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'al-share';
+      button.textContent = '↗'; button.title = text('اشتراک‌گذاری محصول','Share product');
+      button.setAttribute('aria-label', button.title);
+      button.addEventListener('click', async event => {
+        event.preventDefault(); event.stopPropagation();
+        const href = $('.appIcon[href]', card)?.href || location.href;
+        const title = $('.appCopy h3', card)?.textContent.trim() || slug;
+        const payload = {title, text: text('محصولی از AdLand Studio','A product from AdLand Studio'), url: href};
+        try {
+          if (navigator.share) await navigator.share(payload);
+          else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(href); showToast(text('لینک محصول کپی شد.','Product link copied.')); }
+          else showToast(text('اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.','Sharing is not supported in this browser.'));
+        } catch (error) { if (error?.name !== 'AbortError') showToast(text('اشتراک‌گذاری انجام نشد.','Could not share this product.')); }
+      });
+      head.insertBefore(button, $('.appTag', head) || null);
+    }
+    $('a[href]', card).forEach(link => {
       link.addEventListener('click', () => {
         if (!slug || !link.href || link.origin !== location.origin) return;
         recent = [slug, ...recent.filter(item => item !== slug)].slice(0, 12);
@@ -218,6 +253,134 @@
   });
   document.addEventListener('adland:language', renderCatalog);
   renderCatalog();
+
+  // Product comparison: local-only selection, limited to three products.
+  const compareDialog = document.createElement('dialog');
+  compareDialog.id = 'alCompareDialog'; compareDialog.className = 'al-dialog al-compare-dialog';
+  compareDialog.innerHTML = '<div class="al-dialog-inner"><div class="al-dialog-top"><div><small class="al-dialog-kicker">ADLAND / PRODUCT LAB</small><h2></h2><p></p></div><button class="al-dialog-close" type="button" aria-label="Close">×</button></div><div class="al-compare-content"></div><div class="al-dialog-foot"><span></span><button class="al-dialog-run al-compare-clear" type="button"></button></div></div>';
+  document.body.appendChild(compareDialog);
+  const compareContent = $('.al-compare-content', compareDialog);
+  const compareTitle = $('h2', compareDialog);
+  const compareSummary = $('.al-dialog-top p', compareDialog);
+  const compareFoot = $('.al-dialog-foot span', compareDialog);
+  const compareClear = $('.al-compare-clear', compareDialog);
+  function renderCompareControls() {
+    cards.forEach(card => {
+      const slug = getSlug(card), button = $('.al-compare', card);
+      if (!button) return;
+      const selected = compared.has(slug);
+      button.setAttribute('aria-pressed', String(selected));
+      button.textContent = selected ? '✓' : '＋';
+      button.title = selected ? text('حذف از مقایسه','Remove from comparison') : text('افزودن به مقایسه','Add to comparison');
+      button.setAttribute('aria-label', button.title);
+    });
+    const countNode = $('#alCompareCount');
+    if (countNode) countNode.textContent = String(compared.size);
+  }
+  function showComparison() {
+    compareTitle.textContent = text('مقایسه محصولات','Compare products');
+    compareSummary.textContent = compared.size < 2
+      ? text('برای مقایسه، حداقل دو محصول را با دکمه ＋ انتخاب کن.','Select at least two products using the ＋ buttons to compare them.')
+      : text('ویژگی‌های اصلی محصولات انتخاب‌شده را کنار هم ببین.','Review the selected products side by side.');
+    compareContent.replaceChildren();
+    if (compared.size >= 2) {
+      const selectedCards = cards.filter(card => compared.has(getSlug(card)));
+      const table = document.createElement('table'); table.className = 'al-compare-table';
+      const rows = [
+        [text('محصول','Product'), card => $('.appCopy h3', card)?.textContent.trim() || getSlug(card)],
+        [text('دسته','Category'), card => Object.entries(categoryMap).find(([, slugs]) => slugs.includes(getSlug(card)))?.[0] || '—'],
+        [text('نسخه','Version'), card => $('.al-app-version', card)?.textContent.trim() || '—'],
+        [text('پلتفرم','Platform'), card => $('.al-app-platform', card)?.textContent.trim() || $('.appTag', card)?.textContent.trim() || '—'],
+        [text('توضیحات','Description'), card => $('.appCopy p', card)?.textContent.trim() || '—']
+      ];
+      const thead = document.createElement('thead'), headRow = document.createElement('tr');
+      const blank = document.createElement('th'); blank.textContent = text('ویژگی','Feature'); headRow.append(blank);
+      selectedCards.forEach(card => { const th = document.createElement('th'); th.textContent = $('.appCopy h3', card)?.textContent.trim() || getSlug(card); headRow.append(th); });
+      thead.append(headRow); table.append(thead);
+      const tbody = document.createElement('tbody');
+      rows.forEach(([label, getter]) => {
+        const tr = document.createElement('tr'), th = document.createElement('th'); th.scope='row'; th.textContent=label; tr.append(th);
+        selectedCards.forEach(card => { const td=document.createElement('td'); td.textContent=getter(card); tr.append(td); });
+        tbody.append(tr);
+      });
+      table.append(tbody); compareContent.append(table);
+    }
+    compareFoot.textContent = text(compared.size+' محصول انتخاب شده',''+compared.size+' products selected');
+    compareClear.textContent = text('پاک‌کردن انتخاب‌ها','Clear selection');
+    if (typeof compareDialog.showModal === 'function' && !compareDialog.open) compareDialog.showModal();
+  }
+  $('.al-dialog-close', compareDialog)?.addEventListener('click', () => compareDialog.close());
+  compareDialog.addEventListener('click', event => { if (event.target === compareDialog) compareDialog.close(); });
+  compareClear.addEventListener('click', () => { compared.clear(); renderCompareControls(); showComparison(); });
+  $('#alCompareOpen')?.addEventListener('click', showComparison);
+  renderCompareControls();
+
+  // Export/import favorites as a portable JSON file; all data stays in this browser.
+  const favoritesFile = $('#alFavoritesFile');
+  $('#alExportFavorites')?.addEventListener('click', () => {
+    const payload = {schemaVersion:1, exportedAt:new Date().toISOString(), favorites:[...favorites], recent};
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href=url; link.download='adland-preferences.json'; link.click(); URL.revokeObjectURL(url);
+    showToast(text('فایل تنظیمات دانلود شد.','Preferences file exported.'));
+  });
+  $('#alImportFavorites')?.addEventListener('click', () => favoritesFile?.click());
+  favoritesFile?.addEventListener('change', async () => {
+    const file = favoritesFile.files?.[0]; if (!file) return;
+    try {
+      if (file.size > 256000) throw new Error('File too large');
+      const data = JSON.parse(await file.text());
+      if (!data || data.schemaVersion !== 1 || !Array.isArray(data.favorites)) throw new Error('Invalid format');
+      const valid = new Set(cards.map(getSlug));
+      const imported = data.favorites.filter(slug => typeof slug === 'string' && valid.has(slug)).slice(0, cards.length);
+      favorites.clear(); imported.forEach(slug => favorites.add(slug));
+      writeJSON(STORAGE.favorites,[...favorites]); renderCatalog();
+      showToast(text(imported.length+' علاقه‌مندی بازیابی شد.','Restored '+imported.length+' favorites.'));
+    } catch (_) { showToast(text('فایل تنظیمات معتبر نیست.','This preferences file is not valid.')); }
+    finally { favoritesFile.value=''; }
+  });
+
+  // Keyboard command palette: fast navigation to products and page sections.
+  const commandDialog = document.createElement('dialog');
+  commandDialog.id='alCommandPalette'; commandDialog.className='al-dialog al-command-dialog';
+  commandDialog.innerHTML='<div class="al-dialog-inner"><div class="al-dialog-top"><div><small class="al-dialog-kicker">ADLAND / QUICK COMMANDS</small><h2></h2><p></p></div><button class="al-dialog-close" type="button" aria-label="Close">×</button></div><input class="al-command-input" type="search" autocomplete="off" spellcheck="false"><div class="al-command-results" role="listbox"></div><div class="al-dialog-foot"><span></span><span>ESC · CTRL/⌘ K</span></div></div>';
+  document.body.appendChild(commandDialog);
+  const commandInput=$('.al-command-input',commandDialog), commandResults=$('.al-command-results',commandDialog);
+  const commandTitle=$('h2',commandDialog), commandSummary=$('.al-dialog-top p',commandDialog);
+  const commandSections=[
+    {labelFa:'خانه',labelEn:'Home',href:'#home'},
+    {labelFa:'درباره استودیو',labelEn:'Studio',href:'#studio'},
+    {labelFa:'همه محصولات',labelEn:'All products',href:'#apps'},
+    {labelFa:'جهان‌های منتخب',labelEn:'Featured worlds',href:'#worlds'},
+    {labelFa:'مسیر یادگیری',labelEn:'Learning',href:'#learn'},
+    {labelFa:'ارتباط با استودیو',labelEn:'Contact',href:'#contact'}
+  ];
+  function renderCommands(){
+    const term=commandInput.value.trim().toLocaleLowerCase();
+    commandResults.replaceChildren();
+    const entries=[
+      ...commandSections.map(item=>({label:text(item.labelFa,item.labelEn),href:item.href,kind:text('بخش سایت','Page section')})),
+      ...cards.map(card=>({label:$('.appCopy h3',card)?.textContent.trim()||getSlug(card),href:$('.appIcon[href]',card)?.getAttribute('href')||'#apps',kind:text('محصول','Product'),search:card.textContent}))
+    ].filter(item=>!term||(item.label+' '+item.kind+' '+(item.search||'')).toLocaleLowerCase().includes(term));
+    entries.slice(0,12).forEach(item=>{
+      const button=document.createElement('button'); button.type='button'; button.className='al-command-item'; button.setAttribute('role','option');
+      const title=document.createElement('strong'), meta=document.createElement('small');
+      title.textContent=item.label; meta.textContent=item.kind; button.append(title,meta);
+      button.addEventListener('click',()=>{commandDialog.close();if(item.href.startsWith('#'))document.querySelector(item.href)?.scrollIntoView({behavior:document.body.classList.contains('al-motion-low')?'auto':'smooth'});else location.href=item.href;});
+      commandResults.append(button);
+    });
+    if(!entries.length){const emptyNode=document.createElement('p');emptyNode.className='al-command-empty';emptyNode.textContent=text('نتیجه‌ای پیدا نشد.','No matching commands.');commandResults.append(emptyNode);}
+  }
+  function openCommands(){commandTitle.textContent=text('چه کاری انجام دهیم؟','What would you like to do?');commandSummary.textContent=text('محصول یا بخش موردنظرت را جست‌وجو کن.','Search for a product or jump to a section.');commandInput.placeholder=text('نام محصول، ابزار یا بخش…','Search products, tools or sections…');commandInput.value='';renderCommands();if(typeof commandDialog.showModal==='function'&&!commandDialog.open)commandDialog.showModal();commandInput.focus();}
+  $('#alCommandOpen')?.addEventListener('click',openCommands);
+  $('.al-dialog-close',commandDialog)?.addEventListener('click',()=>commandDialog.close());
+  commandDialog.addEventListener('click',event=>{if(event.target===commandDialog)commandDialog.close();});
+  commandInput.addEventListener('input',renderCommands);
+  commandInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();commandResults.querySelector('button')?.click();}});
+  document.addEventListener('keydown',event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();openCommands();}
+    if(event.key==='Escape'){if(commandDialog.open)commandDialog.close();if(compareDialog.open)compareDialog.close();}
+  });
 
   // A quiet diagnostics panel reports real DOM, asset and runtime checks without
   // transmitting any information or collecting personal data.
@@ -293,7 +456,7 @@
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(() => toast.classList.remove('show'), 2300);
   }
-  window.AdLandSystem = Object.freeze({ version:'2026.11', runSelfCheck, getSnapshot:() => ({errors:diagnostics.errors.length, products:cards.length, favorites:favorites.size, recent:recent.length}) });
+  window.AdLandSystem = Object.freeze({ version:'2026.12', runSelfCheck, getSnapshot:() => ({errors:diagnostics.errors.length, products:cards.length, favorites:favorites.size, recent:recent.length}) });
   $('#adlandSelfTest')?.addEventListener('click', () => runSelfCheck(true));
   $('#alHealthBtn')?.addEventListener('click', () => runSelfCheck(true));
   $('.al-dialog-close', dialog)?.addEventListener('click', () => dialog.close());
