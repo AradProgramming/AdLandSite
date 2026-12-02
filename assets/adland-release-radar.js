@@ -68,7 +68,8 @@
     const head=make('div','al-radar-head'), intro=make('div');
     intro.append(make('div','al-radar-kicker',pick(words.kicker)),make('h3','',pick(words.title)),make('p','',pick(words.intro)));
     const refresh=make('button','al-radar-refresh',pick(words.refresh)); refresh.id='alRadarRefresh'; refresh.type='button';
-    head.append(intro,refresh);
+    const center=make('a','al-radar-refresh',t('مرکز کامل انتشار ↗','Full release center ↗')); center.href='updates/'; center.style.textDecoration='none'; center.style.display='inline-flex'; center.style.alignItems='center';
+    const actions=make('div'); actions.style.display='flex'; actions.style.gap='8px'; actions.style.flexWrap='wrap'; actions.append(center,refresh); head.append(intro,actions);
     const stats=make('div','al-radar-stats'); stats.id='alRadarStats'; stats.setAttribute('aria-live','polite');
     const foot=make('div','al-radar-foot'), state=make('span','al-radar-state',pick(words.loading)), updated=make('span');
     state.id='alRadarState'; state.dataset.state='loading'; updated.id='alRadarUpdated'; foot.append(state,updated);
