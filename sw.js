@@ -1,10 +1,10 @@
 /* AdLand Studio offline shell — public static content only. */
 'use strict';
-const CACHE_NAME='adland-studio-shell-v3';
+const CACHE_NAME='adland-studio-shell-v4';
 const BASE='/AdLandSite/';
 const SHELL=[
   BASE,BASE+'index.html',BASE+'404.html',BASE+'manifest.json',
-  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'promo/',
+  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'updates/',BASE+'promo/',
   BASE+'learning/app-inventor/',BASE+'learning/html-css/',BASE+'learning/python/',BASE+'learning/scratch/',BASE+'learning/tkinter/',
   BASE+'assets/adland-system.css',BASE+'assets/adland-system.js',BASE+'assets/adland-ui.css',
   BASE+'assets/adland-studio-3d.css',BASE+'assets/adland-studio-3d.js',
