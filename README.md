@@ -1,58 +1,109 @@
-# AdLand Studio — Website and app catalogue
+<div align="center">
 
-Public site: https://aradprogramming.github.io/AdLandSite/
+<img src="assets/logo/adland-logo-transparent.svg" width="104" alt="AdLand Studio">
 
-This repository contains the bilingual Persian/English AdLand Studio website, product microsites, app manifest, app assets, and GitHub Actions build workflows.
+# AdLand Studio
 
-## AdLand Studio brand film
+### Creativity : Unlimited
 
-- Promo landing page: [promo/](promo/) — English-first 3D CGI studio film, product catalogue, and responsive playback page.
-- Brand slogan: **Creativity : Unlimited**
-- Film master (35 seconds, 1920×1080, 60 fps, H.264 + AAC, motion-interpolated, electronic score and SFX, no narration): [Watch / download the MP4](https://d2ol7oe51mr4n9.cloudfront.net/user_3L5mG1wji8zJmcoSnEFi79BUGBZ/10e4ea24-1482-43f9-87ef-ead7a2deef0f.mp4)
-- Mobile/low-decode stream: 720p at 60 fps, selected automatically on narrow screens in the promo player.
+**An independent software studio building focused desktop tools, creative utilities and digital experiences.**
 
-## Website architecture
+[Visit the website](https://aradprogramming.github.io/AdLandSite/) · [Explore all products](https://aradprogramming.github.io/AdLandSite/#apps) · [Browse the roadmap](IDEAS-100-WEBSITE-AND-ECOSYSTEM.md)
 
-- `index.html` — main studio homepage and product catalogue.
-- `app-manifest.json` — product versions, pages, icons and release metadata.
-- `assets/adland-language.js` — shared Persian/English language behavior.
-- `assets/adland-ecosystem.js` — shared app experience helpers, support UI and optional sound effects.
-- `assets/adland-face2face.js` — Face2Face feature panel and accessible motion polish.
-- `assets/adland-system.css` / `assets/adland-system.js` — shared interface refresh, product search, favorites, recent apps, 3-product comparison, keyboard command palette, product sharing, portable favorites backup/restore, PWA install prompt, offline-shell registration, reduced-motion behavior and in-browser diagnostics.
-- `sw.js` / `manifest.json` — installable offline-ready public studio shell with cached product pages and shared assets.
-- `assets/adland-studio-3d.css` / `assets/adland-studio-3d.js` — rebuilt 3D homepage, scroll-triggered reveals, pointer-depth interactions and lightweight ambient motion.
-- `assets/adland-universal-glass.css` / `assets/adland-universal-motion.js` — shared glass surfaces and accessible scroll-triggered motion across product, learning and AniDiary renderer pages.
-- `face2face/index.html` — bilingual Face2Face product page.
-- `face2face/index.html` — Face2Face product page and Windows build guide. A public source bundle and prebuilt installer have not yet been published in this repository.
-- `scripts/site_quality.py` — internal-link, asset, manifest and script-syntax checks.
+![Site quality](https://github.com/AradProgramming/AdLandSite/actions/workflows/site-quality.yml/badge.svg)
+![GitHub Pages](https://github.com/AradProgramming/AdLandSite/actions/workflows/pages/pages-build-deployment/badge.svg)
 
-## Local quality checks
+</div>
+
+---
+
+## The studio
+
+AdLand Studio is a connected ecosystem of software products. Each tool is designed around a clear job, with a consistent visual language, bilingual Persian/English experiences where supported, and a focus on practical everyday workflows.
+
+The public website is a static GitHub Pages site. It includes the studio homepage, individual product pages, the product catalogue, learning paths and release information.
+
+## Explore the product universe
+
+| Product | What it does | Platform |
+|---|---|---|
+| [Nexus](https://aradprogramming.github.io/AdLandSite/nexus/) | Focus and work command center | Windows · macOS |
+| [Canvas](https://aradprogramming.github.io/AdLandSite/canvas/) | Visual asset studio and moodboards | Windows · macOS |
+| [Pulse](https://aradprogramming.github.io/AdLandSite/pulse/) | Live system performance telemetry | Windows · macOS |
+| [Frame](https://aradprogramming.github.io/AdLandSite/frame/) | Local image workshop | Windows · macOS |
+| [Atlas](https://aradprogramming.github.io/AdLandSite/atlas/) | Local file intelligence and search | Windows · macOS |
+| [Forge](https://aradprogramming.github.io/AdLandSite/forge/) | JSON, text and data conversion workbench | Windows · macOS |
+| [Prism](https://aradprogramming.github.io/AdLandSite/prism/) | Color and contrast laboratory | Windows · macOS |
+| [Chrono](https://aradprogramming.github.io/AdLandSite/chrono/) | World clocks, stopwatch and countdown | Windows · macOS |
+| [Echo](https://aradprogramming.github.io/AdLandSite/echo/) | Local voice notes and recordings | Windows · macOS |
+| [Relay](https://aradprogramming.github.io/AdLandSite/relay/) | Clipboard history and instant reuse | Windows · macOS |
+| [Orbit](https://aradprogramming.github.io/AdLandSite/orbit/) | App management, versions and downloads | Windows · macOS |
+| [AniDiary](https://aradprogramming.github.io/AdLandSite/anidiary/) | Local-first anime journal | Windows · macOS |
+| [Roshd](https://aradprogramming.github.io/AdLandSite/roshd/) | Persian-first study and planning space | Windows · macOS · Android · iOS |
+| [AdLand AI Tools](https://aradprogramming.github.io/AdLandSite/ai-tools/) | Browser-first prompt, JSON, text, Base64 and Regex tools | Web |
+| [Face2Face](https://aradprogramming.github.io/AdLandSite/face2face/) | Windows-first live meetings and collaboration | Windows |
+| [KeepKit](https://aradprogramming.github.io/AdLandSite/keepkit/) | Offline-first private vault for belongings and documents | Android |
+
+**16 products · one connected studio.** Availability and release status are shown on each product page and in `app-manifest.json`.
+
+## Website capabilities
+
+- **Bilingual experience:** Persian RTL and English LTR support.
+- **Product discovery:** live search, category filters, favorites and recently opened products.
+- **Product Lab:** compare up to three products side by side.
+- **Quick Commands:** keyboard command palette with `Ctrl/⌘ + K`.
+- **Portable preferences:** export and restore favorites and recent history as JSON.
+- **Product sharing:** native share sheet where supported, with a copy-link fallback.
+- **3D interface:** lightweight depth effects, glass surfaces and scroll reveals.
+- **Accessibility:** keyboard navigation, visible focus states and reduced-motion support.
+- **Offline-ready shell:** installable PWA with cached public pages and shared assets.
+- **Local diagnostics:** browser-only self-test for page structure, assets, connectivity and runtime errors. No analytics or telemetry are sent by this check.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Main studio homepage and product catalogue |
+| `*/index.html` | Product microsites |
+| `app-manifest.json` | Product versions, platforms, icons and release metadata |
+| `manifest.json` | Installable web app metadata |
+| `sw.js` | Offline service worker for the public website |
+| `assets/adland-system.*` | Catalogue interactions, comparison, command palette, preferences and diagnostics |
+| `assets/adland-ecosystem.js` | Shared product helpers, support UI and optional sound effects |
+| `assets/adland-studio-3d.*` | Homepage 3D effects and motion |
+| `assets/adland-universal-*` | Shared glass surfaces and accessible motion for product pages |
+| `scripts/site_quality.py` | Link, asset, manifest, catalogue and script checks |
+| `.github/workflows/` | Site quality and platform build workflows |
+
+## Development and quality checks
 
 Requirements: Python 3.10+ and Node.js 20+.
 
 ```bash
 python scripts/site_quality.py
-node --check assets/adland-face2face.js
 node --check assets/adland-system.js
+node --check assets/adland-ecosystem.js
+node --check assets/adland-studio-3d.js
 ```
 
-GitHub Actions runs the same quality checks on pushes and pull requests.
+The Site Quality workflow runs on pushes and pull requests. It checks local links and assets, catalogue/manifest consistency, PWA metadata, inline JavaScript and JavaScript syntax.
 
-## Face2Face
+## Release notes
 
-Face2Face is a Windows-first desktop meeting application. It includes a Node LAN host, Electron desktop shell, room and chat signaling, WebRTC media, device controls, optional sound cues, screen sharing, and file/code sharing. It is intended for small trusted local-network meetings; zero latency is not guaranteed and the GitHub Pages website does not host a running call server.
+- **KeepKit:** the supplied v1.0.0 APK/AAB are unsigned release artifacts. Public downloads remain disabled until a signed, validated release is available.
+- **Face2Face:** a Windows-first source project and build guide are documented on its product page. A signed public installer is not currently published.
+- **Roshd:** platform builds are handled by dedicated Flutter workflows; their current CI status should be checked in the Actions tab before treating a build as release-ready.
 
-A Windows source ZIP was generated and is available as a separate conversation attachment, but has not been uploaded into this repository. On Windows, the included source project can be built with Node.js 20+ using `launch-windows.bat` or `build-windows.bat`; a prebuilt signed installer has not been published here.
+## Brand film
 
-## Roadmaps
+The [AdLand Studio promo page](https://aradprogramming.github.io/AdLandSite/promo/) presents the studio and its product universe.
 
-- `IDEAS-100-WEBSITE-AND-ECOSYSTEM.md` — 100 new ideas across the site, apps, accessibility, performance, security and release engineering.
-- [Face2Face feature roadmap](face2face/).
+- Master: 35 seconds · 1920×1080 · 60 fps · H.264 + AAC.
+- Mobile stream: 720p at 60 fps, selected for narrower screens.
 
-## Publishing
+## Roadmap and contribution
 
-The site is published using GitHub Pages from the repository. Keep asset paths relative or prefixed for the `/AdLandSite/` project path. Do not publish credentials, signing keys, local certificates or private customer data.
+- [100 ideas for the website and ecosystem](IDEAS-100-WEBSITE-AND-ECOSYSTEM.md)
+- [Face2Face feature roadmap](face2face/)
 
-## AdLand system refresh
-
-The homepage includes a browser-only self-test (also available from the navigation health control), product search, category filters, favorites and recently opened products. Preferences are stored only in the current browser. Brand marks use an SVG-first loading path with a second local SVG and inline-vector fallback; the PWA manifest contains distinct SVG and PNG icon entries. The self-test reports page structure, logo rendering, core script references, image loading, network state and runtime errors without sending telemetry.
+Before publishing, validate the site and confirm that no credentials, signing keys, local certificates or private customer data are included. Never commit production signing keys or secrets.
