@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22",
+  "generatedAt": "2026-12-02",
   "manager": {
     "name": "Orbit",
     "version": "1.0.0",
@@ -421,6 +421,27 @@
           ],
           "version": "1.2.0",
           "notesEn": "Product page and Windows build guide are published; a downloadable source bundle and prebuilt signed installer are not hosted on the website yet."
+        }
+      }
+    },
+    {
+      "name": "KeepKit",
+      "version": "1.0.0",
+      "tag": "keepkit-v1.0.0",
+      "icon": "assets/icons/projects/KeepKit_icon.svg",
+      "site": "keepkit/",
+      "descFa": "خزانه آفلاین و خصوصی برای وسایل، رسیدها، ضمانت‌نامه‌ها و یادآورها.",
+      "descEn": "An offline-first private vault for belongings, receipts, warranties and reminders.",
+      "platforms": {
+        "android": {
+          "status": "release-pending",
+          "architectures": [
+            "arm64",
+            "x64"
+          ],
+          "publicFormat": "APK",
+          "minSdk": 26,
+          "notesEn": "The supplied APK and AAB are unsigned release builds. Public downloads will be enabled after signing and validation."
         }
       }
     }
