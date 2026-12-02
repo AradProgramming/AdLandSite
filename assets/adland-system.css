@@ -80,8 +80,8 @@ body{color-scheme:dark}
   border-radius:10px;background:#ffffff05;color:#aab3b9;font:800 17px/1 Manrope;
   transition:transform .2s,border-color .2s,background .2s,color .2s;
 }
-.al-favorite:hover{transform:translateY(-2px);border-color:#7faeff66;color:#f4d98c}
-.al-favorite[aria-pressed="true"]{color:#f6d47c;border-color:#7faeff66;background:#7faeff12}
+.al-favorite:hover{transform:translateY(-2px);border-color:#7faeff66;color:#b8d8ff}
+.al-favorite[aria-pressed="true"]{color:#a8d5ff;border-color:#7faeff66;background:#7faeff12}
 .al-app-empty{
   margin:14px 0;padding:26px;border:1px dashed #7faeff35;border-radius:16px;
   color:#87939a;text-align:center;background:#7faeff06;font-size:13px;
