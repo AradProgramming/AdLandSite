@@ -56,7 +56,7 @@ function productState(app){const values=Object.values(app.platforms||{}).map(v=>
 function render(){
 const q=$('#search').value.trim().toLocaleLowerCase();
 const visible=allApps.filter(app=>{
-const state=productState(app),matchesFilter=filter==='all'||(filter==='available'&&(state==='available'||state==='mixed'))||(filter==='pending'&&state==='pending')||(filter==='build'&&state==='build');
+const states=Object.values(app.platforms||{}).map(v=>v.status),matchesFilter=filter==='all'||(filter==='available'&&states.includes('available'))||(filter==='pending'&&states.some(v=>v==='release-pending'||v==='unsigned-build'))||(filter==='build'&&states.some(v=>v==='build'||v==='build-guide-available'));
 return matchesFilter&&(!q||(app.name+' '+app.site+' '+app.version+' '+Object.keys(app.platforms||{}).join(' ')).toLocaleLowerCase().includes(q));
 });
 const root=$('#apps');root.replaceChildren();
