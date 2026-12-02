@@ -11,7 +11,6 @@ const SHELL=[
   BASE+'assets/adland-ecosystem.js',BASE+'assets/adland-language.js',BASE+'assets/adland-face2face.js',
   BASE+'assets/adland-universal-glass.css',BASE+'assets/adland-universal-motion.js',
   BASE+'assets/learning.css',BASE+'assets/learning-site.js',BASE+'app-manifest.json',BASE+'sitemap.xml',
-  BASE+'assets/learning.css',BASE+'assets/learning-site.js',BASE+'app-manifest.json',BASE+'sitemap.xml',
   BASE+'assets/logo/adland-logo.svg',BASE+'assets/logo/adland-logo-transparent.svg',
   BASE+'assets/icons/projects/KeepKit_icon.svg'
 ];
