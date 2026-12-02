@@ -229,7 +229,9 @@ def main() -> int:
     required_controls = ("id=\"adlandAppSearch\"", "id=\"alAppCount\"",
                          "id=\"alAppReset\"", "id=\"alAppEmpty\"",
                          "id=\"alHealthBtn\"", "id=\"adlandSelfTest\"",
-                         "data-filter=\"favorites\"", "data-filter=\"recent\"")
+                         "data-filter=\"favorites\"", "data-filter=\"recent\"",
+                         "id=\"alCommandOpen\"", "id=\"alCompareOpen\"",
+                         "id=\"alExportFavorites\"", "id=\"alImportFavorites\"")
     for control in required_controls:
         if control not in home:
             errors.append(f"Homepage is missing an AdLand system control: {control}")
@@ -237,6 +239,14 @@ def main() -> int:
                          "developer: ['forge', 'ai-tools', 'face2face']"):
         if filter_group not in system_js:
             errors.append(f"System catalogue category coverage is incomplete: {filter_group}")
+    for feature in ("alCompareDialog", "alCommandPalette", "alExportFavorites",
+                    "alImportFavorites", "navigator.serviceWorker.register"):
+        if feature not in system_js:
+            errors.append(f"AdLand product experience is missing feature: {feature}")
+    if not (ROOT / "sw.js").is_file():
+        errors.append("Offline service worker sw.js is missing.")
+    if 'data-app-slug="keepkit"' not in home or "utility: ['relay', 'keepkit']" not in system_js:
+        errors.append("KeepKit must be present in the homepage and utility catalogue filter.")
     try:
         pwa_manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
         pwa_icons = pwa_manifest.get("icons", [])
