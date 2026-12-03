@@ -45,11 +45,15 @@ def main() -> int:
         app = APP_JS.read_text(encoding="utf-8", errors="replace")
         for marker in ("function canApprove(view)", "function canPublish(view)",
                        'data-transition="approve"', 'data-transition="publish"',
-                       "new Date(row.publish_at).getTime()<=Date.now()"):
+                       "new Date(row.publish_at).getTime()<=Date.now()",
+                       "const shouldCreateUser=email===OWNER_EMAIL;",
+                       "signInWithOtp({email,options:{shouldCreateUser,emailRedirectTo}})"):
             if marker not in app:
                 errors.append(f"Brand Engine editorial workflow is missing required behavior: {marker}")
         if "payload={status:action==='approve'?'approved':'published',updated_at:new Date().toISOString()}" not in app:
             errors.append("Editorial transitions must update status and updated_at only.")
+        if "state.db.auth.signUp(" in app:
+            errors.append("Brand Engine must not use the password-required signUp fallback; owner bootstrap must use the restricted OTP path.")
     else:
         errors.append("Brand Engine application script is missing.")
     if WORKFLOW_MIGRATION.is_file():

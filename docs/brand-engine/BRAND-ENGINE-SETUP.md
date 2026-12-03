@@ -32,7 +32,7 @@ The first-party Brand Engine JavaScript, CSS, public configuration and same-orig
    Avoid broad wildcard redirects for production.
 3. Ensure the Email provider is enabled. Current public Auth settings show email enabled, sign-up enabled and email confirmation required.
 4. The hosted Site URL / redirect allowlist is not exposed by the available project API, so its current value has not been independently verified. Do not assume the values in `supabase/config.toml` automatically changed the hosted dashboard settings.
-5. On the Brand Engine login screen, enter the owner email and request the secure link. Open the email, confirm the address, then return to the same Brand Engine page and sign in.
+5. On the Brand Engine login screen, enter the owner email and request the secure link. The UI calls Supabase signInWithOtp with shouldCreateUser=true only for the exact configured owner email; all other addresses use shouldCreateUser=false. This bootstraps the owner through the email OTP flow without asking for a password. Open the email, confirm the address, then return to the same Brand Engine page and sign in.
 6. After the owner account is confirmed and access works, disable public signups if they are not needed. Future team members should be invited by the owner through the Brand Engine member-management workflow.
 
 Never send passwords, OTP codes, magic links, service-role keys or other secrets in chat. Do not place service-role keys in the browser or Git repository.
@@ -98,3 +98,9 @@ The public Brand Engine route and same-origin Supabase client are deployed. Live
 
 ## Latest setup checkpoint — 2026-12-03
 The user confirmed saving both hosted Auth URL fields with the exact production Brand Engine URL and confirmed that the sign-in page opens. This advances the manual dashboard configuration gate, but real owner authentication has not yet been tested. The next step requires the user's explicit authorization to request the owner sign-in email for aradprogramming@gmail.com. Do not send an email or create an account before that authorization. After the user confirms the email, perform real-session owner, role, RLS, Storage and member-management tests.
+
+
+## Owner OTP bootstrap fix — 2026-12-03
+- Removed the broken fallback to auth.signUp() without a password, which caused Supabase Signup requires a valid password error.
+- The sign-in form now uses one OTP path: shouldCreateUser is true only when the normalized email exactly matches the fixed owner email; other emails remain sign-in-only and cannot self-register through this UI.
+- This preserves the intended passwordless Secure Sign In experience. Real email delivery and owner session still require live verification after deployment.
