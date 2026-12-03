@@ -97,3 +97,9 @@ Then bootstrap and verify the owner account `aradprogramming@gmail.com`. Do not 
 - Separate non-site workflows: Roshd runs #228 and #248 reported failure with zero jobs returned by the Actions API; AdLand macOS Editions run #406 was cancelled. These do not affect the deployed static website or passing Site Quality workflow and are not represented as successful product builds.
 - Canonical full workspace snapshot is SHA-256 verified. Current file counts, byte totals, comparison counts and mismatch results are recorded in D:\AdLand\07_Backups\FULL-WORKSPACE-20261202-223535\snapshot-verification.json.
 - Owner authentication remains pending until the hosted Supabase Auth Site URL / redirect allowlist are configured and the owner email is confirmed. No owner email was sent during this deployment.
+
+
+## Latest user-confirmed Auth setup — 2026-12-03
+- User reports that Supabase Dashboard → Authentication → URL Configuration was saved with both Site URL and Redirect URL set to https://aradprogramming.github.io/AdLandSite/brand-engine/.
+- User confirms the public Brand Engine page opens. This is a user-reported page-load confirmation, not an independently repeated browser test in this update.
+- Real owner authentication remains pending. Do not send the owner email or create/confirm the account without explicit user authorization. After authorization, verify email confirmation, owner session, owner-only member management, role permissions, RLS and private Storage.

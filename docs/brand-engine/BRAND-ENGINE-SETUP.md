@@ -94,3 +94,7 @@ Detailed local model and gateway instructions:
 
 ## Live browser verification (2026-12-03)
 The public Brand Engine route and same-origin Supabase client are deployed. Live Puppeteer verification returned HTTP 200, loaded the actual Supabase browser client and public config, displayed the sign-in view, and reported no failed assets or browser errors. The 390px mobile layout and English language switch also passed. Owner authentication is still pending hosted Auth URL configuration and owner email confirmation.
+
+
+## Latest setup checkpoint — 2026-12-03
+The user confirmed saving both hosted Auth URL fields with the exact production Brand Engine URL and confirmed that the sign-in page opens. This advances the manual dashboard configuration gate, but real owner authentication has not yet been tested. The next step requires the user's explicit authorization to request the owner sign-in email for aradprogramming@gmail.com. Do not send an email or create an account before that authorization. After the user confirms the email, perform real-session owner, role, RLS, Storage and member-management tests.
