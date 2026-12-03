@@ -53,3 +53,8 @@ Both Face2Face archives declare version 1.2.0. Prior static comparison found the
 - Recomputed SHA-256 for all three original ZIPs in the canonical `Source-Archives` folders; all three matched the import report.
 - Compared every extracted source file with its GitHub mirror by relative path and SHA-256: AdLand Meet 14/14, Face2Face source archive 18/18, Face2Face 1.2.0 site package 18/18.
 - Total extracted source files independently re-hashed across canonical and GitHub copies: 50; missing, extra or hash-mismatched files: 0.
+
+## Original archive mirrors in GitHub
+- All three original source ZIPs are now mirrored under `products/desktop-apps/source-archives/` as well as retained in the canonical product `Source-Archives` folders.
+- The repository `.gitignore` now has narrow exceptions for only these three named source archives; ordinary ZIP/release artifacts remain ignored.
+- The three GitHub archive copies were SHA-256 verified against their canonical copies and the import manifest.

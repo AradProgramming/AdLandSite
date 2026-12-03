@@ -26,7 +26,7 @@ credentials.json
 *.msi
 *.apk
 *.aab
-*.zip
+*.zip`r`n!products/desktop-apps/source-archives/AdLand-Meet.zip`r`n!products/desktop-apps/source-archives/Face2Face-Windows-Source.zip`r`n!products/desktop-apps/source-archives/Face2Face-Windows-Source-1.2.0.zip
 *.7z
 *.tar
 *.gz
