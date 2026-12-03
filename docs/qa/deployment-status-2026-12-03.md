@@ -103,3 +103,8 @@ Then bootstrap and verify the owner account `aradprogramming@gmail.com`. Do not 
 - User reports that Supabase Dashboard → Authentication → URL Configuration was saved with both Site URL and Redirect URL set to https://aradprogramming.github.io/AdLandSite/brand-engine/.
 - User confirms the public Brand Engine page opens. This is a user-reported page-load confirmation, not an independently repeated browser test in this update.
 - Real owner authentication remains pending. Do not send the owner email or create/confirm the account without explicit user authorization. After authorization, verify email confirmation, owner session, owner-only member management, role permissions, RLS and private Storage.
+
+## Owner OTP bootstrap correction ? 2026-12-03
+- The owner-only passwordless bootstrap now uses Supabase signInWithOtp with shouldCreateUser enabled only for the fixed owner email; other addresses cannot self-register through the page.
+- Static source audit now enforces this path and rejects the previous auth.signUp-without-password fallback.
+- User confirmed hosted Auth Site URL and Redirect URL are saved and explicitly authorized initiating the owner sign-in email. The code change is prepared on a feature branch; deployment and real email/session tests remain pending.

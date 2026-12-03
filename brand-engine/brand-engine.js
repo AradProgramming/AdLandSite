@@ -779,20 +779,12 @@ async function boot(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast(tr('invalid_email'));return;}
   btn.disabled=true;$('#authFeedback').textContent=tr('sending');
   const emailRedirectTo=location.origin+location.pathname;
-  let {error}=await state.db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo}});
-  if(error&&email==='aradprogramming@gmail.com'){
-    const activation=await state.db.auth.signUp({email,options:{emailRedirectTo}});
-    const owner=activation.data?.user;
-    const identities=owner?.identities;
-    if(!activation.error&&owner&&Array.isArray(identities)&&identities.length>0){
-      btn.disabled=false;
-      $('#authFeedback').textContent=state.lang==='fa'?'پیام فعال‌سازی حساب مالک ارسال شد. ایمیل را تأیید کن و سپس از همین صفحه وارد شو.':'An owner activation link was sent. Confirm the email, then sign in here.';
-      return;
-    }
-    if(activation.error)error=activation.error;
-    else error={message:state.lang==='fa'?'حساب مالک ممکن است از قبل وجود داشته باشد. ایمیل را بررسی کن یا تنظیمات ورود را بررسی کن.':'The owner account may already exist. Check the inbox or review the Auth setup.'};
-  }
-  btn.disabled=false;$('#authFeedback').textContent=error?error.message:(state.lang==='fa'?'اگر این ایمیل دعوت شده و تأیید شده باشد، لینک ورود ارسال می‌شود. ایمیلت را بررسی کن.':'If this email is invited and verified, a sign-in link will arrive shortly. Check your inbox.');
+  // Only the fixed owner identity may bootstrap through OTP signup.
+  // All other addresses must already exist; the UI never exposes public registration.
+  const shouldCreateUser=email===OWNER_EMAIL;
+  const {error}=await state.db.auth.signInWithOtp({email,options:{shouldCreateUser,emailRedirectTo}});
+  btn.disabled=false;
+  $('#authFeedback').textContent=error?error.message:(state.lang==='fa'?'اگر حساب مالک برای این ایمیل ایجاد یا از قبل ثبت شده باشد، لینک امن ورود ارسال می‌شود. ایمیلت را بررسی کن.':'If this is the owner email, a secure activation/sign-in link has been requested. Check your inbox.');
  });
  $('#engineNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;state.view=b.dataset.view;renderView();});
  bindPanel();
