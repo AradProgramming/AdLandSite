@@ -62,3 +62,6 @@ Both Face2Face archives declare version 1.2.0. Prior static comparison found the
 ## Continuous integration
 - Added `.github/workflows/desktop-products-quality.yml`.
 - On relevant pushes and pull requests it verifies all three source ZIPs against `source-archives/SHA256SUMS`, runs ZIP integrity checks, checks JavaScript syntax and executes all three Node test suites.
+
+- GitHub Actions Desktop product quality PR run #2 completed successfully: all three ZIP SHA-256 checks, ZIP integrity checks, JavaScript syntax checks and all three Node test suites passed.
+- GitHub Actions Site quality PR run #125 also completed successfully for the same commit.
