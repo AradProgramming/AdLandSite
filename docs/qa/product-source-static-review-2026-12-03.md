@@ -58,3 +58,7 @@ Both Face2Face archives declare version 1.2.0. Prior static comparison found the
 - All three original source ZIPs are now mirrored under `products/desktop-apps/source-archives/` as well as retained in the canonical product `Source-Archives` folders.
 - The repository `.gitignore` now has narrow exceptions for only these three named source archives; ordinary ZIP/release artifacts remain ignored.
 - The three GitHub archive copies were SHA-256 verified against their canonical copies and the import manifest.
+
+## Continuous integration
+- Added `.github/workflows/desktop-products-quality.yml`.
+- On relevant pushes and pull requests it verifies all three source ZIPs against `source-archives/SHA256SUMS`, runs ZIP integrity checks, checks JavaScript syntax and executes all three Node test suites.

@@ -1,0 +1,56 @@
+name: Desktop product quality
+
+on:
+  push:
+    branches: [main, 'feature/adland-intelligence-ecosystem-2026-12']
+    paths:
+      - 'products/desktop-apps/**'
+      - '.github/workflows/desktop-products-quality.yml'
+  pull_request:
+    branches: [main, 'feature/ecosystem-pulse-keepkit']
+    paths:
+      - 'products/desktop-apps/**'
+      - '.github/workflows/desktop-products-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  product-tests:
+    name: Source integrity, syntax and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original source archives
+        working-directory: products/desktop-apps/source-archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          for archive in ./*.zip; do
+            unzip -t "$archive" >/dev/null
+            echo "ZIP integrity passed: $archive"
+          done
+      - name: Run syntax checks and test suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          projects=(
+            products/desktop-apps/adland-meet
+            products/desktop-apps/face2face-source-archive
+            products/desktop-apps/face2face-1.2.0-site-package
+          )
+          for project in "${projects[@]}"; do
+            echo "::group::${project}"
+            while IFS= read -r -d '' file; do
+              node --check "$file"
+            done < <(find "$project" -type f -name '*.js' -print0)
+            (cd "$project" && node --test)
+            echo "::endgroup::"
+          done

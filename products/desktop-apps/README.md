@@ -41,3 +41,7 @@ Outer transfer bundle SHA-256: `155a3365817601da1cc5e7ff30fc803f99716d48bc8a1cb1
 - Review the product-specific README and `docs/qa/product-source-static-review-2026-12-03.md` before development or release.
 - KeepKit source has not been recovered; its checksum sidecar is not a source archive.
 - Release binaries belong in `D:\AdLand\04_Releases\Installers`, never mixed into source folders.
+
+## Continuous integration
+- Added `.github/workflows/desktop-products-quality.yml`.
+- On relevant pushes and pull requests it verifies all three source ZIPs against `source-archives/SHA256SUMS`, runs ZIP integrity checks, checks JavaScript syntax and executes all three Node test suites.
