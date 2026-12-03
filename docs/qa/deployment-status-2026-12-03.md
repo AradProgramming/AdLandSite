@@ -65,8 +65,8 @@ Then bootstrap and verify the owner account `aradprogramming@gmail.com`. Do not 
 
 - Canonical root: `D:\AdLand`
 - Snapshot: `D:\AdLand\07_Backups\FULL-WORKSPACE-20261202-223535\AdLand`
-- Verified source/snapshot: 806 files / 806 files; 22,421,263,746 bytes on both sides.
-- 5,146 SHA-256 comparisons recorded; zero missing files, extra files, size mismatches or hash mismatches.
+- Verified source/snapshot inventories match; current counts and byte totals are in snapshot-verification.json.
+- The latest snapshot verification records zero missing files, extra files, size mismatches or hash mismatches.
 - Private credentials and private local AI memory are excluded from the unencrypted snapshot.
 
 
