@@ -19,7 +19,7 @@ PR #9, "Publish AdLand Studio ecosystem and Brand Engine foundation", was merged
 | `https://aradprogramming.github.io/AdLandSite/updates/` | HTTP 200 | Updates page is deployed |
 | `https://aradprogramming.github.io/AdLandSite/sitemap.xml` | HTTP 200 | Sitemap is deployed |
 | Brand Engine JS / CSS / public config | HTTP 200 | Required first-party assets respond |
-| Supabase JS CDN 2.120.0 | HTTP 200 | Browser client library is reachable |
+| Vendored Supabase JS 2.120.0 | Local browser QA passed | Same-origin client bundle is pinned and hash-verified |
 
 The live HTTP checks confirm deployment, not successful owner authentication or full browser interaction.
 
@@ -74,3 +74,15 @@ Then bootstrap and verify the owner account `aradprogramming@gmail.com`. Do not 
 - Narrowed `.github/workflows/build-roshd-v2.yml` push path filters to `roshd-app/**` and the Roshd project icon only. Website-only edits under `roshd/` and workflow-file edits no longer start a full multi-platform app build.
 - The Roshd runs from the publication commit remain recorded as failures with zero jobs; this change prevents the website route from needlessly invoking that app pipeline on future site-only changes.
 - AniDiary Windows build completed successfully, its macOS build was cancelled, and the release job was skipped because both platform jobs are required.
+## Brand Engine startup reliability fix — 2026-12-03
+- The console previously loaded Supabase JS from jsDelivr during startup. The browser smoke test on ARADPC could not load that external script reliably, leaving the auth view uninitialized even though the public page and config responded.
+- Replaced the external dependency with a same-origin vendored @supabase/supabase-js 2.120.0 UMD bundle (222,811 bytes) and included the MIT license and package provenance.
+- Vendored bundle SHA-256: 41D8BB734A812C41B876A55BEB410FE817B5F3910EFFA2C0CAE5199EFDD1E474.
+- Added scripts/brand_engine_asset_audit.py and a Site Quality CI step to enforce the exact bundle hash, local script reference, and license/provenance files.
+- Local Puppeteer smoke test over HTTP 127.0.0.1:18769: HTTP 200; real Supabase client and public config loaded; Persian RTL login screen visible; no missing images, failed requests or console errors; language toggle passed; 390px mobile viewport had no horizontal overflow.
+- Site Quality: passed (36 pages, 16 manifest entries); Release Audit: passed (36 pages, zero errors/warnings); Desktop product tests: 14/14 passed.
+- Owner authentication remains a separate release gate: hosted Auth Site URL/redirect allowlist and first confirmed owner account still require setup. No owner email was triggered and no user credentials were handled.## Editorial approval and publishing controls — 2026-12-03
+- Added role-aware content actions to Brand Engine: approvers can approve draft/in-review/scheduled items without edit/delete controls; publishers can publish approved items once their scheduled time is due; managers retain edit/delete controls.
+- Status changes update only status and updated_at. The existing database trigger in migration 202612020003_content_approval_workflow.sql verifies approval/publishing permissions and blocks approvers/publishers from modifying article content.
+- The publish action is hidden for future-dated items. There is no background auto-publisher configured; a publisher must trigger the action when the scheduled time arrives.
+- Browser role smoke tests with isolated mock data passed: approver can approve without edit/delete; publisher can publish an approved item without edit/delete; future-dated approved content exposes no publish action. Zero browser console errors.

@@ -21,5 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Audit Brand Engine pinned Supabase client
+        run: python scripts/brand_engine_asset_audit.py
       - name: Audit links, assets, manifest and script syntax
         run: python scripts/site_quality.py

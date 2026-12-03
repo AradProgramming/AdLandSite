@@ -21,7 +21,7 @@ The Brand Engine route is now deployed and returns HTTP 200:
 
 `https://aradprogramming.github.io/AdLandSite/brand-engine/`
 
-The first-party Brand Engine JavaScript, CSS, public configuration and Supabase JS CDN were also checked and returned HTTP 200. This confirms delivery of the files, not successful login or full interactive QA.
+The first-party Brand Engine JavaScript, CSS, public configuration and same-origin vendored Supabase JS client are deployed. The pinned UMD bundle is 222,811 bytes and its SHA-256 is recorded in assets/vendor/README.md. This removes the third-party CDN from the console startup path; it does not by itself prove successful owner login.
 
 ## Owner bootstrap — one-time action
 
@@ -57,7 +57,7 @@ Still required after owner bootstrap:
 
 `assets/brand-engine-config.js` contains only the public project URL and publishable key. These values are intended for browser use; database RLS and server-side authorization remain the security boundary. Never put a service-role or secret key in this file.
 
-If the setup notice appears despite the public config being present, check that the Supabase JS CDN loaded and that the published config file is current.
+If the setup notice appears despite the public config being present, check that assets/vendor/supabase-js-2.120.0.js and the published public config file both load successfully.
 
 ## Owner-controlled roles
 
@@ -86,3 +86,8 @@ Detailed local model and gateway instructions:
 7. Verify sitemap, robots, canonical links, PWA service worker and offline shell.
 8. Restore Ollama models and the local gateway on ARADPC if local AI chat is still required.
 9. Complete backup, restore and rollback checks before switching DNS or removing the old host.
+## Editorial approval and publishing controls — 2026-12-03
+- Added role-aware content actions to Brand Engine: approvers can approve draft/in-review/scheduled items without edit/delete controls; publishers can publish approved items once their scheduled time is due; managers retain edit/delete controls.
+- Status changes update only status and updated_at. The existing database trigger in migration 202612020003_content_approval_workflow.sql verifies approval/publishing permissions and blocks approvers/publishers from modifying article content.
+- The publish action is hidden for future-dated items. There is no background auto-publisher configured; a publisher must trigger the action when the scheduled time arrives.
+- Browser role smoke tests with isolated mock data passed: approver can approve without edit/delete; publisher can publish an approved item without edit/delete; future-dated approved content exposes no publish action. Zero browser console errors.
