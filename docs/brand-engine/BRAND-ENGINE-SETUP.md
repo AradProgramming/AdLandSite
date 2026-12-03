@@ -17,7 +17,7 @@ Owner identity: `aradprogramming@gmail.com`
 
 ## Owner bootstrap — one-time action
 
-1. Open the AdLand website and go to `/brand-engine/`.
+1. **Do not attempt owner login yet.** On 2026-12-03 the public site root returned HTTP 200, but `https://aradprogramming.github.io/AdLandSite/brand-engine/` returned HTTP 404. The Brand Engine route is present on the feature branch but is not deployed yet. Wait until an approved deployment includes this route, then open it.
 2. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to:
    `https://aradprogramming.github.io/AdLandSite/brand-engine/`
 3. Add this exact URL to the Redirect URLs allowlist:
