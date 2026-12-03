@@ -1,0 +1,17 @@
+{
+  "name": "Face2Face",
+  "short_name": "Face2Face",
+  "description": "Windows-first live meetings, file sharing and collaboration by AdLand Studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a14",
+  "theme_color": "#0a0a16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

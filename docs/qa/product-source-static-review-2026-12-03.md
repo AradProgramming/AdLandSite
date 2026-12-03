@@ -1,51 +1,50 @@
-# AdLand product source intake — static review and isolated test report
+# AdLand product source intake — verification and Windows test report
 
 Date: 2026-12-03
-Status: Reviewed in an isolated Linux sandbox; Windows workspace import is still pending.
+Status: Imported into the canonical workspace; archive integrity, extracted content and source-level tests verified. Not a production release.
 
-## Source bundle integrity
+## Transfer and archive integrity
+- Outer archive: `AdLand-Product-Source-Intake-2026-12-02.zip`
+- Outer SHA-256: `155a3365817601da1cc5e7ff30fc803f99716d48bc8a1cb12229c0be87453fe2` — exact match on ARADPC.
+- Import script: `D:\\AdLand\\08_Inbox\\Transfers\\import-source-intake.ps1`
+- Import exit code: 0; report: `D:\\AdLand\\05_Documentation\\QA\\product-source-intake-import.json`
+- Three embedded archives copied into product-specific Source-Archives folders and extracted. Each is marked `verified-and-imported` in the import report.
+- No project code was executed by the import script. No dependency installation or installer build was run.
 
-- Outer archive: AdLand-Product-Source-Intake-2026-12-02.zip
-- SHA-256: 155a3365817601da1cc5e7ff30fc803f99716d48bc8a1cb12229c0be87453fe2
-- Outer ZIP integrity test: passed.
-- Embedded archives: all three passed ZIP integrity checks and matched the embedded manifest's size and SHA-256 values.
-- No project code was executed as part of extraction or static inspection. The project test suites were then run separately in an isolated sandbox.
+## Imported projects
+| Project | Source location | Archive status |
+|---|---|---|
+| AdLand Meet | `02_Products/Desktop-Apps/AdLand-Meet/Source-Intake-2026-12-02/` | Imported; original ZIP retained |
+| Face2Face (source archive) | `02_Products/Desktop-Apps/Face2Face/Source-Intake-2026-12-02/Face2Face-Windows-Source/` | Imported; original ZIP retained |
+| Face2Face 1.2.0 site package | `02_Products/Desktop-Apps/Face2Face/Source-Intake-2026-12-02/Face2Face-Windows-Source-1.2.0/` | Imported; original ZIP retained |
 
-## Included projects
+Both Face2Face archives declare version 1.2.0. Prior static comparison found their relative files identical except `public/favicon.ico`; both originals remain preserved and neither overwrote the other.
 
-### AdLand-Meet
-- 17 archive entries; zero declared runtime dependencies.
-- Node.js 20+; built-in HTTP(S), WebSocket signaling and browser WebRTC.
-- Syntax checks passed for server.js, public/app.js and public/lan-socket.js.
-- Node test suite: 4 passed, 0 failed.
+## ARADPC / Windows verification
+- Runtime: Node.js v24.22.2; npm v11.19.1.
+- AdLand Meet: JavaScript syntax checks produced no errors; Node test suite 4 passed, 0 failed.
+- Face2Face source archive: JavaScript syntax checks produced no errors; Node test suite 5 passed, 0 failed.
+- Face2Face 1.2.0 site package: JavaScript syntax checks produced no errors; Node test suite 5 passed, 0 failed.
+- Total: 14 test cases passed across the three imported source trees; 0 failures.
+- No npm install, Electron build, Windows installer build, device/camera/microphone call, multi-device LAN session, firewall validation, penetration test, or public deployment test was performed.
 
-### Face2Face
-- Two source archives both declare version 1.2.0.
-- Their relative file contents are identical except public/favicon.ico (5,391 bytes vs 129,655 bytes). Keep both originals for provenance; do not silently overwrite either.
-- Node.js 20+; Electron and electron-builder are dev dependencies.
-- Syntax checks passed for server.js, public/app.js, public/lan-socket.js, electron/main.js and electron/preload.js.
-- Node test suite: 5 passed, 0 failed.
+## Security and release gates
+1. These are LAN-oriented starter applications. Their host servers bind to `0.0.0.0:4173`; do not expose them directly to the public internet.
+2. Room passcodes are not a replacement for user accounts, host authorization, or enterprise identity.
+3. Face2Face Electron renderer settings include context isolation, sandboxing, disabled Node integration and web security. Its media permission origin checks still need tightening to the app's own trusted loopback origin before release.
+4. Validate HTTPS/WSS, TURN, rate limits, connection caps, file cleanup, room authorization and privacy behavior before any public deployment.
+5. Keep source archives immutable; create development branches/copies for changes. Do not create release installers until the release checklist and Windows end-to-end tests pass.
+6. KeepKit source is still missing; its checksum sidecar is not the source ZIP. No KeepKit build or release is claimed.
 
-## Security and deployment notes
+## Next engineering steps
+1. Review both apps' architecture and prepare a prioritized product backlog.
+2. Harden Electron media/display-capture permission origin checks.
+3. Add authenticated room ownership, host moderation, persistence, rate limits and abuse controls.
+4. Validate camera/microphone, screen share, reconnects, file transfer and cleanup across Windows + Android + another PC.
+5. Only then build signed/tested Windows artifacts and publish release notes.
 
-1. Both LAN servers default to 0.0.0.0:4173. They are LAN-oriented starter applications, not authenticated internet services. Do not expose them directly to the public internet.
-2. Public rooms permit joining without a passcode; private rooms use a room passcode. This is not a full user-account or enterprise identity system.
-3. Face2Face file sharing requires a current room participant socket ID, limits individual files to 64 MB and stores files temporarily; the app removes temporary files at process exit. Validate behavior and cleanup on Windows before release.
-4. Electron renderer configuration enables contextIsolation, disables nodeIntegration, enables sandbox and webSecurity. However, the permission request handler currently treats any HTTPS requesting origin as safe while navigation also permits HTTPS destinations. Tighten media/display-capture permission grants to the app's own loopback origin before shipping.
-5. Add rate limits / connection caps and enforce WebSocket protocol requirements before internet-facing deployment.
-6. Camera/microphone access from other devices over plain LAN HTTP is restricted by browsers. Trusted HTTPS and a suitable TURN strategy may be needed for reliable cross-network calls.
-
-## Test scope and limitations
-
-- Tests ran with Node.js v22.16.0 in an isolated Linux sandbox, not on ARADPC/Windows.
-- No npm packages were installed.
-- No Electron build, Windows installer, real camera/microphone call, LAN multi-device test, firewall test, penetration test, or deployed-host test was performed.
-- Source archives have not yet been imported into D:\AdLand because the remote Windows device cannot read this chat attachment directly. The import script remains no-clobber and hash-verifying.
-
-## Next actions
-
-1. Transfer the outer ZIP to ARADPC Downloads (open this same conversation on ARADPC and download the attached ZIP).
-2. Run D:\AdLand\08_Inbox\Transfers\import-source-intake.ps1.
-3. Verify import report, archive hashes and extracted trees; then run Windows-specific checks in a disposable test copy.
-4. Review and harden the Electron media permission origin before packaging.
-5. Recover the missing KeepKit source archive separately.
+## Website regression checks after source mirroring
+- Website-only QA was explicitly scoped to the website tree; the newly mirrored desktop application source packages under `products/` are tested separately and are not miscounted as website pages.
+- `scripts/site_quality.py`: passed — 36 website HTML pages, 16 manifest entries, local links/assets, inline scripts and JavaScript syntax.
+- `scripts/site_release_audit.py`: passed — 36 website pages, zero errors and zero warnings; all checked titles, language attributes, viewports, descriptions, canonical URLs, headings, image alt text, control labels and link names passed.
+- `git diff --check`: passed before commit.

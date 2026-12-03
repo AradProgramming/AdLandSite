@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT.parent.parent / "05_Documentation" / "QA"
-SKIP = {".git", "node_modules", "release"}
+SKIP = {".git", "node_modules", "release", "products"}
 
 class AuditParser(HTMLParser):
     def __init__(self):
