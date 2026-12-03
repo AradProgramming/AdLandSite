@@ -48,3 +48,8 @@ Both Face2Face archives declare version 1.2.0. Prior static comparison found the
 - `scripts/site_quality.py`: passed — 36 website HTML pages, 16 manifest entries, local links/assets, inline scripts and JavaScript syntax.
 - `scripts/site_release_audit.py`: passed — 36 website pages, zero errors and zero warnings; all checked titles, language attributes, viewports, descriptions, canonical URLs, headings, image alt text, control labels and link names passed.
 - `git diff --check`: passed before commit.
+
+## Archive and GitHub mirror integrity
+- Recomputed SHA-256 for all three original ZIPs in the canonical `Source-Archives` folders; all three matched the import report.
+- Compared every extracted source file with its GitHub mirror by relative path and SHA-256: AdLand Meet 14/14, Face2Face source archive 18/18, Face2Face 1.2.0 site package 18/18.
+- Total extracted source files independently re-hashed across canonical and GitHub copies: 50; missing, extra or hash-mismatched files: 0.
