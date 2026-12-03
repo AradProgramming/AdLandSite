@@ -1,0 +1,22 @@
+/* AdLand Studio brand refinement — restrained black & champagne gold. */
+:root{--adland-gold:#d9b55d;--adland-gold-bright:#f3df9c;--adland-black:#080a0d}
+.al-nav{border-color:#d9b55d30!important;box-shadow:0 20px 70px #0008,0 1px 0 #f3df9c10 inset!important}
+.al-nav .brand img{filter:drop-shadow(0 0 16px #d9b55d55)!important}
+.al-nav .brand b{color:#f2e7c7!important}
+.al-nav .brand small{color:#bca66e!important}
+.al-navlinks a:hover,.al-navlinks a.is-active{border-color:#d9b55d38!important;background:linear-gradient(140deg,#d9b55d18,#ffffff04)!important}
+.al-nav-cta{background:linear-gradient(115deg,#c59a3d,#f3df9c)!important;color:#100d06!important;box-shadow:0 8px 30px #d9b55d2b!important}
+.al-nav-cta:hover{box-shadow:0 14px 36px #d9b55d45!important}
+.al-slogan{color:var(--adland-gold-bright)!important}
+.al-kicker{border-color:#d9b55d35!important;background:#d9b55d0c!important}
+.al-live-dot,.al-chip-dot{background:var(--adland-gold-bright)!important;box-shadow:0 0 15px #d9b55d99!important}
+.al-orb-ring{border-color:#d9b55d45!important}
+.al-orb-halo{background:radial-gradient(circle,#d9b55d20,transparent 68%)!important}
+.al-orb-core img{filter:drop-shadow(0 0 24px #d9b55d50)!important}
+.al-orb-chip{border-color:#d9b55d2b!important}
+.al-button-primary{background:linear-gradient(115deg,#c59a3d,#f3df9c)!important;color:#100d06!important;box-shadow:0 12px 35px #d9b55d28!important}
+.al-button-primary:hover{box-shadow:0 16px 42px #d9b55d42!important}
+.al-eyebrow{color:#d9b55d!important}
+.al-section-head .al-eyebrow{color:#d9b55d!important}
+.al-app-reset:hover{border-color:#d9b55d70!important;color:#f3df9c!important;background:#d9b55d12!important}
+@media(prefers-reduced-motion:reduce){.al-nav-cta,.al-button-primary{transition:none!important}}

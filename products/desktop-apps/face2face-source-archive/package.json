@@ -1,0 +1,62 @@
+{
+  "name": "face2face-by-adland-studio",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Face2Face by AdLand Studio \u2014 Windows-first real-time meetings, device controls, and file/code collaboration.",
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:lan": "node server.js --lan",
+    "desktop": "electron .",
+    "dist": "electron-builder --win",
+    "dist:installer": "electron-builder --win nsis",
+    "check": "node --check server.js && node --check public/app.js && node --check electron/main.js && node --check electron/preload.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "studio.adland.face2face",
+    "productName": "Face2Face",
+    "asar": true,
+    "asarUnpack": [
+      "server.js",
+      "public/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "server.js",
+      "public/**/*",
+      "README.md",
+      "IDEAS.md",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/favicon.ico",
+      "artifactName": "Face2Face-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Face2Face"
+    },
+    "portable": {
+      "artifactName": "Face2Face-${version}-Portable-${arch}.${ext}"
+    }
+  }
+}

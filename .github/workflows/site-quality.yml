@@ -1,9 +1,9 @@
 name: Site quality
 on:
   push:
-    branches: [main, 'codex/**', 'rebuild/**']
+    branches: [main, 'codex/**', 'rebuild/**', 'feature/adland-intelligence-ecosystem-2026-12']
   pull_request:
-    branches: [main]
+    branches: [main, 'feature/ecosystem-pulse-keepkit']
   workflow_dispatch:
 permissions:
   contents: read
