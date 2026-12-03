@@ -317,6 +317,7 @@ const copy = {
   }
 };
 copy.fa.ai_title='AdLand Intelligence';copy.en.ai_title='AdLand Intelligence';copy.fa.ai_desc='\u062f\u0633\u062a\u06cc\u0627\u0631 \u0627\u062e\u062a\u0635\u0627\u0635\u06cc \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0648 \u0628\u0647\u0628\u0648\u062f \u0627\u06a9\u0648\u0633\u06cc\u0633\u062a\u0645 AdLand.';copy.en.ai_desc='Your private chat assistant for managing and improving the AdLand ecosystem.';
+copy.fa.approve_action='\u062a\u0623\u06cc\u06cc\u062f';copy.en.approve_action='Approve';copy.fa.publish_action='\u0627\u0646\u062a\u0634\u0627\u0631 \u0641\u0648\u0631\u06cc';copy.en.publish_action='Publish now';copy.fa.approval_saved='\u0645\u062d\u062a\u0648\u0627 \u062a\u0623\u06cc\u06cc\u062f \u0634\u062f.';copy.en.approval_saved='Content approved.';copy.fa.publication_saved='\u0645\u062d\u062a\u0648\u0627 \u0645\u0646\u062a\u0634\u0631 \u0634\u062f.';copy.en.publication_saved='Content published.';copy.fa.approved='\u062a\u0623\u06cc\u06cc\u062f\u0634\u062f\u0647';copy.en.approved='Approved';
 const tr=(key)=>copy[state.lang][key]??key;
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600);}
@@ -342,6 +343,8 @@ function modulePermission(module,action){
 }
 function canView(module){return modulePermission(module,'view')||modulePermission(module,'manage');}
 function canManage(view){return modulePermission(view,'manage');}
+function canApprove(view){return modulePermission(view,'approve');}
+function canPublish(view){return modulePermission(view,'publish');}
 const schema={
 content:{table:'brand_content',title:'content_calendar',columns:['title','status','publish_at','content_type'],fields:[
  ['content_type','select','content_type',true,[['article','article'],['social_post','social_post'],['press_release','press_release']]],
@@ -427,10 +430,14 @@ function renderRows(view,rows){
    if(k==='publish_at'||k==='period_start'||k==='period_end'||k==='start_date'||k==='end_date'){v=v?new Date(v).toLocaleDateString(state.lang==='fa'?'fa-IR':'en-US'):'—';}
    return '<td>'+escapeHtml(nice(v))+'</td>';
   }).join('');
-  const actions=canManage(view)?'<td><div class="be-row-actions"><button type="button" data-edit="'+escapeHtml(row.id)+'">'+tr('edit')+'</button><button type="button" data-delete="'+escapeHtml(row.id)+'">'+tr('delete')+'</button></div></td>':'';
-  return '<tr>'+cols+actions+'</tr>';
- }).join('');
- return '<div class="be-table-wrap"><table class="be-table"><thead><tr>'+headers+(canManage(view)?'<th>'+tr('actions')+'</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+   const manager=canManage(view);
+   const approveAction=view==='content'&&canApprove(view)&&['draft','in_review','scheduled'].includes(row.status)?'<button type="button" data-transition="approve" data-id="'+escapeHtml(row.id)+'">'+tr('approve_action')+'</button>':'';
+   const publishAction=view==='content'&&canPublish(view)&&row.status==='approved'&&(!row.publish_at||new Date(row.publish_at).getTime()<=Date.now())?'<button type="button" data-transition="publish" data-id="'+escapeHtml(row.id)+'">'+tr('publish_action')+'</button>':'';
+   const actions=(manager||approveAction||publishAction)?'<td><div class="be-row-actions">'+(manager?'<button type="button" data-edit="'+escapeHtml(row.id)+'">'+tr('edit')+'</button><button type="button" data-delete="'+escapeHtml(row.id)+'">'+tr('delete')+'</button>':'')+approveAction+publishAction+'</div></td>':'';
+   return '<tr>'+cols+actions+'</tr>';
+  }).join('');
+  const hasActions=canManage(view)||(view==='content'&&(canApprove(view)||canPublish(view)));
+  return '<div class="be-table-wrap"><table class="be-table"><thead><tr>'+headers+(hasActions?'<th>'+tr('actions')+'</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 function panelHeader(title,desc,action=''){
  return '<div class="be-toolbar"><div><h2>'+escapeHtml(tr(title))+'</h2><p>'+escapeHtml(tr(desc))+'</p></div><div>'+action+'</div></div>';
@@ -714,8 +721,17 @@ async function deleteRecord(type,id){
  if(error){toast(error.message);return;}
  toast(tr('deleted'));await loadTable(type,schema[type].table);renderView();
 }
+async function transitionContent(id,action){
+ if(!['approve','publish'].includes(action))return;
+ const payload={status:action==='approve'?'approved':'published',updated_at:new Date().toISOString()};
+ const {error}=await state.db.from('brand_content').update(payload).eq('id',id);
+ if(error){toast(error.message);return;}
+ toast(tr(action==='approve'?'approval_saved':'publication_saved'));
+ await loadTable('content','brand_content');renderView();
+}
 function bindPanel(){
  $('#viewPanel').addEventListener('click',async e=>{
+  const transition=e.target.closest('[data-transition]');if(transition){await transitionContent(transition.dataset.id,transition.dataset.transition);return;}
   const viewBtn=e.target.closest('[data-view]');if(viewBtn){state.view=viewBtn.dataset.view;renderView();return;}
   const add=e.target.closest('[data-add]');if(add){if(add.dataset.add==='asset')showAssetForm();else showForm(add.dataset.add);return;}
   const edit=e.target.closest('[data-edit]');if(edit){const type=state.view,row=state.data[type].find(x=>x.id===edit.dataset.edit);if(row)showForm(type,row);return;}
