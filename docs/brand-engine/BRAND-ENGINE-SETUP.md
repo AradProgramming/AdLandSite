@@ -9,21 +9,29 @@ AdLand uses its dedicated Supabase project. Do not use the unrelated pre-existin
 - Latest observed project status: `ACTIVE_HEALTHY`
 - Six migrations have been applied.
 - Nine Brand Engine public tables have RLS enabled.
-- Latest inspection found zero security/performance/health issues from Supabase checks.
-- The nine Brand Engine tables were empty at the last inspection.
+- Security advisor: zero findings.
+- Performance advisor: 12 informational unused-index findings while the tables remain empty; these are not security warnings.
 - No Auth users existed at the last inspection; the owner account has not yet been created and verified.
 
 Owner identity: `aradprogramming@gmail.com`
 
+## Live deployment
+
+The Brand Engine route is now deployed and returns HTTP 200:
+
+`https://aradprogramming.github.io/AdLandSite/brand-engine/`
+
+The first-party Brand Engine JavaScript, CSS, public configuration and Supabase JS CDN were also checked and returned HTTP 200. This confirms delivery of the files, not successful login or full interactive QA.
+
 ## Owner bootstrap — one-time action
 
-1. **Do not attempt owner login yet.** On 2026-12-03 the public site root returned HTTP 200, but `https://aradprogramming.github.io/AdLandSite/brand-engine/` returned HTTP 404. The Brand Engine route is present on the feature branch but is not deployed yet. Wait until an approved deployment includes this route, then open it.
-2. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to:
+1. In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to:
    `https://aradprogramming.github.io/AdLandSite/brand-engine/`
-3. Add this exact URL to the Redirect URLs allowlist:
+2. Add this exact URL to the Redirect URLs allowlist:
    `https://aradprogramming.github.io/AdLandSite/brand-engine/`
    Avoid broad wildcard redirects for production.
-4. Ensure the Email provider is enabled. For the first owner bootstrap only, allow the owner account to be created if it does not already exist. The Brand Engine login page first attempts passwordless sign-in and has an owner-only first-account activation fallback for the exact owner email above.
+3. Ensure the Email provider is enabled. Current public Auth settings show email enabled, sign-up enabled and email confirmation required.
+4. The hosted Site URL / redirect allowlist is not exposed by the available project API, so its current value has not been independently verified. Do not assume the values in `supabase/config.toml` automatically changed the hosted dashboard settings.
 5. On the Brand Engine login screen, enter the owner email and request the secure link. Open the email, confirm the address, then return to the same Brand Engine page and sign in.
 6. After the owner account is confirmed and access works, disable public signups if they are not needed. Future team members should be invited by the owner through the Brand Engine member-management workflow.
 
@@ -31,12 +39,12 @@ Never send passwords, OTP codes, magic links, service-role keys or other secrets
 
 ## Database and security setup — current verification
 
-1. The dedicated project is already provisioned and the six migrations are already applied.
+1. The dedicated project is provisioned and the six migrations are applied.
 2. RLS is enabled on all nine Brand Engine public tables.
 3. The `manage-brand-member` Edge Function is deployed with JWT verification enabled.
 4. Its owner check requires a confirmed Auth user whose email exactly matches the owner email above.
-5. An unauthenticated function request previously returned HTTP 401 as expected.
-6. Supabase's latest issue check returned no current warning-level issues.
+5. An unauthenticated function request returned HTTP 401 as expected.
+6. Supabase security advisor currently reports zero findings.
 
 Still required after owner bootstrap:
 - Verify a real owner session.

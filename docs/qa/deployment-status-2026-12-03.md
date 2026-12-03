@@ -1,39 +1,76 @@
-# AdLand deployment and release-path check — 2026-12-03
+# AdLand deployment and release verification — 2026-12-03
 
-## Public endpoint checks from ARADPC
+## Publication result
+
+PR #9, "Publish AdLand Studio ecosystem and Brand Engine foundation", was merged into `main` on 2026-12-03.
+
+- Merge commit: `77c18a9644bfd08a3eda7666a7c6c18135a83973`
+- Release branch: `release-adland-2026-12-03`
+- PR #8 was closed as superseded; its changes are included in the mainline publication.
+- GitHub Pages serves the published content from the repository's configured deployment.
+
+## Live endpoint checks from ARADPC
 
 | Endpoint | Result | Interpretation |
 |---|---:|---|
 | `https://aradprogramming.github.io/AdLandSite/` | HTTP 200 | Public site root responds |
-| `https://aradprogramming.github.io/AdLandSite/index.html` | HTTP 200 | Public homepage responds |
-| `https://aradprogramming.github.io/AdLandSite/brand-engine/` | HTTP 404 | Brand Engine is not deployed at this URL |
-| Supabase Auth health endpoint | HTTP 401 | Expected without an API key/session; service endpoint responds |
-| Supabase JS CDN 2.120.0 | HTTP 200 | Browser client library is reachable from ARADPC |
+| `https://aradprogramming.github.io/AdLandSite/brand-engine/` | HTTP 200 | Brand Engine route is deployed |
+| `https://aradprogramming.github.io/AdLandSite/journal/` | HTTP 200 | Journal is deployed |
+| `https://aradprogramming.github.io/AdLandSite/updates/` | HTTP 200 | Updates page is deployed |
+| `https://aradprogramming.github.io/AdLandSite/sitemap.xml` | HTTP 200 | Sitemap is deployed |
+| Brand Engine JS / CSS / public config | HTTP 200 | Required first-party assets respond |
+| Supabase JS CDN 2.120.0 | HTTP 200 | Browser client library is reachable |
 
-The repository default branch is `main`. The current AdLand feature branch is not merged into main. The public repository's main branch does not contain `brand-engine/index.html`. The Pages source setting itself was not accessible through the available read-only GitHub endpoint, so this report does not assert the exact Pages source configuration.
+The live HTTP checks confirm deployment, not successful owner authentication or full browser interaction.
 
-## Git branch / deployment dependency
+## CI and release validation
 
-- `main` is the common ancestor of `feature/ecosystem-pulse-keepkit` and the AdLand feature branch.
-- `feature/ecosystem-pulse-keepkit` is 21 commits ahead of main.
-- `feature/adland-intelligence-ecosystem-2026-12` is 26 commits ahead of main and five commits ahead of the ecosystem branch.
-- PR #8 is currently Draft and targets `feature/ecosystem-pulse-keepkit`, not main.
-- A local preview of cherry-picking the five AdLand commits directly onto main encountered conflicts in `index.html`, `sitemap.xml`, `sw.js`, and `updates/index.html`. The cherry-pick was aborted, the temporary local branch was deleted, the original feature branch was restored, and main was not modified.
+- Site Quality push run #129: success.
+- Desktop Product Quality push run #5: success.
+- Pull-request Site Quality run #128: success.
+- Pull-request Desktop Product Quality run #4: success.
+- Local site quality audit: 36 HTML pages, 16 manifest entries; passed.
+- Local release audit: 36 pages, zero errors and zero warnings.
+- Desktop product source suites: 14/14 passed; JavaScript syntax checks passed.
+- Local HTTP smoke test returned 200 for root, Brand Engine, Journal, brand config and signature CSS.
+- Public secret-pattern scan found no known service-role, API secret, GitHub token or similar patterns in tracked release files.
 
-## CI observation
+Two Roshd build workflow runs associated with the main merge commit reported `failure` with zero jobs returned by the GitHub Actions API and no job-level logs. They are separate from the passing site and desktop-source quality workflows. Their cause is unresolved; do not describe them as successful app builds. The AniDiary Windows release run was still in progress at the last check, while its macOS run was cancelled.
 
-- The Site quality workflow now runs on the AdLand feature branch and on PRs targeting `feature/ecosystem-pulse-keepkit`.
-- Both latest Site quality runs passed: one `push` run and one `pull_request` run; each completed its single `audit` job successfully.
-- A separate Roshd build workflow run still shows `failure`, but GitHub reports zero jobs and provides no job-level logs. It is not the Site quality workflow, so its cause remains unresolved and it is not counted as a passing check.
+## Brand Engine backend and owner access
 
-## Current verified local checks
+- Dedicated Supabase project: `xbjnhryecacpxbxfxibb`, Frankfurt (`eu-central-1`), `ACTIVE_HEALTHY`.
+- Six migrations applied; nine Brand Engine public tables have RLS enabled.
+- Supabase security advisor: zero findings.
+- Performance advisor: 12 informational unused-index findings, expected while the tables have no production data; not security warnings.
+- Email authentication is enabled; sign-up is enabled; email confirmation is required.
+- The Auth project currently has no confirmed owner user.
+- The public Auth settings endpoint does not expose the hosted Site URL / redirect allowlist, and the available Supabase connector has no project Auth URL-configuration action. Therefore those hosted settings have not been independently changed or verified.
 
-- `scripts/site_quality.py`: passed — 36 HTML pages, 16 manifest entries, local links/assets, inline scripts and JavaScript syntax.
-- `scripts/site_release_audit.py`: passed — 36 pages, zero errors and zero warnings for the checked release metadata, headings, accessible labels and links.
-- Brand Engine JavaScript syntax: passed.
-- Dedicated Supabase project is healthy, with six migrations applied, nine public Brand Engine tables protected by RLS, and no current warning-level Supabase issues.
-- Supabase Auth currently has zero users. Owner bootstrap has not happened.
+Before owner login, configure both Site URL and the exact Redirect URL in Supabase Dashboard → Authentication → URL Configuration:
 
-## Required release decision
+`https://aradprogramming.github.io/AdLandSite/brand-engine/`
 
-Do not configure the production Auth redirect or ask the owner to sign in until the Brand Engine route is actually deployed. The release path requires an explicit decision about the earlier ecosystem branch dependency. Either publish the approved branch chain to main, or authorize a carefully reconciled mainline release branch that preserves the required ecosystem changes. Do not merge or modify main without explicit owner approval.
+Then bootstrap and verify the owner account `aradprogramming@gmail.com`. Do not enable team invitations or publishing until a real owner session and role/RLS tests pass.
+
+## Remaining non-website product gates
+
+1. Recover KeepKit's authoritative source ZIP; the checksum sidecar is not source.
+2. Harden Face2Face Electron media permission origins and perform real Windows, Android and multi-PC camera/microphone/screen-share/reconnect tests before packaging.
+3. Do not expose LAN meeting hosts on port 4173 publicly without authentication, TLS/WSS, rate limits, TURN and deployment hardening.
+4. AdLand Intelligence remains a chat-only local Ollama integration on ARADPC. Public remote relay is not configured, and model-driven source-change tool calling remains unverified.
+5. The desktop source archives are published; they are not installers and are not represented as production-ready binaries.
+
+## Canonical workspace backup
+
+- Canonical root: `D:\AdLand`
+- Snapshot: `D:\AdLand\07_Backups\FULL-WORKSPACE-20261202-223535\AdLand`
+- Verified source/snapshot: 806 files / 806 files; 22,421,263,746 bytes on both sides.
+- 5,146 SHA-256 comparisons recorded; zero missing files, extra files, size mismatches or hash mismatches.
+- Private credentials and private local AI memory are excluded from the unencrypted snapshot.
+
+
+## Follow-up workflow hygiene
+- Narrowed `.github/workflows/build-roshd-v2.yml` push path filters to `roshd-app/**` and the Roshd project icon only. Website-only edits under `roshd/` and workflow-file edits no longer start a full multi-platform app build.
+- The Roshd runs from the publication commit remain recorded as failures with zero jobs; this change prevents the website route from needlessly invoking that app pipeline on future site-only changes.
+- AniDiary Windows build completed successfully, its macOS build was cancelled, and the release job was skipped because both platform jobs are required.

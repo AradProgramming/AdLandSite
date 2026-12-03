@@ -5,9 +5,7 @@ on:
     branches: [main]
     paths:
       - "roshd-app/**"
-      - "roshd/**"
       - "assets/icons/projects/Roshd_icon.svg"
-      - ".github/workflows/build-roshd-v2.yml"
   workflow_dispatch:
 
 permissions:
