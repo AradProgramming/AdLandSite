@@ -1,0 +1,13 @@
+﻿{
+    "tested_at":  "2026-12-03T04:36:03.3305668Z",
+    "proposal_creation_pass":  true,
+    "owner_approval_state_transition_pass":  true,
+    "sha256_before_after_pass":  true,
+    "backup_creation_pass":  true,
+    "file_replacement_pass":  true,
+    "syntax_validation":  "not-applicable-for-markdown-fixture",
+    "automatic_commit_push_deploy":  false,
+    "fixture_removed":  true,
+    "backup_retained":  true,
+    "note":  "Direct helper-function test passed on a disposable Markdown fixture. The separate model-driven chat-to-tool call did not create a proposal and remains unverified."
+}

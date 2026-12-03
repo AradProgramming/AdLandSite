@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AdLand Signal</title>
+  <desc id="desc">A geometric A monogram inside an orbital signal ring with a star point.</desc>
+  <defs>
+    <linearGradient id="gold" x1="18" y1="12" x2="105" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6E6B5"/>
+      <stop offset=".48" stop-color="#D6B86A"/>
+      <stop offset="1" stop-color="#9B7735"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8.5c30.65 0 55.5 24.85 55.5 55.5S94.65 119.5 64 119.5 8.5 94.65 8.5 64 33.35 8.5 64 8.5Z" fill="#090A0C" fill-opacity=".72" stroke="url(#gold)" stroke-opacity=".65" stroke-width="1.5"/>
+  <path d="M19.5 76.5c6.1 19.1 23.9 32.9 44.5 32.9 25.9 0 46.9-20.9 46.9-46.8 0-5.8-1-11.3-3-16.4" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24.5 40.2C33 24.6 49.5 14.1 68.5 14.1" fill="none" stroke="#E8D39A" stroke-opacity=".54" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="m35 91 23.1-55.4c1.3-3.1 2.9-4.7 5-4.7s3.7 1.6 5 4.7L91 91H75.4l-5.1-13.2H51.5L46.4 91H35Zm21.8-25.3h8.2l-4.1-10.6-4.1 10.6Z" fill="url(#gold)"/>
+  <path d="M78 20.5h8.4" stroke="#E8D39A" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M101 25.5v13m-6.5-6.5h13" stroke="#F3E2B2" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="101" cy="25.5" r="3" fill="#F6E6B5"/>
+  <circle cx="64" cy="64" r="56.4" fill="none" stroke="#E7D29A" stroke-opacity=".12" stroke-width=".8" stroke-dasharray="2 7"/>
+</svg>

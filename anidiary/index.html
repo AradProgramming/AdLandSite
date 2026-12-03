@@ -46,6 +46,7 @@ html.en body{text-align:left;direction:ltr}
 
 <link rel="stylesheet" href="../assets/adland-universal-glass.css?v=20261110">
 <script defer src="../assets/adland-universal-motion.js?v=20261110"></script>
+<link rel="stylesheet" href="../assets/adland-signature.css?v=20261202-brand1">
 </head>
 <body>
 <div class="wrap top">
@@ -80,7 +81,7 @@ html.en body{text-align:left;direction:ltr}
 
 <section class="section wrap" id="demo">
 <div class="sectionHead"><div><div class="kicker">02 / LIVE MINI DEMO</div><h2 data-fa="قبل از نصب، باهاش بازی کن." data-en="Try the idea before you install.">قبل از نصب، باهاش بازی کن.</h2></div><p data-fa="این دمو داده‌اش فقط داخل مرورگر همین صفحه است؛ چیزی به دفتر دسکتاپ اضافه نمی‌کند." data-en="This demo stays inside the browser and does not modify your desktop diary.">این دمو داده‌اش فقط داخل مرورگر همین صفحه است؛ چیزی به دفتر دسکتاپ اضافه نمی‌کند.</p></div>
-<div class="demo"><div class="demoGrid"><div class="demoForm"><div class="field"><label data-fa="اسم انیمه" data-en="Anime title">اسم انیمه</label><input id="dName" value="Moonlit Archive"></div><div class="field"><label data-fa="نوع" data-en="Type">نوع</label><select id="dType"><option value="series">سریال / Series</option><option value="movie">فیلم / Movie</option></select></div><div class="field"><label data-fa="ژانر" data-en="Genre">ژانر</label><input id="dGenre" value="Mystery, Fantasy"></div><div class="field"><label data-fa="امتیاز" data-en="Score">امتیاز</label><input id="dScore" type="number" min="0" max="10" step=".1" value="8.8"></div><div class="demoActions"><button class="btn primary" id="demoAdd" data-fa="＋ افزودن به قفسه" data-en="+ Add to shelf">＋ افزودن به قفسه</button><button class="btn" id="demoClear" data-fa="پاک کردن" data-en="Clear">پاک کردن</button></div></div><div><div class="demoShelf" id="demoShelf"><article class="demoCard"><div class="demoCover"><span>MOONLIT<br>ARCHIVE</span></div><div class="demoBody"><strong>Moonlit Archive</strong><small>Series · Mystery · 8.8</small><div class="bar"><i style="width:58%"></i></div></div></article><article class="demoCard"><div class="demoCover"><span>NEON<br>RONIN</span></div><div class="demoBody"><strong>Neon Ronin</strong><small>Series · Cyberpunk · 8.1</small><div class="bar"><i style="width:31%"></i></div></div></article><article class="demoCard"><div class="demoCover"><span>PAPER<br>PLANET</span></div><div class="demoBody"><strong>Paper Planet</strong><small>Movie · Sci-Fi · 9.0</small><div class="bar"><i style="width:100%"></i></div></div></article></div></div></div></div>
+<div class="demo"><div class="demoGrid"><div class="demoForm"><div class="field"><label data-fa="اسم انیمه" data-en="Anime title">اسم انیمه</label><input id="dName" value="Moonlit Archive" aria-label="Anime title"></div><div class="field"><label data-fa="نوع" data-en="Type">نوع</label><select id="dType" aria-label="Entry type"><option value="series">سریال / Series</option><option value="movie">فیلم / Movie</option></select></div><div class="field"><label data-fa="ژانر" data-en="Genre">ژانر</label><input id="dGenre" value="Mystery, Fantasy" aria-label="Genre"></div><div class="field"><label data-fa="امتیاز" data-en="Score">امتیاز</label><input id="dScore" type="number" min="0" max="10" step=".1" value="8.8" aria-label="Rating"></div><div class="demoActions"><button class="btn primary" id="demoAdd" data-fa="＋ افزودن به قفسه" data-en="+ Add to shelf">＋ افزودن به قفسه</button><button class="btn" id="demoClear" data-fa="پاک کردن" data-en="Clear">پاک کردن</button></div></div><div><div class="demoShelf" id="demoShelf"><article class="demoCard"><div class="demoCover"><span>MOONLIT<br>ARCHIVE</span></div><div class="demoBody"><strong>Moonlit Archive</strong><small>Series · Mystery · 8.8</small><div class="bar"><i style="width:58%"></i></div></div></article><article class="demoCard"><div class="demoCover"><span>NEON<br>RONIN</span></div><div class="demoBody"><strong>Neon Ronin</strong><small>Series · Cyberpunk · 8.1</small><div class="bar"><i style="width:31%"></i></div></div></article><article class="demoCard"><div class="demoCover"><span>PAPER<br>PLANET</span></div><div class="demoBody"><strong>Paper Planet</strong><small>Movie · Sci-Fi · 9.0</small><div class="bar"><i style="width:100%"></i></div></div></article></div></div></div></div>
 </section>
 
 <section class="section wrap" id="download">
@@ -139,5 +140,6 @@ document.getElementById('demoClear').addEventListener('click',function(){documen
 applyLang();
 })();
 </script>
+<script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
 </body>
 </html>

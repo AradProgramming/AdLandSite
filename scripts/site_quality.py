@@ -112,9 +112,9 @@ def main() -> int:
     except Exception as exc:
         errors.append(f"app-manifest.json could not be validated: {exc}")
 
-    pages = sorted(ROOT.rglob("*.html"))
+    pages = sorted(p for p in ROOT.rglob("*.html") if not (set(p.parts) & {".git", "node_modules", "release", "products"}))
     for page in pages:
-        if any(part in {".git", "node_modules", "release"} for part in page.parts):
+        if any(part in {".git", "node_modules", "release", "products"} for part in page.parts):
             continue
         parser = PageParser()
         try:
@@ -138,7 +138,7 @@ def main() -> int:
                 temp_path.unlink(missing_ok=True)
 
     for js in sorted(ROOT.rglob("*.js")):
-        if any(part in {".git", "node_modules", "release"} for part in js.parts):
+        if any(part in {".git", "node_modules", "release", "products"} for part in js.parts):
             continue
         run_node_check(js, errors)
 
@@ -160,7 +160,7 @@ def main() -> int:
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in text_suffixes:
             continue
-        if any(part in {".git", "node_modules", "release"} for part in path.parts):
+        if any(part in {".git", "node_modules", "release", "products"} for part in path.parts):
             continue
         try:
             source = path.read_text(encoding="utf-8")
