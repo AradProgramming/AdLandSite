@@ -22,7 +22,9 @@ The repository default branch is `main`. The current AdLand feature branch is no
 
 ## CI observation
 
-Two GitHub Actions runs associated with the latest push showed `failure`, but their Jobs API returned zero jobs and no job-level logs were available. These are Roshd build workflow files, not the site-quality workflow. Do not count these as passing CI; the cause remains unresolved.
+- The Site quality workflow now runs on the AdLand feature branch and on PRs targeting `feature/ecosystem-pulse-keepkit`.
+- Both latest Site quality runs passed: one `push` run and one `pull_request` run; each completed its single `audit` job successfully.
+- A separate Roshd build workflow run still shows `failure`, but GitHub reports zero jobs and provides no job-level logs. It is not the Site quality workflow, so its cause remains unresolved and it is not counted as a passing check.
 
 ## Current verified local checks
 
