@@ -90,7 +90,7 @@ The Site Quality workflow runs on pushes and pull requests. It checks local link
 
 ## Brand Engine and AdLand Intelligence
 
-The repository includes the owner/team management console foundation, permission-aware UI, Supabase schema/migrations and a local AdLand Intelligence chat gateway. The gateway is designed for the owner's Windows computer and uses a locally installed Ollama model; it is not a hosted, public AI endpoint. It receives a curated AdLand knowledge context and can inspect safe workspace files, create private article drafts and prepare code-change proposals for owner review.
+The repository includes the owner/team management console foundation, permission-aware UI, Supabase schema/migrations and a local AdLand Intelligence chat gateway. The gateway is designed for the owner's Windows computer and uses a locally installed Ollama model; it is not a hosted, public AI endpoint. It receives a curated AdLand knowledge context, uses qwen3:4b for tool selection and qwen2.5:3b for final responses, can inspect safe workspace files, create private article drafts, propose code changes/new pages and apply them only after explicit owner approval with backup and validation gates.
 
 **Backend activation is pending.** The owner selected a separate dedicated Supabase project; project creation still requires organization selection and review of the quoted cost. The existing unrelated Supabase project must not receive AdLand migrations. Do not treat the static console page as a production-ready management system until Auth, RLS, Storage, Edge Functions and multi-account permission tests pass.
 

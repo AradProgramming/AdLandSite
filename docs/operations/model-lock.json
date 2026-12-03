@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "workspace": "D:/AdLand",
+  "website_chat_ui": "brand-engine/",
+  "local_gateway_host": "127.0.0.1",
+  "local_gateway_port": 8765,
+  "model_directory": "03_Models/Ollama",
+  "ollama_models_env": "OLLAMA_MODELS",
+  "primary_tool_model": "qwen3:4b",
+  "final_response_model": "qwen2.5:3b",
+  "optional_deep_model": "qwen3:8b",
+  "inference": "local",
+  "paid_api_required": false,
+  "gpu_acceleration_verified": false,
+  "remote_team_access": "not_implemented",
+  "public_website_backend": "dedicated_adland_supabase_pending"
+}

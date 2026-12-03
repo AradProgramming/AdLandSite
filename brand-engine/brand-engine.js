@@ -11,7 +11,7 @@ const copy = {
     "setup_title": "Brand Engine \u0622\u0645\u0627\u062f\u0647 \u0634\u062f\u0647\u060c \u0627\u0645\u0627 \u0628\u06a9\u200c\u0627\u0646\u062f \u0627\u0645\u0646 \u0647\u0646\u0648\u0632 \u0645\u062a\u0635\u0644 \u0646\u06cc\u0633\u062a.",
     "setup_body": "\u0627\u06cc\u0646 \u067e\u0646\u0644 \u062e\u0635\u0648\u0635\u06cc \u0628\u0647 \u067e\u0627\u06cc\u06af\u0627\u0647 \u062f\u0627\u062f\u0647 \u0648 \u0627\u062d\u0631\u0627\u0632 \u0647\u0648\u06cc\u062a \u0627\u06cc\u0645\u06cc\u0644\u06cc AdLand \u0646\u06cc\u0627\u0632 \u062f\u0627\u0631\u062f. \u0647\u06cc\u0686 \u0622\u0645\u0627\u0631 \u0646\u0645\u0648\u0646\u0647 \u06cc\u0627 \u0641\u0639\u0627\u0644\u06cc\u062a \u0633\u0627\u062e\u062a\u06af\u06cc \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.",
     "setup_path_label": "\u0631\u0627\u0647\u0646\u0645\u0627\u06cc \u0631\u0627\u0647\u200c\u0627\u0646\u062f\u0627\u0632\u06cc",
-    "setup_hint": "\u067e\u0631\u0648\u0698\u0647 Supabase \u0645\u062a\u0635\u0644 \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0627\u0633\u062a \u0648 \u067e\u06cc\u0634 \u0627\u0632 \u0630\u062e\u06cc\u0631\u0647 \u062f\u0627\u062f\u0647\u200c\u0647\u0627\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a\u06cc \u0628\u0627\u06cc\u062f \u0628\u0627\u0632\u06cc\u0627\u0628\u06cc \u0648 \u0628\u0631\u0631\u0633\u06cc \u0634\u0648\u062f. \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u062a\u0627 \u0622\u0646 \u0632\u0645\u0627\u0646 \u062e\u0648\u062f\u0634 \u0631\u0627 \u0632\u0646\u062f\u0647 \u0646\u0634\u0627\u0646 \u0646\u0645\u06cc\u200c\u062f\u0647\u062f.",
+    "setup_hint": "The dedicated AdLand Supabase project has not been provisioned yet. The unrelated existing project will not be reused; this console stays inactive until the separate backend is created and secured.",
     "auth_title": "\u06cc\u06a9 \u0627\u0633\u062a\u0648\u062f\u06cc\u0648. \u06cc\u06a9 \u0644\u0627\u06cc\u0647 \u0641\u0631\u0645\u0627\u0646\u062f\u0647\u06cc.",
     "auth_desc": "\u0641\u0636\u0627\u06cc \u06a9\u0627\u0631\u06cc \u062e\u0635\u0648\u0635\u06cc \u0628\u0631\u0627\u06cc \u0627\u0641\u0631\u0627\u062f\u06cc \u06a9\u0647 \u0628\u0647 AdLand Studio \u062f\u0633\u062a\u0631\u0633\u06cc \u062f\u0627\u0631\u0646\u062f.",
     "secure_signin": "\u0648\u0631\u0648\u062f \u0627\u0645\u0646",
@@ -166,7 +166,7 @@ const copy = {
     "setup_title": "Brand Engine is prepared. Secure backend is not connected yet.",
     "setup_body": "This private console requires the AdLand database and verified email authentication. No sample metrics or fake activity are shown.",
     "setup_path_label": "Setup guide",
-    "setup_hint": "The connected Supabase project currently needs to be restored and checked before it can store management data. This page will not pretend to be live until that is done.",
+    "setup_hint": "\u067e\u0631\u0648\u0698\u0647\u0654 \u0627\u062e\u062a\u0635\u0627\u0635\u06cc Supabase \u0628\u0631\u0627\u06cc AdLand \u0647\u0646\u0648\u0632 \u0633\u0627\u062e\u062a\u0647 \u0646\u0634\u062f\u0647 \u0627\u0633\u062a. \u062f\u06cc\u062a\u0627\u0628\u06cc\u0633 \u0646\u0627\u0645\u0631\u062a\u0628\u0637 \u0642\u0628\u0644\u06cc \u0627\u0633\u062a\u0641\u0627\u062f\u0647 \u0646\u062e\u0648\u0627\u0647\u062f \u0634\u062f\u061b \u067e\u0646\u0644 \u062a\u0627 \u0627\u06cc\u062c\u0627\u062f \u0648 \u0627\u06cc\u0645\u0646\u200c\u0633\u0627\u0632\u06cc \u067e\u0631\u0648\u0698\u0647\u0654 \u062c\u062f\u0627\u06af\u0627\u0646\u0647 \u063a\u06cc\u0631\u0641\u0639\u0627\u0644 \u0645\u06cc\u200c\u0645\u0627\u0646\u062f.",
     "auth_title": "One studio. One command layer.",
     "auth_desc": "A private workspace for the people entrusted with AdLand Studio.",
     "secure_signin": "SECURE SIGN IN",
@@ -316,7 +316,7 @@ const copy = {
     "api_future": "API integrations will be added in a later phase; current status is maintained manually."
   }
 };
-copy.fa.ai_title='AdLand Intelligence';copy.en.ai_title='AdLand Intelligence';copy.fa.ai_desc='???????? ??????? ???? ?????? ? ?????? ???????? AdLand.';copy.en.ai_desc='Your private chat assistant for managing and improving the AdLand ecosystem.';
+copy.fa.ai_title='AdLand Intelligence';copy.en.ai_title='AdLand Intelligence';copy.fa.ai_desc='\u062f\u0633\u062a\u06cc\u0627\u0631 \u0627\u062e\u062a\u0635\u0627\u0635\u06cc \u0634\u0645\u0627 \u0628\u0631\u0627\u06cc \u0645\u062f\u06cc\u0631\u06cc\u062a \u0648 \u0628\u0647\u0628\u0648\u062f \u0627\u06a9\u0648\u0633\u06cc\u0633\u062a\u0645 AdLand.';copy.en.ai_desc='Your private chat assistant for managing and improving the AdLand ecosystem.';
 const tr=(key)=>copy[state.lang][key]??key;
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600);}
@@ -546,17 +546,18 @@ async function memberAction(body){
 
 const AI_ENDPOINT='http://127.0.0.1:8765';
 const AI_TOKEN_KEY='adland-ai-pairing-token';
+const AI_MASKED_TOKEN='************';
 function aiToken(){try{return sessionStorage.getItem(AI_TOKEN_KEY)||'';}catch(_){return '';}}
 function aiHeaders(){return {'Content-Type':'application/json','Authorization':'Bearer '+aiToken()};}
 function renderAssistant(){
  const connected=Boolean(aiToken());
  const intro=state.lang==='fa'
   ?'\u0627\u06cc\u0646 \u06af\u0641\u062a\u200c\u0648\u06af\u0648 \u0645\u062e\u0635\u0648\u0635 AdLand \u0627\u0633\u062a. \u062f\u0633\u062a\u06cc\u0627\u0631 \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u062f \u0641\u0627\u06cc\u0644\u200c\u0647\u0627\u06cc \u067e\u0631\u0648\u0698\u0647 \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u062f\u060c \u067e\u06cc\u0634\u200c\u0646\u0648\u06cc\u0633 \u0645\u0642\u0627\u0644\u0647 \u0628\u0633\u0627\u0632\u062f \u0648 \u067e\u06cc\u0634\u0646\u0647\u0627\u062f \u0641\u0646\u06cc \u0622\u0645\u0627\u062f\u0647 \u06a9\u0646\u062f. \u0647\u06cc\u0686 \u062a\u063a\u06cc\u06cc\u0631\u06cc \u062e\u0648\u062f\u06a9\u0627\u0631 \u0645\u0646\u062a\u0634\u0631 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f.'
-  :'This chat is dedicated to AdLand. It can inspect project files, create private article drafts and prepare change proposals. Code changes and publishing are never automatic.';
+  :'This chat is dedicated to AdLand. It can inspect project files, analyze available facts, create private article drafts and prepare change proposals. Code changes and publishing are never automatic.';
  const labels=state.lang==='fa'
   ?{pair:'\u06a9\u0644\u06cc\u062f \u0627\u062a\u0635\u0627\u0644 \u0645\u062d\u0644\u06cc',paste:'\u06a9\u0644\u06cc\u062f \u062e\u0635\u0648\u0635\u06cc \u0631\u0627 \u0648\u0627\u0631\u062f \u06a9\u0646',connect:'\u0627\u062a\u0635\u0627\u0644',token:'\u06a9\u0644\u06cc\u062f \u0641\u0642\u0637 \u062f\u0631 \u0647\u0645\u06cc\u0646 \u0646\u0634\u0633\u062a \u0645\u0631\u0648\u0631\u06af\u0631 \u0646\u06af\u0647\u062f\u0627\u0631\u06cc \u0645\u06cc\u200c\u0634\u0648\u062f.',prompt:'\u0645\u062b\u0644\u0627\u064b \u0648\u0636\u0639\u06cc\u062a \u067e\u0631\u0648\u0698\u0647 \u0633\u0627\u06cc\u062a \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646 \u0648 \u0645\u0634\u06a9\u0644\u0627\u062a \u0645\u0647\u0645 \u0631\u0627 \u062a\u0648\u0636\u06cc\u062d \u0628\u062f\u0647...',fresh:'\u06af\u0641\u062a\u200c\u0648\u06af\u0648\u06cc \u062c\u062f\u06cc\u062f',send:'\u0627\u0631\u0633\u0627\u0644 \u067e\u06cc\u0627\u0645',foot:'\u0645\u062f\u0644 \u0645\u062d\u0644\u06cc \u0631\u0648\u06cc ARADPC \u0627\u062c\u0631\u0627 \u0645\u06cc\u200c\u0634\u0648\u062f\u061b \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647 \u0641\u0642\u0637 \u0631\u0627\u0628\u0637 \u0686\u062a \u0627\u0633\u062a.'}
   :{pair:'Local pairing token',paste:'Paste the private token',connect:'Pair',token:'The token is kept in this browser tab session only.',prompt:'Ask AdLand Intelligence to inspect, analyze or draft?',fresh:'New chat',send:'Send message',foot:'The local model runs on ARADPC; this page is the chat interface, not a separate desktop app.'};
- $('#viewPanel').innerHTML='<section class="be-card ai-chat-card"><div class="ai-chat-top"><div><span class="be-kicker">ADLAND / INTELLIGENCE</span><h2>AdLand Intelligence</h2><p>'+escapeHtml(intro)+'</p></div><span id="aiStatus" class="ai-status">'+(connected?'PAIRED':'NOT PAIRED')+'</span></div><div class="ai-pair-row"><label for="aiPairToken">'+labels.pair+'</label><input id="aiPairToken" type="password" autocomplete="off" placeholder="'+labels.paste+'" value="'+(connected?'????????????':'')+'"><button id="aiPairButton" class="be-secondary" type="button">'+labels.connect+'</button><small>'+labels.token+'</small></div><div id="aiMessages" class="ai-messages" aria-live="polite"></div><form id="aiChatForm" class="ai-compose"><textarea id="aiPrompt" rows="2" maxlength="12000" placeholder="'+labels.prompt+'" required></textarea><div><button id="aiClear" class="be-secondary" type="button">'+labels.fresh+'</button><button id="aiSend" class="be-primary" type="submit">'+labels.send+' ?</button></div></form><p class="ai-footnote">'+labels.foot+'</p></section>';
+ $('#viewPanel').innerHTML='<section class="be-card ai-chat-card"><div class="ai-chat-top"><div><span class="be-kicker">ADLAND / INTELLIGENCE</span><h2>AdLand Intelligence</h2><p>'+escapeHtml(intro)+'</p></div><span id="aiStatus" class="ai-status">'+(connected?'PAIRED':'NOT PAIRED')+'</span></div><div class="ai-pair-row"><label for="aiPairToken">'+labels.pair+'</label><input id="aiPairToken" type="password" autocomplete="off" placeholder="'+labels.paste+'" value="'+(connected?AI_MASKED_TOKEN:'')+'"><button id="aiPairButton" class="be-secondary" type="button">'+labels.connect+'</button><small>'+labels.token+'</small></div><div id="aiMessages" class="ai-messages" aria-live="polite"></div><form id="aiChatForm" class="ai-compose"><textarea id="aiPrompt" rows="2" maxlength="12000" placeholder="'+labels.prompt+'" required></textarea><div><button id="aiClear" class="be-secondary" type="button">'+labels.fresh+'</button><button id="aiSend" class="be-primary" type="submit">'+labels.send+' ↗</button></div></form><p class="ai-footnote">'+labels.foot+'</p></section>';
  if(!state.assistantMessages.length){
   appendAIBubble('assistant',state.lang==='fa'?'\u0633\u0644\u0627\u0645. \u0645\u0646 AdLand Intelligence \u0647\u0633\u062a\u0645. \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u0645 \u0633\u0627\u062e\u062a\u0627\u0631 \u067e\u0631\u0648\u0698\u0647 \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u0645\u060c \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0648\u0627\u0642\u0639\u06cc \u0631\u0627 \u062a\u062d\u0644\u06cc\u0644 \u06a9\u0646\u0645\u060c \u0645\u0642\u0627\u0644\u0647 \u067e\u06cc\u0634\u200c\u0646\u0648\u06cc\u0633 \u0628\u0633\u0627\u0632\u0645 \u06cc\u0627 \u067e\u06cc\u0634\u0646\u0647\u0627\u062f \u0641\u0646\u06cc \u0622\u0645\u0627\u062f\u0647 \u06a9\u0646\u0645. \u0627\u0632 \u06a9\u062c\u0627 \u0634\u0631\u0648\u0639 \u06a9\u0646\u06cc\u0645\u061f':'Hello. I am AdLand Intelligence. I can inspect the project, analyze available facts, create article drafts, and prepare technical change proposals. What should we work on?',false);
  }else state.assistantMessages.forEach(m=>appendAIBubble(m.role,m.content,false));
@@ -574,39 +575,51 @@ function appendAIBubble(role,content,store=true){
 }
 async function checkAIHealth(){
  const status=$('#aiStatus');if(!status||!aiToken())return;
- status.textContent='CHECKING?';
+ status.textContent=state.lang==='fa'?'\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633\u06cc\u2026':'Checking…';
  try{
   const response=await fetch(AI_ENDPOINT+'/health',{headers:{'Authorization':'Bearer '+aiToken()},cache:'no-store'});
   const data=await response.json();if(!response.ok||!data.ok)throw new Error('Gateway unavailable.');
-  status.textContent='CONNECTED ? '+data.model;
- }catch(_){status.textContent='OFFLINE';}
+  status.textContent=(state.lang==='fa'?'\u0645\u062a\u0635\u0644 \u00b7 ':'CONNECTED · ')+data.model;
+ }catch(_){status.textContent=state.lang==='fa'?'\u0622\u0641\u0644\u0627\u06cc\u0646':'OFFLINE';}
 }
 async function pairAI(){
  if(state.role!=='owner'){toast(tr('access_restricted'));return;}
- const field=$('#aiPairToken');let token=field.value.trim();
- if(token==='????????????')token=aiToken();
- if(!token){toast(state.lang==='fa'?'???? ????? ???? ???? ???.':'Enter the pairing token first.');return;}
- const status=$('#aiStatus');status.textContent='CONNECTING?';
+ const field=$('#aiPairToken');
+ const entered=field.value.trim();
+ const token=entered===AI_MASKED_TOKEN?aiToken():entered;
+ if(!token){toast(state.lang==='fa'?'\u06a9\u0644\u06cc\u062f \u0627\u062a\u0635\u0627\u0644 \u062e\u0635\u0648\u0635\u06cc \u0631\u0627 \u0648\u0627\u0631\u062f \u06a9\u0646.':'Enter the pairing token first.');return;}
+ const status=$('#aiStatus');status.textContent=state.lang==='fa'?'\u062f\u0631 \u062d\u0627\u0644 \u0627\u062a\u0635\u0627\u0644\u2026':'Connecting…';
  try{
   const response=await fetch(AI_ENDPOINT+'/health',{headers:{'Authorization':'Bearer '+token},cache:'no-store'});
   const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Local gateway did not respond.');
-  sessionStorage.setItem(AI_TOKEN_KEY,token);status.textContent='CONNECTED ? '+data.model;field.value='????????????';
-  toast(state.lang==='fa'?'????? ?????? ?????? ??.':'AdLand Intelligence connected.');
- }catch(error){status.textContent='OFFLINE';toast((state.lang==='fa'?'????? ?????? ???: ':'Connection failed: ')+error.message);}
+  sessionStorage.setItem(AI_TOKEN_KEY,token);
+  status.textContent=(state.lang==='fa'?'\u0645\u062a\u0635\u0644 \u00b7 ':'CONNECTED · ')+data.model;
+  field.value=AI_MASKED_TOKEN;
+  toast(state.lang==='fa'?'\u062f\u0633\u062a\u06cc\u0627\u0631 AdLand \u0645\u062a\u0635\u0644 \u0634\u062f.':'AdLand Intelligence connected.');
+ }catch(error){
+  status.textContent=state.lang==='fa'?'\u0622\u0641\u0644\u0627\u06cc\u0646':'OFFLINE';
+  toast((state.lang==='fa'?'\u0627\u062a\u0635\u0627\u0644 \u0628\u0631\u0642\u0631\u0627\u0631 \u0646\u0634\u062f: ':'Connection failed: ')+error.message);
+ }
 }
 async function sendAIMessage(event){
- event.preventDefault();if(state.role!=='owner'){toast(tr('access_restricted'));return;}if(state.assistantBusy)return;
+ event.preventDefault();
+ if(state.role!=='owner'){toast(tr('access_restricted'));return;}
+ if(state.assistantBusy)return;
  const prompt=$('#aiPrompt').value.trim();if(!prompt)return;
- if(!aiToken()){toast(state.lang==='fa'?'????? ???? ????? ?? ??? ? Pair ??.':'Pair the local gateway first.');return;}
+ if(!aiToken()){toast(state.lang==='fa'?'\u0627\u0628\u062a\u062f\u0627 \u06a9\u0644\u06cc\u062f \u0627\u062a\u0635\u0627\u0644 \u0645\u062d\u0644\u06cc \u0631\u0627 \u0648\u0627\u0631\u062f \u0648 \u0645\u062a\u0635\u0644 \u06a9\u0646.':'Pair the local gateway first.');return;}
  appendAIBubble('user',prompt);$('#aiPrompt').value='';state.assistantBusy=true;
- const button=$('#aiSend');button.disabled=true;button.textContent=state.lang==='fa'?'?? ??? ??? ?????':'Thinking?';
- const wait=document.createElement('article');wait.className='ai-message from-ai ai-thinking';wait.textContent=state.lang==='fa'?'?? ??? ????? AdLand?':'Inspecting AdLand?';$('#aiMessages').append(wait);
+ const button=$('#aiSend');button.disabled=true;button.textContent=state.lang==='fa'?'\u062f\u0631 \u062d\u0627\u0644 \u067e\u0631\u062f\u0627\u0632\u0634\u2026':'Thinking…';
+ const wait=document.createElement('article');wait.className='ai-message from-ai ai-thinking';wait.textContent=state.lang==='fa'?'\u062f\u0631 \u062d\u0627\u0644 \u0628\u0631\u0631\u0633\u06cc AdLand\u2026':'Inspecting AdLand…';$('#aiMessages').append(wait);
  try{
   const response=await fetch(AI_ENDPOINT+'/chat',{method:'POST',headers:aiHeaders(),body:JSON.stringify({messages:state.assistantMessages.slice(-16)})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'AI request failed.');
-  wait.remove();appendAIBubble('assistant',data.reply||'No response was returned.');$('#aiStatus').textContent='CONNECTED ? '+(data.model||'LOCAL MODEL');
- }catch(error){wait.remove();appendAIBubble('assistant',(state.lang==='fa'?'??? ?? ?????? ?? ????? ????: ':'Local engine error: ')+error.message);}
- finally{state.assistantBusy=false;button.disabled=false;button.textContent=(state.lang==='fa'?'????? ????':'Send message')+' ?';}
+  wait.remove();appendAIBubble('assistant',data.reply||'No response was returned.');$('#aiStatus').textContent=(state.lang==='fa'?'\u0645\u062a\u0635\u0644 \u00b7 ':'CONNECTED · ')+(data.model||'LOCAL MODEL');
+ }catch(error){
+  wait.remove();
+  appendAIBubble('assistant',(state.lang==='fa'?'\u062e\u0637\u0627 \u062f\u0631 \u0627\u062c\u0631\u0627\u06cc \u062f\u0633\u062a\u06cc\u0627\u0631: ':'Local engine error: ')+error.message);
+ }finally{
+  state.assistantBusy=false;button.disabled=false;button.textContent=(state.lang==='fa'?'\u0627\u0631\u0633\u0627\u0644 \u067e\u06cc\u0627\u0645':'Send message')+' ↗';
+ }
 }
 function renderView(){
  if(MODULES.includes(state.view)&&!canView(state.view)){state.view='overview';toast(tr('access_restricted'));}
@@ -749,8 +762,21 @@ async function boot(){
   e.preventDefault();const btn=$('#sendLinkButton'),email=$('#emailInput').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast(tr('invalid_email'));return;}
   btn.disabled=true;$('#authFeedback').textContent=tr('sending');
-  const {error}=await state.db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
-  btn.disabled=false;$('#authFeedback').textContent=error?error.message:(state.lang==='fa'?'اگر این ایمیل از قبل دعوت شده باشد، لینک ورود برای آن ارسال می‌شود. ایمیلت را بررسی کن.':'If this email has been invited, a sign-in link will arrive shortly. Check your inbox.');
+  const emailRedirectTo=location.origin+location.pathname;
+  let {error}=await state.db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo}});
+  if(error&&email==='aradprogramming@gmail.com'){
+    const activation=await state.db.auth.signUp({email,options:{emailRedirectTo}});
+    const owner=activation.data?.user;
+    const identities=owner?.identities;
+    if(!activation.error&&owner&&Array.isArray(identities)&&identities.length>0){
+      btn.disabled=false;
+      $('#authFeedback').textContent=state.lang==='fa'?'پیام فعال‌سازی حساب مالک ارسال شد. ایمیل را تأیید کن و سپس از همین صفحه وارد شو.':'An owner activation link was sent. Confirm the email, then sign in here.';
+      return;
+    }
+    if(activation.error)error=activation.error;
+    else error={message:state.lang==='fa'?'حساب مالک ممکن است از قبل وجود داشته باشد. ایمیل را بررسی کن یا تنظیمات ورود را بررسی کن.':'The owner account may already exist. Check the inbox or review the Auth setup.'};
+  }
+  btn.disabled=false;$('#authFeedback').textContent=error?error.message:(state.lang==='fa'?'اگر این ایمیل دعوت شده و تأیید شده باشد، لینک ورود ارسال می‌شود. ایمیلت را بررسی کن.':'If this email is invited and verified, a sign-in link will arrive shortly. Check your inbox.');
  });
  $('#engineNav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;state.view=b.dataset.view;renderView();});
  bindPanel();

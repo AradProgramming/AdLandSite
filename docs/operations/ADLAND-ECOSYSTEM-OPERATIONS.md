@@ -31,3 +31,7 @@ This repository is public. Every pushed commit and file is publicly readable. Ne
 - Never commit large binaries into normal Git history.
 - Keep a complete local workspace archive and a separate protected backup for authentication secrets.
 - Verify archive integrity and restore instructions before deleting or moving any original.
+
+## Local AI setup
+
+See ADLAND-INTELLIGENCE-SETUP.md and model-lock.json for the local model pipeline, storage location, launcher and safety gates.

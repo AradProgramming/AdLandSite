@@ -1,4 +1,18 @@
-project_id = "pnfenluypujlqidwreyd"
+# AdLand-only Supabase project. Do not point this repository at any unrelated project.
+project_id = "xbjnhryecacpxbxfxibb"
+
+[api]
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+site_url = "https://aradprogramming.github.io/AdLandSite/brand-engine/"
+additional_redirect_urls = ["https://aradprogramming.github.io/AdLandSite/brand-engine/"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
 
 [functions.manage-brand-member]
 verify_jwt = true

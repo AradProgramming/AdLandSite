@@ -163,10 +163,22 @@ for each row execute function public.brand_set_updated_at();
 -- Owner identity comes from the authenticated JWT email, not user-editable metadata.
 -- The console uses email magic links with shouldCreateUser=false; invited members
 -- are provisioned only by the owner-only Edge Function.
+-- Read the verified Auth record in a tightly-scoped definer function.
+-- Do not infer ownership from user-editable metadata.
 create or replace function public.brand_is_owner()
-returns boolean language sql stable security invoker set search_path = ''
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
 as $$
-  select lower(coalesce((select auth.jwt() ->> 'email'), '')) = 'aradprogramming@gmail.com';
+  select exists (
+    select 1
+    from auth.users as u
+    where u.id = (select auth.uid())
+      and lower(coalesce(u.email, '')) = 'aradprogramming@gmail.com'
+      and u.email_confirmed_at is not null
+  );
 $$;
 
 create or replace function public.brand_is_member()
