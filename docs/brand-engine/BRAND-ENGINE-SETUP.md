@@ -91,3 +91,6 @@ Detailed local model and gateway instructions:
 - Status changes update only status and updated_at. The existing database trigger in migration 202612020003_content_approval_workflow.sql verifies approval/publishing permissions and blocks approvers/publishers from modifying article content.
 - The publish action is hidden for future-dated items. There is no background auto-publisher configured; a publisher must trigger the action when the scheduled time arrives.
 - Browser role smoke tests with isolated mock data passed: approver can approve without edit/delete; publisher can publish an approved item without edit/delete; future-dated approved content exposes no publish action. Zero browser console errors.
+
+## Live browser verification (2026-12-03)
+The public Brand Engine route and same-origin Supabase client are deployed. Live Puppeteer verification returned HTTP 200, loaded the actual Supabase browser client and public config, displayed the sign-in view, and reported no failed assets or browser errors. The 390px mobile layout and English language switch also passed. Owner authentication is still pending hosted Auth URL configuration and owner email confirmation.
