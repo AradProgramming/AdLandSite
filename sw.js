@@ -1,6 +1,6 @@
 /* AdLand Studio offline shell — public static content only. */
 'use strict';
-const CACHE_NAME='adland-studio-shell-v20';
+const CACHE_NAME='adland-studio-shell-v28';
 const BASE='/AdLandSite/';
 const SHELL=[
   BASE,BASE+'index.html',BASE+'404.html',BASE+'manifest.json',

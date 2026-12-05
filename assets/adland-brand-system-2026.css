@@ -600,3 +600,440 @@ body.al-motion-low *,body.al-motion-low *::before,body.al-motion-low *::after{
   body:has(.vaultStage) .orbitCard.two,
   body:has(.vaultStage) .orbitCard.three{inset-inline-end:0}
 }
+
+@media(max-width:560px){
+  body:has(.vaultStage) .vault{
+    width:min(230px,62vw);
+  }
+  body:has(.vaultStage) .vaultStage{
+    overflow:clip;
+  }
+}
+
+@media(max-width:560px){
+  body:has(.vaultStage) .aura{
+    width:min(300px,78vw);
+    height:min(300px,78vw);
+  }
+}
+
+/* AI Tools mobile header: keep the brand visible beside both utility actions. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center;
+    gap:8px;
+    width:calc(100% - 18px);
+    max-width:calc(100% - 18px);
+    min-height:58px;
+    height:auto;
+    padding:7px 8px;
+    overflow:hidden;
+  }
+  body:has(.heroVisual .coreText) .brand{
+    display:flex;
+    align-items:center;
+    min-width:0;
+    width:auto;
+    max-width:100%;
+    flex:none;
+    gap:8px;
+    overflow:hidden;
+  }
+  body:has(.heroVisual .coreText) .brandMark{
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+  }
+  body:has(.heroVisual .coreText) .brand>div:not(.brandMark){
+    flex:1 1 auto;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  body:has(.heroVisual .coreText) .brand b{
+    display:block;
+    max-width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    font-size:10px;
+    letter-spacing:.03em;
+  }
+  body:has(.heroVisual .coreText) .brand small{display:none!important}
+  body:has(.heroVisual .coreText) .actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex:none;
+    width:auto;
+    min-width:0;
+    max-width:none;
+    gap:4px;
+    overflow:visible;
+  }
+  body:has(.heroVisual .coreText) .actions .iconBtn,
+  body:has(.heroVisual .coreText) .actions .iconBtn:first-child{
+    display:inline-grid!important;
+    place-items:center;
+    flex:0 0 34px;
+    width:34px;
+    min-width:34px;
+    max-width:34px;
+    height:34px;
+    padding:0;
+  }
+}
+
+/* Final AI Tools mobile nav sizing: brand and actions share the row without grid stretch. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    justify-content:space-between;
+    align-items:center;
+    gap:7px;
+  }
+  body:has(.heroVisual .coreText) .brand{
+    display:flex;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    overflow:hidden;
+  }
+  body:has(.heroVisual .coreText) .brandMark{
+    flex:0 0 36px!important;
+    width:36px!important;
+  }
+  body:has(.heroVisual .coreText) .brand>div:not(.brandMark){
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden;
+  }
+  body:has(.heroVisual .coreText) .actions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    gap:4px;
+  }
+  body:has(.heroVisual .coreText) .actions .iconBtn,
+  body:has(.heroVisual .coreText) .actions .iconBtn:first-child{
+    display:inline-grid!important;
+    place-items:center;
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    height:36px;
+    padding:0!important;
+  }
+}
+
+/* Pixel-safe AI Tools mobile header: anchor the wordmark and controls independently. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top{
+    position:sticky!important;
+    display:block!important;
+    width:calc(100% - 18px)!important;
+    max-width:calc(100% - 18px)!important;
+    height:58px!important;
+    min-height:58px!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.nav{display:none!important}
+  body:has(.heroVisual .coreText) .top>.brand{
+    position:absolute!important;
+    top:50%!important;
+    inset-inline-start:8px!important;
+    inset-inline-end:88px!important;
+    width:auto!important;
+    height:42px!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    transform:translateY(-50%)!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand .brandMark{
+    display:grid!important;
+    flex:0 0 36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand>div:not(.brandMark){
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand b{
+    display:block!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+    font-size:10px!important;
+    letter-spacing:.03em!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand small{display:none!important}
+  body:has(.heroVisual .coreText) .top>.actions{
+    position:absolute!important;
+    top:50%!important;
+    inset-inline-end:8px!important;
+    width:auto!important;
+    height:36px!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:4px!important;
+    transform:translateY(-50%)!important;
+    overflow:visible!important;
+  }
+  body:has(.heroVisual .coreText) .top>.actions .iconBtn,
+  body:has(.heroVisual .coreText) .top>.actions .iconBtn:first-child{
+    display:inline-grid!important;
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    height:36px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    place-items:center!important;
+  }
+}
+
+/* Physical anchors avoid RTL logical inset auto-sizing on the AI Tools navbar. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top>.brand{
+    left:88px!important;
+    right:8px!important;
+    inset-inline-start:auto!important;
+    inset-inline-end:auto!important;
+  }
+  body:has(.heroVisual .coreText) .top>.actions{
+    left:8px!important;
+    right:auto!important;
+    inset-inline-start:auto!important;
+    inset-inline-end:auto!important;
+    width:76px!important;
+    min-width:76px!important;
+    max-width:76px!important;
+    justify-content:flex-start!important;
+  }
+}
+
+/* Final compact mobile headers and hero typography for AI Tools and KeepKit. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top{
+    position:sticky!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:calc(100% - 18px)!important;
+    max-width:calc(100% - 18px)!important;
+    min-height:58px!important;
+    height:58px!important;
+    padding:7px 8px!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.nav{display:none!important}
+  body:has(.heroVisual .coreText) .top>.brand{
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:flex!important;
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:calc(100% - 84px)!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    gap:7px!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand .brandMark{
+    display:grid!important;
+    flex:0 0 36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand>div:not(.brandMark){
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand b{
+    display:block!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+    font-size:10px!important;
+    letter-spacing:.03em!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand small{display:none!important}
+  body:has(.heroVisual .coreText) .top>.actions{
+    position:static!important;
+    inset:auto!important;
+    transform:none!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:36px!important;
+    margin:0!important;
+    padding:0!important;
+    gap:4px!important;
+    overflow:visible!important;
+  }
+  body:has(.heroVisual .coreText) .top>.actions .iconBtn,
+  body:has(.heroVisual .coreText) .top>.actions .iconBtn:first-child{
+    display:inline-grid!important;
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    height:36px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    place-items:center!important;
+  }
+  body:has(.heroVisual .coreText) .hero h1{
+    max-width:100%!important;
+    font-size:clamp(34px,9vw,42px)!important;
+    line-height:1.17!important;
+    letter-spacing:-.035em!important;
+    overflow-wrap:anywhere!important;
+  }
+  body:has(.heroVisual .coreText) .hero h1 span{overflow-wrap:anywhere}
+  body:has(.heroVisual .coreText) .heroBtns{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    min-width:0!important;
+  }
+  body:has(.heroVisual .coreText) .heroBtns .btn{
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:42px!important;
+    padding:8px 9px!important;
+    font-size:9px!important;
+    line-height:1.5!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    text-align:center!important;
+  }
+  body:has(.heroVisual .coreText) .orb:before{inset:-12px}
+  body:has(.heroVisual .coreText) .orb:after{inset:-20px}
+  body:has(.heroVisual .coreText) .heroVisual{overflow:clip}
+  body:has(.vaultStage) .nav{
+    width:calc(100% - 18px)!important;
+    max-width:calc(100% - 18px)!important;
+    min-width:0!important;
+    gap:8px!important;
+    padding:7px 9px!important;
+    overflow:hidden!important;
+  }
+  body:has(.vaultStage) .nav>.brand{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    gap:7px!important;
+  }
+  body:has(.vaultStage) .nav>.brand img{
+    flex:0 0 36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  body:has(.vaultStage) .nav>.brand span{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+    font-size:11px!important;
+  }
+  body:has(.vaultStage) .nav>.brand span small{
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:ellipsis!important;
+    font-size:6px!important;
+  }
+  body:has(.vaultStage) .nav>.links{display:none!important}
+  body:has(.vaultStage) .nav>.lang{
+    display:block!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+    max-width:42px!important;
+    padding:7px 4px!important;
+    text-align:center!important;
+  }
+  body:has(.vaultStage) .hero h1{
+    max-width:100%!important;
+    font-size:clamp(34px,9vw,42px)!important;
+    line-height:1.19!important;
+    letter-spacing:-.035em!important;
+    overflow-wrap:anywhere!important;
+  }
+  body:has(.vaultStage) .hero h1 span{overflow-wrap:anywhere}
+  body:has(.vaultStage) .lead{
+    max-width:100%!important;
+    font-size:13px!important;
+    line-height:1.9!important;
+  }
+  body:has(.vaultStage) .actions .btn{
+    min-width:0!important;
+    max-width:100%!important;
+    padding-inline:11px!important;
+    font-size:10px!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+}
+
+/* Keep the compact AdLand mark visible on the narrow AI Tools header. */
+@media(max-width:700px){
+  body:has(.heroVisual .coreText) .top>.brand{
+    position:relative!important;
+    inset:auto!important;
+    flex:0 0 36px!important;
+    width:36px!important;
+    min-width:36px!important;
+    max-width:36px!important;
+    height:38px!important;
+    overflow:visible!important;
+  }
+  body:has(.heroVisual .coreText) .top>.brand>div:not(.brandMark){display:none!important}
+  body:has(.heroVisual .coreText) .top>.brand .brandMark{margin:0!important}
+}
