@@ -28,11 +28,28 @@
     const btn=langButton();
     if(btn){btn.classList.add('al-language-button');btn.innerHTML='<span class="al-lang-icon">↔</span><span class="al-lang-text">'+(lang==='fa'?'FA → EN':'EN → FA')+'</span>';btn.setAttribute('aria-label',lang==='fa'?'Change language to English':'تغییر زبان به فارسی');}
   }
+  function applyBilingualLabel(el,value){
+    // Preserve nested UI (counts, icons, badges and other live controls) inside
+    // bilingual buttons. Plain bilingual nodes may still contain trusted inline
+    // markup from the existing language dictionary, so retain the old behavior
+    // when the element has no child elements.
+    if(!el.children.length){el.innerHTML=value;return;}
+    const template=document.createElement('template');
+    template.innerHTML=value;
+    const label=template.content.textContent||'';
+    const directText=[...el.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE);
+    if(directText.length){
+      directText[0].nodeValue=label;
+      directText.slice(1).forEach(node=>{node.nodeValue='';});
+    }else{
+      el.insertBefore(document.createTextNode(label),el.firstChild);
+    }
+  }
   function apply(lang,persist){
     if(hasBilingual()){
       faNodes().forEach(el=>{
         const value=lang==='fa'?el.dataset.fa:el.dataset.en;
-        if(value!=null) el.innerHTML=value;
+        if(value!=null) applyBilingualLabel(el,value);
       });
     }
     fallbackNodes.forEach(n=>{const o=fallbackOriginals.get(n),pair=o&&fallback[o.trim()];if(pair)n.nodeValue=o.replace(o.trim(),pair[lang==='fa'?0:1])});

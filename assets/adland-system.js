@@ -84,7 +84,8 @@
     if (event.target instanceof HTMLImageElement) {
       rememberError('Image failed: ' + (event.target.currentSrc || event.target.src));
     } else if (event.message) {
-      rememberError(event.message);
+      const location = event.filename ? ' @ ' + event.filename + ':' + event.lineno + ':' + event.colno : '';
+      rememberError(event.message + location);
     }
   }, true);
   window.addEventListener('unhandledrejection', event => {
@@ -101,11 +102,14 @@
     if (button) {
       button.textContent = 'MOTION: ' + (low || reducedByOS ? 'LOW' : 'HIGH');
       button.setAttribute('aria-pressed', String(!(low || reducedByOS)));
-      button.title = reducedByOS ? 'Reduced motion is enabled by your device' : 'Toggle interface motion';
+      button.title = reducedByOS ? 'Reduced motion is enforced by your device settings' : 'Toggle interface motion';
+      button.disabled = Boolean(reducedByOS);
     }
   }
   applyMotionSetting();
-  $('#motionBtn')?.addEventListener('click', () => queueMicrotask(applyMotionSetting));
+  // The 3D interaction engine owns the single toggle and emits this event.
+  // Listen for the state change instead of binding a second click handler.
+  window.addEventListener('adland:motionchange', applyMotionSetting);
   window.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change', applyMotionSetting);
 
   // Product catalogue: search, complete category coverage, favorites and recent apps.
@@ -181,7 +185,7 @@
       });
       head.insertBefore(button, $('.appTag', head) || null);
     }
-    $('a[href]', card).forEach(link => {
+    $$('a[href]', card).forEach(link => {
       link.addEventListener('click', () => {
         if (!slug || !link.href || link.origin !== location.origin) return;
         recent = [slug, ...recent.filter(item => item !== slug)].slice(0, 12);
@@ -411,7 +415,7 @@
       {name:text('اسکریپت‌های اصلی','Core scripts'),ok:missingScripts.length===0,detail:missingScripts.length?text('فایل‌های مفقود: ','Missing files: ')+missingScripts.join(', '):text('اسکریپت‌های اصلی به HTML متصل‌اند.','All core scripts are linked in the page.')},
       {name:text('فهرست محصولات','Product catalogue'),ok:cards.length>=10,detail:text(cards.length+' کارت محصول شناسایی شد.','Detected '+cards.length+' product cards.')},
       {name:text('دارایی‌های تصویری بارگذاری‌شده','Loaded image assets'),ok:failedImages.length===0,detail:text(loadedImages.length+' تصویر بررسی شد؛ '+failedImages.length+' خطای بارگذاری.','Checked '+loadedImages.length+' images; '+failedImages.length+' failed to load.')},
-      {name:text('اتصال شبکه','Network connection'),ok:navigator.onLine,warning:!navigator.onLine,detail:navigator.onLine?text('مرورگر آنلاین گزارش می‌دهد.','The browser reports an online connection.'):text('مرورگر آفلاین است؛ برخی قابلیت‌های آنلاین در دسترس نیستند.','The browser is offline; some online features may not be available.')},
+      {name:text('دسترسی شبکه مرورگر','Browser network reachability'),ok:navigator.onLine,warning:!navigator.onLine,detail:navigator.onLine?text('مرورگر شبکه را در دسترس گزارش می‌دهد؛ این بررسی سلامت سرویس‌های AdLand را تأیید نمی‌کند.','The browser reports network access; this does not verify AdLand service health.'):text('مرورگر آفلاین است؛ برخی قابلیت‌های آنلاین در دسترس نیستند.','The browser is offline; some online features may not be available.')},
       {name:text('خطاهای ثبت‌شده در نشست','Runtime errors in this session'),ok:diagnostics.errors.length===0,warning:diagnostics.errors.length>0,detail:diagnostics.errors.length?diagnostics.errors.length+' '+text('خطا ثبت شده است.','errors recorded.') : text('خطای جاوااسکریپت ثبت نشده است.','No JavaScript errors have been recorded.')}
     ];
     diagnostics.checks = checks;
@@ -441,9 +445,22 @@
   function updateHealth() {
     const button = $('#alHealthBtn');
     if (!button) return;
-    const state = diagnostics.errors.length ? 'warning' : navigator.onLine ? 'online' : 'offline';
+    const state = diagnostics.errors.length ? 'warning' : navigator.onLine ? 'network' : 'offline';
     button.dataset.state = state;
-    button.textContent = state === 'warning' ? text('نیاز به بررسی','Needs check') : state === 'offline' ? text('آفلاین','Offline') : text('آنلاین','Online');
+    const label = state === 'warning'
+      ? text('خطای مرورگر','Browser error')
+      : state === 'offline'
+        ? text('آفلاین','Offline')
+        : text('شبکه در دسترس','Network available');
+    const explanation = state === 'network'
+      ? text('مرورگر به شبکه دسترسی دارد؛ سلامت سرویس‌ها و APIهای AdLand از این نشان بررسی نمی‌شود.',
+             'The browser reports network access; this indicator does not verify AdLand services or APIs.')
+      : state === 'offline'
+        ? text('مرورگر آفلاین گزارش می‌دهد.','The browser reports that it is offline.')
+        : text('در این نشست خطای اجرایی مرورگر ثبت شده است.','A browser runtime error was recorded in this session.');
+    button.textContent = label;
+    button.title = explanation;
+    button.setAttribute('aria-label', explanation);
   }
   function showToast(message) {
     let toast = $('#alToast');

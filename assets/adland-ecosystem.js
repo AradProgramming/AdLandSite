@@ -105,7 +105,17 @@
 
     `;document.head.appendChild(s);
   }
-  function setLocalized(scope=document){const l=lang();scope.querySelectorAll?.('[data-fa][data-en]').forEach(el=>el.innerHTML=l==='fa'?el.dataset.fa:el.dataset.en);scope.querySelectorAll?.('[data-fa-placeholder][data-en-placeholder]').forEach(el=>el.placeholder=l==='fa'?el.dataset.faPlaceholder:el.dataset.enPlaceholder);const title=scope.querySelector?.('[data-al-support-title]');if(title)title.textContent=text('پشتیبانی AdLand','AdLand Support Center')}
+  function setLocalizedValue(el,value){
+    // Keep counters, status badges and inline controls inside translated elements.
+    if(!el.children.length){el.innerHTML=value;return;}
+    const template=document.createElement('template');
+    template.innerHTML=value;
+    const label=template.content.textContent||'';
+    const direct=[...el.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE);
+    if(direct.length){direct[0].nodeValue=label;direct.slice(1).forEach(node=>{node.nodeValue='';});}
+    else el.insertBefore(document.createTextNode(label),el.firstChild);
+  }
+  function setLocalized(scope=document){const l=lang();scope.querySelectorAll?.('[data-fa][data-en]').forEach(el=>setLocalizedValue(el,l==='fa'?el.dataset.fa:el.dataset.en));scope.querySelectorAll?.('[data-fa-placeholder][data-en-placeholder]').forEach(el=>el.placeholder=l==='fa'?el.dataset.faPlaceholder:el.dataset.enPlaceholder);const title=scope.querySelector?.('[data-al-support-title]');if(title)title.textContent=text('پشتیبانی AdLand','AdLand Support Center')}
   function support(){
     if(document.getElementById('al-support-launcher'))return;style();
     const launcher=document.createElement('button');launcher.id='al-support-launcher';launcher.type='button';launcher.innerHTML='<i></i><span data-fa="ارتباط با پشتیبانی" data-en="Contact support">ارتباط با پشتیبانی</span>';document.body.appendChild(launcher);
@@ -308,7 +318,14 @@
     }
   }
   function activateMac(){}
-  function adminFeed(){if(document.querySelector('script[data-al-admin]'))return;const s=document.createElement('script');s.src=new URL('../assets/adland-admin.js',document.currentScript?.src||location.href).href;s.defer=true;s.dataset.alAdmin='1';document.head.appendChild(s)}
+  function adminFeed(){
+    if(document.querySelector('script[data-al-admin]'))return;
+    const ecosystemScript=[...document.scripts].find(el=>/adland-ecosystem\.js(?:\?|$)/.test(el.src));
+    const assetsBase=ecosystemScript?new URL('.',ecosystemScript.src):new URL('/AdLandSite/assets/',location.origin);
+    const script=document.createElement('script');
+    script.src=new URL('adland-admin.js?v=20261205-admin3',assetsBase).href;
+    script.defer=true;script.dataset.alAdmin='1';document.head.appendChild(script);
+  }
     function globalShortcuts(){
     if(window.__alShortcutsBound)return;window.__alShortcutsBound=true;
     addEventListener('keydown',e=>{
@@ -341,6 +358,6 @@
   }
 
 function installUniversalMotion(){const source=[...document.scripts].find(s=>/adland-ecosystem\.js(?:\?|$)/.test(s.src));if(!source)return;const base=new URL('.',source.src);if(!document.querySelector('link[data-adland-universal-glass]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('adland-universal-glass.css?v=20261110',base).href;link.dataset.adlandUniversalGlass='1';document.head.appendChild(link)}if(!document.querySelector('script[data-adland-universal-motion]')){const script=document.createElement('script');script.src=new URL('adland-universal-motion.js?v=20261110',base).href;script.defer=true;script.dataset.adlandUniversalMotion='1';document.head.appendChild(script)}}
-function sync(){installUniversalMotion();iconIntegrity();setLocalized();experience();globalShortcuts();productPlatform();homeMac();heroHome();upgradeUniverse();adminFeed();activateMac()}
+function sync(){installUniversalMotion();iconIntegrity();setLocalized();experience();globalShortcuts();productPlatform();homeMac();heroHome();adminFeed();activateMac()}
   document.addEventListener('adland:language',sync);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{support();sync()});else{support();sync()}
 })();
