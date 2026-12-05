@@ -446,7 +446,7 @@ body.al-motion-low *,body.al-motion-low *::before,body.al-motion-low *::after{
   .al-nav-actions #lang{width:70px!important;min-width:70px!important;max-width:70px!important;flex:0 0 70px!important;padding-inline:3px!important;white-space:nowrap}
   .al-nav-actions #menuToggle{width:34px;min-width:34px;max-width:34px;flex:0 0 34px;padding:0}
 }
-.al-orb-axis,.al-ring-three{display:none!important}
+/* Restored the full 3D orbital system; mobile constraints are handled by the scene layout. */
 
 /* Small-screen finishing: keep the wordmark and action labels inside their own boxes. */
 @media(max-width:560px){
@@ -1122,4 +1122,47 @@ body.al-motion-low *,body.al-motion-low *::before,body.al-motion-low *::after{
     white-space:normal!important;
     overflow-wrap:anywhere!important;
   }
+}
+
+
+/* AdLand 3D identity — graphite, champagne gold, and restrained metallic light. */
+.al-hero h1 em{
+  background-image:linear-gradient(105deg,#fff8e6 0%,#d6b86a 42%,#f2e3b8 78%,#98743a 100%)!important;
+  filter:drop-shadow(0 12px 25px rgba(214,184,106,.2))!important;
+}
+.al-orb-halo{background:radial-gradient(circle,rgba(214,184,106,.24) 0%,rgba(214,184,106,.09) 42%,transparent 72%)!important}
+.al-orb-ring{border-color:rgba(214,184,106,.38)!important;box-shadow:inset 0 0 40px rgba(214,184,106,.07),0 0 28px rgba(214,184,106,.09)!important}
+.al-ring-two{border-color:rgba(242,227,184,.48)!important}
+.al-ring-three{border-color:rgba(152,116,58,.5)!important}
+.al-orb-ring:before{background:radial-gradient(circle at 35% 30%,#fff9e8,#d6b86a 48%,#8d6a32 100%)!important;box-shadow:0 0 10px rgba(214,184,106,.8),0 0 26px rgba(214,184,106,.44)!important}
+.al-ring-two:before{background:radial-gradient(circle at 35% 30%,#fff,#f2e3b8 48%,#98743a)!important;box-shadow:0 0 10px rgba(242,227,184,.8),0 0 26px rgba(214,184,106,.45)!important}
+.al-ring-three:before{background:radial-gradient(circle at 35% 30%,#fff,#d6b86a 52%,#6e5228)!important;box-shadow:0 0 8px rgba(214,184,106,.8),0 0 22px rgba(152,116,58,.5)!important}
+.al-orb-core{border-color:rgba(242,227,184,.36)!important;background:radial-gradient(circle at 30% 24%,rgba(255,248,230,.2),transparent 35%),linear-gradient(145deg,rgba(54,44,25,.92),rgba(17,18,17,.96) 65%,rgba(39,31,17,.9))!important;box-shadow:inset 0 1px rgba(255,248,230,.3),inset 0 -25px 55px rgba(0,0,0,.62),0 35px 100px rgba(0,0,0,.62),0 0 90px rgba(214,184,106,.24)!important}
+.al-orb-core:before{background:conic-gradient(from 30deg,transparent,rgba(242,227,184,.22),transparent 24%,rgba(214,184,106,.28),transparent 50%)!important}
+.al-orb-core img{filter:drop-shadow(0 0 25px rgba(214,184,106,.52))!important}
+.al-orb-glow{background:radial-gradient(circle,rgba(214,184,106,.32),transparent 70%)!important}
+.al-orb-axis{border-color:rgba(242,227,184,.24)!important}
+.al-orb-chip,.al-float-card{border-color:rgba(214,184,106,.28)!important;background:linear-gradient(135deg,rgba(28,25,18,.94),rgba(12,13,12,.94))!important;box-shadow:0 18px 54px rgba(0,0,0,.62),inset 0 1px rgba(242,227,184,.07)!important}
+.al-orb-chip{color:#c9c0a9!important}
+.al-orb-chip b,.al-float-card b{color:#f2e3b8!important}
+.al-float-icon{background:linear-gradient(135deg,rgba(214,184,106,.22),rgba(152,116,58,.1))!important;color:#f2e3b8!important}
+.al-visual-caption{color:#a4946b!important}
+.al-world-card{border-color:rgba(214,184,106,.2)!important;background:radial-gradient(circle at 50% 28%,rgba(214,184,106,.09),transparent 44%),linear-gradient(145deg,#14130f,#090a0c 72%)!important}
+.al-face-orbit{border-color:rgba(214,184,106,.58)!important;box-shadow:0 0 40px rgba(214,184,106,.14),inset 0 0 30px rgba(214,184,106,.1)!important}
+.al-face-core{border-color:rgba(242,227,184,.32)!important;background:linear-gradient(145deg,#524126,#191713 58%,#342717)!important;color:#fff4d6!important;box-shadow:inset 0 1px rgba(255,248,230,.3),0 24px 55px #000b,0 0 50px rgba(214,184,106,.2)!important}
+.al-world-art>i{background:#d6b86a!important;box-shadow:0 0 16px rgba(214,184,106,.8)!important}
+.al-world-copy>span{color:#d6b86a!important}
+.al-world-top b{color:#f2e3b8!important}
+.al-world-card:hover{border-color:rgba(242,227,184,.5)!important;box-shadow:0 35px 90px #000b,0 0 40px rgba(214,184,106,.08)!important}
+/* Small phones: retain every navigation action without colliding with the wordmark. */
+@media(max-width:380px){
+  .al-nav{justify-content:space-between!important;gap:4px!important;padding-inline:8px!important}
+  .al-nav .brand{width:34px!important;min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;justify-content:center!important}
+  .al-nav .brand>span{display:none!important}
+  .al-nav .brand img{width:32px!important;height:32px!important}
+  .al-nav-actions{gap:3px!important;min-width:0!important}
+  .al-nav-actions #alCommandOpen{width:30px!important;min-width:30px!important;max-width:30px!important;flex:0 0 30px!important;padding:0!important}
+  .al-nav-actions #lang{width:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;padding-inline:2px!important}
+  .al-nav-actions #motionBtn{width:60px!important;min-width:60px!important;max-width:60px!important;flex:0 0 60px!important;padding-inline:3px!important;font-size:7px!important}
+  .al-nav-actions #menuToggle{width:32px!important;min-width:32px!important;max-width:32px!important;flex:0 0 32px!important;padding:0!important}
 }

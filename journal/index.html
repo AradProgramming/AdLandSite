@@ -6,10 +6,10 @@
 
 <link rel="canonical" href="https://aradprogramming.github.io/AdLandSite/journal/">
 <link rel="icon" href="../assets/brand/adland-signal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/adland-signature.css"><link rel="stylesheet" href="journal.css">
-<script defer src="../assets/brand-engine-config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script defer src="journal.js"></script>
+<link rel="stylesheet" href="../assets/adland-signature.css?v=20261205-sfx3"><link rel="stylesheet" href="journal.css">
+<script defer src="../assets/brand-engine-config.js"></script><script defer src="journal.js?v=20261205-journal2"></script>
 <title>AdLand Journal &#x2014; Creativity : Unlimited</title>
-<link rel="stylesheet" href="../assets/adland-brand-system-2026.css?v=20261205-brand16" data-adland-brand-system="2026">
+<link rel="stylesheet" href="../assets/adland-brand-system-2026.css?v=20261205-brand20" data-adland-brand-system="2026">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AdLand Studio">
@@ -47,5 +47,14 @@
 <div id="jrEmpty" class="jr-card" hidden><p>&#x645;&#x642;&#x627;&#x644;&#x647;&#x200c;&#x627;&#x6cc; &#x628;&#x627; &#x627;&#x6cc;&#x646; &#x62c;&#x633;&#x62a;&#x200c;&#x648;&#x62c;&#x648; &#x67e;&#x6cc;&#x62f;&#x627; &#x646;&#x634;&#x62f;. / No matching articles.</p></div>
 </main>
 <footer class="jr-footer jr-wrap"><b>ADLAND SIGNAL</b><span>CREATIVITY : UNLIMITED</span><a href="../brand-engine/" rel="nofollow" aria-label="Private management">PRIVATE / MANAGEMENT</a></footer>
-<script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
+<script>
+(()=>{'use strict';
+const key='adland-sfx',read=()=>{try{return localStorage.getItem(key)!=='off'}catch(_){return false}},write=on=>{try{localStorage.setItem(key,on?'on':'off')}catch(_){}};
+const button=document.createElement('button');button.id='jrSfxToggle';button.type='button';button.className='al-signature-sfx';
+const paint=()=>{const on=read(),fa=(document.documentElement.lang||'fa').startsWith('fa');button.textContent=fa?(on?'صدا روشن':'صدا خاموش'):(on?'SOUND ON':'SOUND OFF');button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',fa?(on?'خاموش کردن صدا':'روشن کردن صدا'):(on?'Turn sound off':'Turn sound on'));button.title=button.getAttribute('aria-label')};
+const audio={ctx:null,last:-Infinity};const tone=()=>{if(!read())return;try{const A=AudioContext||webkitAudioContext,C=audio.ctx||(audio.ctx=new A());if(C.state==='suspended')C.resume().catch(()=>{});const now=C.currentTime;if(now-audio.last<.03)return;audio.last=now;const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.setValueAtTime(460,now);o.frequency.exponentialRampToValueAtTime(760,now+.07);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.01,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+.09);o.connect(g).connect(C.destination);o.start(now);o.stop(now+.1)}catch(_){}};
+button.addEventListener('click',()=>{const on=!read();write(on);paint();if(on)tone()});window.addEventListener('storage',e=>{if(e.key===key)paint()});document.documentElement.addEventListener('langchange',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('pointerdown',e=>{const el=e.target.closest('a,button,[role="button"],summary');if(!el||el===button||el.dataset.sfxIgnore==='1')return;tone()},{passive:true});document.body.appendChild(button);paint();
+})();
+</script>
+<script defer src="../assets/adland-signature.js?v=20261205-sfx3"></script>
 </body></html>
