@@ -7,12 +7,12 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const skip=new Set(['.git','node_modules','release','products']);
 const replacements=[
-  [/((?:\.\.\/)*assets\/adland-brand-system-2026\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-brand18'],
+  [/((?:\.\.\/)*assets\/adland-brand-system-2026\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-brand20'],
   [/((?:\.\.\/)*assets\/adland-signature\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-sfx3'],
   [/((?:\.\.\/)*assets\/adland-signature\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-sfx3'],
   [/((?:\.\.\/)*assets\/adland-studio-3d\.css)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-3d2'],
   [/((?:\.\.\/)*assets\/adland-ecosystem\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-eco8'],
-  [/((?:\.\.\/)*assets\/adland-system\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-sys4'],
+  [/((?:\.\.\/)*assets\/adland-system\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-sys5'],
   [/((?:\.\.\/)*assets\/learning-site\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-learn3'],
   [/((?:\.\.\/)*journal\/journal\.js)(?:\?[^"'\s>]*)?/g,'$1?v=20261205-journal2']
 ];

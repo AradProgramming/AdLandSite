@@ -31,3 +31,5 @@ jobs:
         run: node scripts/service_worker_offline_test.cjs
       - name: Test sound controls and 3D interaction regressions
         run: node scripts/sfx-3d-regression.test.cjs
+      - name: Test OMEGA project page and homepage integration
+        run: node scripts/omega-page-regression.test.cjs

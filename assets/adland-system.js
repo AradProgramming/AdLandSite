@@ -358,10 +358,11 @@
   const commandSections=[
     {labelFa:'خانه',labelEn:'Home',href:'#home'},
     {labelFa:'درباره استودیو',labelEn:'Studio',href:'#studio'},
+    {labelFa:'پروژه OMEGA',labelEn:'OMEGA project',href:'#omega-project'},
     {labelFa:'همه محصولات',labelEn:'All products',href:'#apps'},
     {labelFa:'جهان‌های منتخب',labelEn:'Featured worlds',href:'#worlds'},
     {labelFa:'مسیر یادگیری',labelEn:'Learning',href:'#learn'},
-    {labelFa:'ارتباط با استودیو',labelEn:'Contact',href:'#contact'}
+    {labelFa:'ارتباط با استودیو',labelEn:'Contact',href:'#command'}
   ];
   function renderCommands(){
     const term=commandInput.value.trim().toLocaleLowerCase();
@@ -381,6 +382,7 @@
   }
   function openCommands(){commandTitle.textContent=text('چه کاری انجام دهیم؟','What would you like to do?');commandSummary.textContent=text('محصول یا بخش موردنظرت را جست‌وجو کن.','Search for a product or jump to a section.');commandInput.placeholder=text('نام محصول، ابزار یا بخش…','Search products, tools or sections…');commandInput.value='';renderCommands();if(typeof commandDialog.showModal==='function'&&!commandDialog.open)commandDialog.showModal();commandInput.focus();}
   $('#alCommandOpen')?.addEventListener('click',openCommands);
+  $('#alCommandOpenMenu')?.addEventListener('click',()=>{$('#menuToggle')?.click();openCommands();});
   $('.al-dialog-close',commandDialog)?.addEventListener('click',()=>commandDialog.close());
   commandDialog.addEventListener('click',event=>{if(event.target===commandDialog)commandDialog.close();});
   commandInput.addEventListener('input',renderCommands);

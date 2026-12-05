@@ -1154,3 +1154,15 @@ body.al-motion-low *,body.al-motion-low *::before,body.al-motion-low *::after{
 .al-world-copy>span{color:#d6b86a!important}
 .al-world-top b{color:#f2e3b8!important}
 .al-world-card:hover{border-color:rgba(242,227,184,.5)!important;box-shadow:0 35px 90px #000b,0 0 40px rgba(214,184,106,.08)!important}
+/* Small phones: retain every navigation action without colliding with the wordmark. */
+@media(max-width:380px){
+  .al-nav{justify-content:space-between!important;gap:4px!important;padding-inline:8px!important}
+  .al-nav .brand{width:34px!important;min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;justify-content:center!important}
+  .al-nav .brand>span{display:none!important}
+  .al-nav .brand img{width:32px!important;height:32px!important}
+  .al-nav-actions{gap:3px!important;min-width:0!important}
+  .al-nav-actions #alCommandOpen{width:30px!important;min-width:30px!important;max-width:30px!important;flex:0 0 30px!important;padding:0!important}
+  .al-nav-actions #lang{width:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;padding-inline:2px!important}
+  .al-nav-actions #motionBtn{width:60px!important;min-width:60px!important;max-width:60px!important;flex:0 0 60px!important;padding-inline:3px!important;font-size:7px!important}
+  .al-nav-actions #menuToggle{width:32px!important;min-width:32px!important;max-width:32px!important;flex:0 0 32px!important;padding:0!important}
+}

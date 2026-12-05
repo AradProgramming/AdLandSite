@@ -1,17 +1,17 @@
 /* AdLand Studio offline shell — public static content only. */
 'use strict';
-const CACHE_NAME='adland-studio-shell-v32';
+const CACHE_NAME='adland-studio-shell-v34';
 const BASE='/AdLandSite/';
 const SHELL=[
   BASE,BASE+'index.html',BASE+'offline.html',BASE+'404.html',BASE+'manifest.json',
-  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'updates/',BASE+'promo/',BASE+'journal/',BASE+'journal/articles/local-first.html',BASE+'journal/articles/building-reliable-software.html',BASE+'journal/articles/working-with-ai.html',BASE+'journal/articles/release-trust.html',BASE+'compatibility/',BASE+'support/',
+  BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'omega/',BASE+'updates/',BASE+'promo/',BASE+'journal/',BASE+'journal/articles/local-first.html',BASE+'journal/articles/building-reliable-software.html',BASE+'journal/articles/working-with-ai.html',BASE+'journal/articles/release-trust.html',BASE+'compatibility/',BASE+'support/',
   BASE+'learning/app-inventor/',BASE+'learning/html-css/',BASE+'learning/python/',BASE+'learning/scratch/',BASE+'learning/tkinter/',
-  BASE+'assets/adland-system.css',BASE+'assets/adland-system.js',BASE+'assets/adland-ui.css',BASE+'assets/adland-brand-system-2026.css',
-  BASE+'assets/adland-signature.css',BASE+'assets/adland-signature.js',
-  BASE+'assets/adland-studio-3d.css',BASE+'assets/adland-brand-refinement.css',BASE+'assets/adland-studio-3d.js',
-  BASE+'assets/adland-ecosystem.js',BASE+'assets/adland-language.js',BASE+'assets/adland-admin.js',BASE+'assets/adland-face2face.js',BASE+'assets/adland-release-radar.js',
+  BASE+'assets/adland-system.css',BASE+'assets/adland-system.js?v=20261205-sys5',BASE+'assets/adland-ui.css',BASE+'assets/adland-brand-system-2026.css?v=20261205-brand20',
+  BASE+'assets/adland-signature.css?v=20261205-sfx3',BASE+'assets/adland-signature.js?v=20261205-sfx3',BASE+'assets/adland-omega-project.css?v=20261205-omega1',BASE+'omega/omega.css?v=20261205-omega1',BASE+'omega/omega.js?v=20261205-omega1',
+  BASE+'assets/adland-studio-3d.css?v=20261205-3d2',BASE+'assets/adland-brand-refinement.css',BASE+'assets/adland-studio-3d.js',
+  BASE+'assets/adland-ecosystem.js?v=20261205-eco8',BASE+'assets/adland-language.js',BASE+'assets/adland-admin.js',BASE+'assets/adland-face2face.js',BASE+'assets/adland-release-radar.js',
   BASE+'assets/adland-universal-glass.css',BASE+'assets/adland-universal-motion.js',
-  BASE+'assets/learning.css',BASE+'assets/learning-site.js',BASE+'app-manifest.json',BASE+'sitemap.xml',
+  BASE+'assets/learning.css',BASE+'assets/learning-site.js?v=20261205-learn3',BASE+'app-manifest.json',BASE+'sitemap.xml',
   BASE+'assets/logo/adland-logo.svg',BASE+'assets/logo/adland-logo-transparent.svg',
   BASE+'assets/icons/projects/KeepKit_icon.svg'
 ];

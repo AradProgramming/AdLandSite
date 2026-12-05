@@ -75,6 +75,12 @@ excludes(orbitPage, 'isManropesecting', 'Orbit reveal observer uses correct entr
 contains(orbitPage, 'entry.isIntersecting', 'Orbit reveals content when it enters viewport');
 contains(orbitPage, "e.target.closest('#orbitSfx')", 'Orbit SFX button does not double-trigger pointer sound');
 contains(read('face2face/index.html'), 'width:min(375px,calc(100% - 20px),72vw)', 'Face2Face orbit ring respects the tablet visual container width');
+contains(read('assets/adland-brand-system-2026.css'), '@media(max-width:380px)', 'Small phones receive a dedicated navigation layout');
+contains(read('assets/adland-brand-system-2026.css'), '.al-nav .brand>span{display:none!important}', 'Small-phone navigation prevents wordmark overlap with the command controls');
+contains(read('face2face/index.html'), '@media(min-width:761px) and (max-width:950px)', 'Face2Face uses a dedicated tablet hero layout');
+contains(read('anidiary/index.html'), '@media(min-width:641px)', 'AniDiary clips animated 3D ornaments inside its hero grid on desktop and laptop');
+contains(read('anidiary/index.html'), '@media(min-width:641px) and (max-width:1100px)', 'AniDiary clamps large 3D ornaments at tablet and laptop widths');
+contains(read('anidiary/index.html'), '.heroArt{position:relative;min-height:570px;display:grid;place-items:center;overflow:clip;isolation:isolate}', 'AniDiary hero clips rotating 3D ornaments at every desktop breakpoint');
 
 contains(orbCss, '.al-ring-one{', 'Primary orbital ring exists');
 contains(orbCss, '.al-ring-two{', 'Second orbital ring exists');
