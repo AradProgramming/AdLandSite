@@ -1,17 +1,188 @@
-(()=>{const root=document.documentElement;let lang=(localStorage.getItem('adland-language-v2')||((navigator.language||'fa').toLowerCase().startsWith('en')?'en':'fa')).toLowerCase().startsWith('en')?'en':'fa';
-const apply=()=>{
-  root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
-  document.querySelectorAll('[data-fa]').forEach(el=>{const v=lang==='fa'?el.dataset.fa:el.dataset.en;if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=v;else el.innerHTML=v});
-  const b=document.querySelector('#langToggle');if(b)b.textContent=lang==='fa'?'FA → EN':'EN → FA';
-  const top=document.querySelector('#learnBackTop');if(top)top.setAttribute('aria-label',lang==='fa'?'بازگشت به بالا':'Back to top');
-};
-document.querySelector('#langToggle')?.addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';localStorage.setItem('adland-language-v2',lang);apply()});
-document.addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.08});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
-const audio={ctx:null};const enabled=()=>localStorage.getItem('adland-sfx')!=='off';function tone(k='tap'){if(!enabled()||matchMedia('(prefers-reduced-motion:reduce)').matches)return;try{const C=audio.ctx||(audio.ctx=new(window.AudioContext||window.webkitAudioContext)());if(C.state==='suspended')C.resume();const now=C.currentTime,t={tap:[390,560,.055,.009,'sine'],open:[420,780,.12,.014,'sine'],close:[300,210,.09,.012,'sine'],nav:[480,700,.065,.007,'triangle'],success:[460,920,.18,.014,'triangle'],toggle:[330,520,.07,.008,'square'],error:[210,120,.16,.012,'sawtooth']},q=t[k]||t.tap,o=C.createOscillator(),g=C.createGain(),f=C.createBiquadFilter();o.type=q[4];o.frequency.setValueAtTime(q[0],now);o.frequency.exponentialRampToValueAtTime(Math.max(70,q[1]),now+q[2]*.72);f.type='lowpass';f.frequency.setValueAtTime(2600,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(q[3],now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+q[2]);o.connect(f).connect(g).connect(C.destination);o.start(now);o.stop(now+q[2]+.015)}catch(e){}}
-function wire(){document.querySelectorAll('button,a,[role="button"],summary,input[type="button"],input[type="submit"]').forEach(el=>{if(el.dataset.alSfxBound==='1')return;el.dataset.alSfxBound='1';el.addEventListener('pointerdown',()=>tone(/lang|toggle/.test((el.id||'').toLowerCase())?'toggle':/close|back|بازگشت|بستن/.test((el.textContent||'').toLowerCase())?'close':/save|copy|ذخیره|کپی/.test((el.textContent||'').toLowerCase())?'success':/open|start|download|شروع|دانلود/.test((el.textContent||'').toLowerCase())?'open':el.closest('.top,.nav')?'nav':'tap'),{passive:true})})}
-const style=document.createElement('style');style.textContent='#learnProgress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#d9b55d,#f6df9a,#8ff9dc);z-index:9999;box-shadow:0 0 16px #d9b55d66}#learnBackTop{position:fixed;left:18px;bottom:18px;width:43px;height:43px;border:1px solid #ffffff14;border-radius:13px;background:#091016e8;color:#d9b55d;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:9998;cursor:pointer;font-size:17px;font-weight:900;backdrop-filter:blur(18px)}#learnBackTop.show{opacity:1;visibility:visible;transform:none}#learnBackTop:hover{transform:translateY(-3px);border-color:#d9b55d44}@media(max-width:650px){#learnBackTop{left:10px;bottom:10px;width:40px;height:40px}}';document.head.appendChild(style);
-const progress=document.createElement('div');progress.id='learnProgress';document.body.appendChild(progress);
-const top=document.createElement('button');top.id='learnBackTop';top.type='button';top.textContent='↑';document.body.appendChild(top);top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';top.classList.toggle('show',scrollY>520)};addEventListener('scroll',update,{passive:true});update();
-wire();const mo=new MutationObserver(wire);mo.observe(document.body,{childList:true,subtree:true});apply()})();
+(()=> {
+  'use strict';
+  const root = document.documentElement;
+  const readStorage = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const writeStorage = (key, value) => { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } };
+  const languageKey = 'adland-language-v2';
+  const soundKey = 'adland-sfx';
+  const storedLanguage = readStorage(languageKey);
+  let lang = String(storedLanguage || navigator.language || 'fa').toLowerCase().startsWith('en') ? 'en' : 'fa';
+  let soundOn = (() => { try { return localStorage.getItem(soundKey) !== 'off'; } catch (_) { return false; } })();
+  let audioContext = null;
+  let pointerFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const soundText = on => lang === 'fa'
+    ? (on ? 'صدا روشن' : 'صدا خاموش')
+    : (on ? 'SOUND ON' : 'SOUND OFF');
+
+  function paintSound() {
+    if (!sfxButton) return;
+    sfxButton.textContent = soundText(soundOn);
+    sfxButton.setAttribute('aria-pressed', String(soundOn));
+    sfxButton.setAttribute('aria-label', lang === 'fa'
+      ? (soundOn ? 'خاموش کردن صداهای رابط' : 'روشن کردن صداهای رابط')
+      : (soundOn ? 'Turn interface sounds off' : 'Turn interface sounds on'));
+    sfxButton.title = sfxButton.getAttribute('aria-label');
+  }
+
+  function applyLanguage() {
+    root.lang = lang;
+    root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-fa]').forEach(element => {
+      const value = lang === 'fa' ? element.dataset.fa : element.dataset.en;
+      if (typeof value !== 'string') return;
+      if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') element.placeholder = value;
+      else element.innerHTML = value;
+    });
+    const languageButton = document.querySelector('#langToggle');
+    if (languageButton) languageButton.textContent = lang === 'fa' ? 'FA → EN' : 'EN → FA';
+    const backTop = document.querySelector('#learnBackTop');
+    if (backTop) backTop.setAttribute('aria-label', lang === 'fa' ? 'بازگشت به بالا' : 'Back to top');
+    paintSound();
+  }
+
+  function playTone(kind = 'tap') {
+    if (!soundOn) return;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      const context = audioContext || (audioContext = new Audio());
+      if (context.state === 'suspended') context.resume().catch(() => {});
+      const now = context.currentTime;
+      const tones = {
+        tap: [390, 560, .055, .009, 'sine'],
+        open: [420, 780, .12, .014, 'sine'],
+        close: [300, 210, .09, .012, 'sine'],
+        nav: [480, 700, .065, .007, 'triangle'],
+        success: [460, 920, .18, .014, 'triangle'],
+        toggle: [330, 520, .07, .008, 'square'],
+        error: [210, 120, .16, .012, 'sawtooth']
+      };
+      const tone = tones[kind] || tones.tap;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const filter = context.createBiquadFilter();
+      oscillator.type = tone[4];
+      oscillator.frequency.setValueAtTime(tone[0], now);
+      oscillator.frequency.exponentialRampToValueAtTime(Math.max(70, tone[1]), now + tone[2] * .72);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2600, now);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(tone[3], now + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + tone[2]);
+      oscillator.connect(filter).connect(gain).connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + tone[2] + .015);
+    } catch (_) {
+      // Audio is an enhancement; it must never block the page interaction.
+    }
+  }
+
+  function soundKind(control) {
+    const label = ((control.id || '') + ' ' + (control.textContent || '')).toLowerCase();
+    if (/close|cancel|back|بستن|لغو|بازگشت/.test(label)) return 'close';
+    if (/delete|remove|error|حذف|خطا/.test(label)) return 'error';
+    if (/save|success|done|copy|ذخیره|کپی|انجام/.test(label)) return 'success';
+    if (/open|start|download|شروع|دانلود|ورود/.test(label)) return 'open';
+    if (control.closest('.top,.nav')) return 'nav';
+    return 'tap';
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #learnProgress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:linear-gradient(90deg,#d9b55d,#f6df9a,#8ff9dc);z-index:100001;box-shadow:0 0 16px #d9b55d66}
+    #learnBackTop{position:fixed;left:18px;bottom:18px;width:43px;height:43px;border:1px solid #ffffff14;border-radius:13px;background:#091016e8;color:#d9b55d;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,border-color .25s;z-index:9998;cursor:pointer;font-size:17px;font-weight:900;backdrop-filter:blur(18px)}
+    #learnBackTop.show{opacity:1;visibility:visible;transform:none}
+    #learnBackTop:hover{transform:translateY(-3px);border-color:#d9b55d44}
+    @media(max-width:650px){#learnBackTop{left:10px;bottom:10px;width:40px;height:40px}}
+    @media(prefers-reduced-motion:reduce){#learnBackTop{transition:none}}
+  `;
+  document.head.appendChild(style);
+
+  const progress = document.createElement('div');
+  progress.id = 'learnProgress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+
+  const sfxButton = document.createElement('button');
+  sfxButton.id = 'learnSfxToggle';
+  sfxButton.type = 'button';
+  sfxButton.className = 'al-signature-sfx';
+  document.body.appendChild(sfxButton);
+  paintSound();
+
+  const backTop = document.createElement('button');
+  backTop.id = 'learnBackTop';
+  backTop.type = 'button';
+  backTop.textContent = '↑';
+  backTop.setAttribute('aria-label', lang === 'fa' ? 'بازگشت به بالا' : 'Back to top');
+  document.body.appendChild(backTop);
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+
+  document.querySelector('#langToggle')?.addEventListener('click', () => {
+    lang = lang === 'fa' ? 'en' : 'fa';
+    writeStorage(languageKey, lang);
+    applyLanguage();
+  });
+
+  sfxButton.addEventListener('click', () => {
+    soundOn = !soundOn;
+    writeStorage(soundKey, soundOn ? 'on' : 'off');
+    paintSound();
+    if (soundOn) playTone('success');
+  });
+
+  window.addEventListener('storage', event => {
+    if (event.key === soundKey) {
+      soundOn = event.newValue !== 'off';
+      paintSound();
+    } else if (event.key === languageKey && event.newValue) {
+      lang = String(event.newValue).toLowerCase().startsWith('en') ? 'en' : 'fa';
+      applyLanguage();
+    }
+  });
+
+  document.addEventListener('pointerdown', event => {
+    const control = event.target.closest('a,button,[role="button"],summary,input[type="button"],input[type="submit"]');
+    if (!control || control === sfxButton || control.dataset.sfxIgnore === '1') return;
+    playTone(soundKind(control));
+  }, { passive: true });
+
+  if (window.matchMedia?.('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        root.style.setProperty('--mx', pointerX + 'px');
+        root.style.setProperty('--my', pointerY + 'px');
+        pointerFrame = 0;
+      });
+    }, { passive: true });
+  }
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: .08 });
+    revealItems.forEach(element => observer.observe(element));
+  } else {
+    revealItems.forEach(element => element.classList.add('show'));
+  }
+
+  const updateScrollUI = () => {
+    const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    progress.style.width = (maximum > 0 ? Math.min(100, window.scrollY / maximum * 100) : 0) + '%';
+    backTop.classList.toggle('show', window.scrollY > 520);
+  };
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  updateScrollUI();
+  applyLanguage();
+})();

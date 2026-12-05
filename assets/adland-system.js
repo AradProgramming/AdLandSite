@@ -268,6 +268,9 @@
   const compareSummary = $('.al-dialog-top p', compareDialog);
   const compareFoot = $('.al-dialog-foot span', compareDialog);
   const compareClear = $('.al-compare-clear', compareDialog);
+  compareClear.textContent = text('پاک‌کردن انتخاب‌ها','Clear selection');
+  compareClear.setAttribute('aria-label', compareClear.textContent);
+  compareClear.title = compareClear.textContent;
   function renderCompareControls() {
     cards.forEach(card => {
       const slug = getSlug(card), button = $('.al-compare', card);
@@ -399,6 +402,9 @@
   const dialogSummary = $('.al-dialog-top p', dialog);
   const dialogFoot = $('.al-dialog-foot span', dialog);
   const runButton = $('.al-dialog-run', dialog);
+  runButton.textContent = text('اجرای دوباره','Run again');
+  runButton.setAttribute('aria-label', runButton.textContent);
+  runButton.title = runButton.textContent;
   function runSelfCheck(openDialog = true) {
     const allImages = $$('img');
     const loadedImages = allImages.filter(img => img.complete);

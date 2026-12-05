@@ -28,14 +28,22 @@
   const text=(fa,en)=>lang()==='fa'?fa:en;
   const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const SFX_KEY='adland-sfx';
-  const sfxState={ctx:null,busy:false};
-  const sfxEnabled=()=>localStorage.getItem(SFX_KEY)!=='off';
+  const sfxState={ctx:null,lastPlayAt:-Infinity};
+  const sfxEnabled=()=>{
+    try{return localStorage.getItem(SFX_KEY)!=='off';}
+    catch(_){return false;}
+  };
   function sfxTone(kind='tap'){
-    if(!sfxEnabled()||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+    // Audio preference is independent of reduced-motion preference.
+    if(!sfxEnabled())return;
     try{
-      const C=sfxState.ctx||(sfxState.ctx=new(window.AudioContext||window.webkitAudioContext)());
-      if(C.state==='suspended')C.resume();
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)return;
+      const C=sfxState.ctx||(sfxState.ctx=new AudioContextClass());
+      if(C.state==='suspended')C.resume().catch(()=>{});
       const now=C.currentTime;
+      if(now-sfxState.lastPlayAt<.025)return;
+      sfxState.lastPlayAt=now;
       const sets={tap:[390,560,.055,.009,'sine'],nav:[480,700,.065,.007,'triangle'],open:[420,780,.12,.014,'sine'],close:[300,210,.09,.012,'sine'],success:[460,920,.18,.014,'triangle'],error:[210,120,.16,.012,'sawtooth'],toggle:[330,520,.07,.008,'square'],tick:[620,620,.035,.005,'sine']};
       const q=sets[kind]||sets.tap;
       const o=C.createOscillator(),g=C.createGain(),f=C.createBiquadFilter();
@@ -44,6 +52,11 @@
       g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(q[3],now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+q[2]);
       o.connect(f).connect(g).connect(C.destination);o.start(now);o.stop(now+q[2]+.015);
     }catch(e){}
+  }
+  function hasLocalSfxControl(){
+    return !!document.getElementById('sound')||
+      !!document.getElementById('sfx')||
+      !!document.getElementById('orbitSfx');
   }
   function smartSfx(el){
     if(!el)return 'tap';
@@ -58,11 +71,14 @@
     return 'tap';
   }
   function wireSfx(){
+    // Microsites with a dedicated SFX control already own their sound handlers.
+    // Avoid layering a second global pointer listener over those pages.
+    if(hasLocalSfxControl())return;
     const nodes=[...document.querySelectorAll('button,a,[role="button"],summary,input[type="button"],input[type="submit"]')];
     nodes.forEach(el=>{
       if(el.dataset.alSfxBound==='1'||el.dataset.sfxIgnore==='1'||el.closest('.arcadeSection,.arcadeGrid,.memoryBoard,#reflexStage,#meteorCanvas'))return;
       el.dataset.alSfxBound='1';
-      el.addEventListener('pointerdown',()=>{if(window.tone)window.tone(smartSfx(el));else sfxTone(smartSfx(el))},{passive:true});
+      el.addEventListener('pointerdown',()=>sfxTone(smartSfx(el)),{passive:true});
     });
   }
   function observeSfx(){
@@ -82,9 +98,14 @@
       #al-backtop:hover{transform:translateY(-3px);border-color:#d9b55d45;box-shadow:0 24px 75px #000b}
       #al-share{position:fixed;left:18px;top:134px;width:34px;height:34px;z-index:99996;border:1px solid #ffffff12;border-radius:10px;background:#090d12dd;color:#8d999f;backdrop-filter:blur(16px);cursor:pointer;font-weight:900;font-size:14px;transition:.22s}
       #al-share:hover{color:#d9b55d;border-color:#d9b55d45;transform:translateY(-2px)}
-      #al-sfx-toggle{position:fixed;left:60px;top:134px;width:74px;height:34px;z-index:99996;border:1px solid #ffffff12;border-radius:10px;background:#090d12dd;color:#8d999f;backdrop-filter:blur(16px);cursor:pointer;font:800 10px/1 Manrope,Vazirmatn,sans-serif;transition:.22s}
-      #al-sfx-toggle.on{color:#d9b55d;border-color:#d9b55d35;background:#d9b55d09}
-      #al-sfx-toggle:hover{transform:translateY(-2px);border-color:#d9b55d45}
+      #al-sfx-toggle{position:fixed;left:60px;top:134px;min-width:88px;height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;z-index:99996;border:1px solid #ffffff18;border-radius:11px;background:linear-gradient(145deg,#111713ed,#080b09ed);color:#9ba39a;backdrop-filter:blur(18px);box-shadow:0 10px 34px #0007;cursor:pointer;font:800 9px/1 Manrope,Vazirmatn,sans-serif;letter-spacing:.08em;transition:transform .22s,border-color .22s,background .22s,color .22s}
+      #al-sfx-toggle:before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:#69736b;box-shadow:0 0 0 3px #69736b18}
+      #al-sfx-toggle[aria-pressed="true"]{color:#ead28b;border-color:#d9b55d55;background:linear-gradient(145deg,#211b0eea,#0b0c09ed)}
+      #al-sfx-toggle[aria-pressed="true"]:before{background:#d9b55d;box-shadow:0 0 12px #d9b55d,0 0 0 3px #d9b55d18}
+      #al-sfx-toggle:hover{transform:translateY(-2px);border-color:#d9b55d65}
+      #al-sfx-toggle:focus-visible{outline:2px solid #ead28b;outline-offset:3px}
+      @media(max-width:600px){#al-sfx-toggle{left:10px;top:82px;min-width:78px;height:34px;padding:0 10px}#al-keyhelp{left:10px!important;top:124px!important}#al-share{left:10px;top:166px}}
+      #sound,#sfx,#orbitSfx{min-width:78px;min-height:34px;padding:0 12px;border:1px solid #d9b55d3b!important;border-radius:11px!important;background:linear-gradient(145deg,#17150fee,#090b0aee)!important;color:#b9a36b!important;font:800 9px/1 Manrope,Vazirmatn,sans-serif!important;letter-spacing:.07em;box-shadow:0 8px 26px #0006;transition:transform .2s,border-color .2s,background .2s,color .2s}#sound[aria-pressed="true"],#sfx[aria-pressed="true"],#orbitSfx[aria-pressed="true"]{border-color:#d9b55d72!important;color:#f0d892!important;background:linear-gradient(145deg,#241d0fed,#0a0c09ed)!important}#sound[aria-pressed="false"],#sfx[aria-pressed="false"],#orbitSfx[aria-pressed="false"]{border-color:#ffffff20!important;color:#88918b!important;background:#080b0acc!important}#sound:hover,#sfx:hover,#orbitSfx:hover{transform:translateY(-2px);border-color:#ead28b!important}#sound:focus-visible,#sfx:focus-visible,#orbitSfx:focus-visible{outline:2px solid #ead28b;outline-offset:3px}@media(max-width:600px){#sound,#sfx,#orbitSfx{min-width:70px;min-height:32px;padding:0 9px;font-size:8px!important}}
 
       #al-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:100005;max-width:min(520px,calc(100% - 30px));padding:10px 14px;border:1px solid #d9b55d35;border-radius:12px;background:#080d12f4;color:#e9e3d5;backdrop-filter:blur(18px);box-shadow:0 20px 80px #000b;font-size:12px;line-height:1.5;opacity:0;visibility:hidden;transition:.25s}
       #al-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -193,10 +214,26 @@
         for(let i=0;i<3;i++){const s=document.createElement('i');s.className='al-spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--dx',(Math.random()*34-17)+'px');s.style.setProperty('--dy',(Math.random()*-34-8)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),700)}
       },{passive:true});
     });
-    if(!document.getElementById('al-sfx-toggle')){
+    if(!document.getElementById('al-sfx-toggle')&&!hasLocalSfxControl()){
       const b=document.createElement('button');b.id='al-sfx-toggle';b.type='button';
-      const render=()=>{const on=sfxEnabled();b.classList.toggle('on',on);b.textContent='SFX '+(on?'ON':'OFF');b.setAttribute('aria-label',text(on?'خاموش کردن صداهای سایت':'روشن کردن صداهای سایت',on?'Turn site sounds off':'Turn site sounds on'))};
-      b.onclick=()=>{const on=!sfxEnabled();localStorage.setItem(SFX_KEY,on?'on':'off');render();if(on)sfxTone('success')};document.body.appendChild(b);render();
+      const render=()=>{
+        const on=sfxEnabled();
+        b.classList.toggle('on',on);
+        b.textContent=text(on?'صدا روشن':'صدا خاموش',on?'SOUND ON':'SOUND OFF');
+        b.setAttribute('aria-pressed',String(on));
+        b.setAttribute('aria-label',text(on?'خاموش کردن صداهای سایت':'روشن کردن صداهای سایت',on?'Turn site sounds off':'Turn site sounds on'));
+        b.title=text(on?'صداهای رابط روشن هستند':'صداهای رابط خاموش هستند',on?'Interface sounds are on':'Interface sounds are off');
+      };
+      b.addEventListener('click',()=>{
+        const on=!sfxEnabled();
+        try{localStorage.setItem(SFX_KEY,on?'on':'off');}catch(_){}
+        render();
+        if(on)sfxTone('success');
+      });
+      document.body.appendChild(b);
+      render();
+      window.addEventListener('storage',e=>{if(e.key===SFX_KEY)render();});
+      new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     }
     if(product && !document.getElementById('al-share')){
       const s=document.createElement('button');s.id='al-share';s.type='button';s.textContent='↗';s.title=text('اشتراک‌گذاری صفحه','Share this page');s.setAttribute('aria-label',s.title);

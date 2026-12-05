@@ -1,7 +1,7 @@
 name: Site quality
 on:
   push:
-    branches: [main, 'codex/**', 'rebuild/**', 'feature/adland-intelligence-ecosystem-2026-12']
+    branches: [main, 'codex/**', 'rebuild/**', 'feature/adland-intelligence-ecosystem-2026-12', 'feature/full-visual-interaction-overhaul-20261205']
   pull_request:
     branches: [main, 'feature/ecosystem-pulse-keepkit']
   workflow_dispatch:
@@ -29,3 +29,5 @@ jobs:
         run: python scripts/seo_release_audit.py
       - name: Test service-worker offline navigation fallback
         run: node scripts/service_worker_offline_test.cjs
+      - name: Test sound controls and 3D interaction regressions
+        run: node scripts/sfx-3d-regression.test.cjs
