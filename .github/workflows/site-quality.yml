@@ -25,3 +25,7 @@ jobs:
         run: python scripts/brand_engine_asset_audit.py
       - name: Audit links, assets, manifest and script syntax
         run: python scripts/site_quality.py
+      - name: Audit SEO metadata, social previews and sitemap
+        run: python scripts/seo_release_audit.py
+      - name: Test service-worker offline navigation fallback
+        run: node scripts/service_worker_offline_test.cjs

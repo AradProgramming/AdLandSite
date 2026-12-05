@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090A0C">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="AdLand Studio offline fallback page. Reconnect and retry, or open a page already stored on this device.">
+<title>Offline Mode | AdLand Studio</title>
+<link rel="icon" href="assets/logo/adland-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/adland-brand-system-2026.css?v=20261205-brand16" data-adland-brand-system="2026">
+<style>
+html,body{min-height:100%;margin:0}
+body{display:grid;grid-template-rows:auto 1fr;background:#090A0C;color:#F2F0E9}
+body:before,body:after{pointer-events:none}
+.offline-header{width:min(1120px,calc(100% - 40px));margin:28px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.offline-brand{display:flex;align-items:center;gap:12px;color:#F2E3B8;text-decoration:none}
+.offline-brand img{width:42px;height:42px;object-fit:contain}
+.offline-brand b{display:block;letter-spacing:.14em;font-size:13px}
+.offline-brand small{display:block;margin-top:3px;color:#a89c7c;letter-spacing:.18em;font-size:8px}
+.offline-lang,.offline-retry{border:1px solid rgba(222,194,126,.25);border-radius:11px;background:rgba(214,184,106,.06);color:#F2E3B8;padding:10px 14px;cursor:pointer}
+.offline-shell{width:min(900px,calc(100% - 40px));margin:auto;padding:72px 0 96px}
+.offline-panel{position:relative;overflow:hidden;padding:clamp(28px,6vw,64px);border:1px solid rgba(222,194,126,.2);border-radius:28px;background:radial-gradient(ellipse at 86% 20%,rgba(214,184,106,.1),transparent 36%),linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008)),#111316;box-shadow:0 36px 100px rgba(0,0,0,.4)}
+.offline-kicker{display:flex;align-items:center;gap:10px;color:#D6B86A;font-size:11px;font-weight:800;letter-spacing:.2em}
+.offline-dot{width:7px;height:7px;border-radius:50%;background:#A89B7C}
+.offline-panel h1{max-width:680px;margin:26px 0 18px;font:700 clamp(34px,6vw,62px)/1.16 Georgia,"Noto Naskh Arabic","Vazirmatn",serif;color:#F2E3B8;text-wrap:balance}
+.offline-copy{max-width:650px;color:#AAA79E;font-size:15px;line-height:2}
+.offline-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.offline-home{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:11px;background:linear-gradient(115deg,#b89143,#e5ce91);color:#17130a;text-decoration:none;font-weight:800}
+.offline-note{margin-top:32px;padding-top:20px;border-top:1px solid rgba(222,194,126,.14);color:#928C7B;font-size:12px;line-height:1.9}
+@media(max-width:560px){.offline-header{width:calc(100% - 28px);margin-top:16px}.offline-shell{width:calc(100% - 28px);padding:48px 0}.offline-panel{border-radius:20px}.offline-copy{font-size:14px}.offline-brand img{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-fa="رفتن به محتوای اصلی" data-en="Skip to main content">رفتن به محتوای اصلی</a>
+<header class="offline-header">
+<a class="offline-brand" href="index.html" aria-label="AdLand Studio home">
+<img src="assets/brand/adland-signal.svg" alt="AdLand Signal">
+<span><b>ADLAND STUDIO</b><small>CREATIVITY : UNLIMITED</small></span>
+</a>
+<button class="offline-lang" id="offlineLanguage" type="button" aria-label="Change language">EN</button>
+</header>
+<main class="offline-shell" id="main">
+<section class="offline-panel" aria-labelledby="offlineTitle">
+<div class="offline-kicker"><span class="offline-dot"></span><span data-fa="حالت آفلاین" data-en="OFFLINE MODE">حالت آفلاین</span></div>
+<h1 id="offlineTitle" data-fa="این صفحه هنوز روی این دستگاه ذخیره نشده است." data-en="This page isn't available offline yet.">این صفحه هنوز روی این دستگاه ذخیره نشده است.</h1>
+<p class="offline-copy" data-fa="ارتباط اینترنتی در دسترس نیست. صفحه‌هایی که قبلاً باز کرده‌ای و در حافظه مرورگر ذخیره شده‌اند ممکن است همچنان کار کنند. دوباره تلاش کن یا به صفحه اصلی AdLand برگرد." data-en="There's no network connection. Pages you've opened before and that are stored by this browser may still work. Retry the request or return to the AdLand homepage.">ارتباط اینترنتی در دسترس نیست. صفحه‌هایی که قبلاً باز کرده‌ای و در حافظه مرورگر ذخیره شده‌اند ممکن است همچنان کار کنند. دوباره تلاش کن یا به صفحه اصلی AdLand برگرد.</p>
+<div class="offline-actions">
+<a class="offline-home" href="index.html" data-fa="بازگشت به استودیو ↗" data-en="Back to AdLand ↗">بازگشت به استودیو ↗</a>
+<button class="offline-retry" id="offlineRetry" type="button" data-fa="تلاش دوباره" data-en="Try again">تلاش دوباره</button>
+</div>
+<p class="offline-note" data-fa="این پیام به معنی خرابی حساب یا محصولات شما نیست؛ فقط این مسیر هنوز در حافظه آفلاین این مرورگر موجود نیست." data-en="This message does not indicate a problem with your account or products. This route simply isn't available in this browser's offline cache.">این پیام به معنی خرابی حساب یا محصولات شما نیست؛ فقط این مسیر هنوز در حافظه آفلاین این مرورگر موجود نیست.</p>
+</section>
+</main>
+<script>
+(()=>{'use strict';
+const key='adland-language-v2';
+const $=s=>document.querySelector(s);
+let lang='fa';
+try{lang=(localStorage.getItem(key)||'fa').startsWith('en')?'en':'fa'}catch(_){}
+function apply(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ document.querySelectorAll('[data-fa][data-en]').forEach(node=>{node.textContent=node.dataset[lang]});
+ $('#offlineLanguage').textContent=lang==='fa'?'EN':'فا';
+}
+$('#offlineLanguage').addEventListener('click',()=>{
+ lang=lang==='fa'?'en':'fa';
+ try{localStorage.setItem(key,lang)}catch(_){}
+ apply();
+});
+$('#offlineRetry').addEventListener('click',()=>location.reload());
+apply();
+})();
+</script>
+</body>
+</html>

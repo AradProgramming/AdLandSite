@@ -1,9 +1,9 @@
 /* AdLand Studio offline shell — public static content only. */
 'use strict';
-const CACHE_NAME='adland-studio-shell-v30';
+const CACHE_NAME='adland-studio-shell-v31';
 const BASE='/AdLandSite/';
 const SHELL=[
-  BASE,BASE+'index.html',BASE+'404.html',BASE+'manifest.json',
+  BASE,BASE+'index.html',BASE+'offline.html',BASE+'404.html',BASE+'manifest.json',
   BASE+'nexus/',BASE+'canvas/',BASE+'pulse/',BASE+'frame/',BASE+'atlas/',BASE+'forge/',BASE+'prism/',BASE+'chrono/',BASE+'echo/',BASE+'relay/',BASE+'orbit/',BASE+'anidiary/',BASE+'roshd/',BASE+'ai-tools/',BASE+'face2face/',BASE+'keepkit/',BASE+'updates/',BASE+'promo/',BASE+'journal/',BASE+'journal/articles/local-first.html',BASE+'journal/articles/building-reliable-software.html',BASE+'journal/articles/working-with-ai.html',BASE+'journal/articles/release-trust.html',BASE+'compatibility/',BASE+'support/',
   BASE+'learning/app-inventor/',BASE+'learning/html-css/',BASE+'learning/python/',BASE+'learning/scratch/',BASE+'learning/tkinter/',
   BASE+'assets/adland-system.css',BASE+'assets/adland-system.js',BASE+'assets/adland-ui.css',BASE+'assets/adland-brand-system-2026.css',
@@ -50,7 +50,7 @@ self.addEventListener('fetch',event=>{
       return response;
     }).catch(async()=>{
       const cache=await caches.open(CACHE_NAME);
-      return (await cache.match(request,{ignoreSearch:true}))||(await cache.match(BASE+'index.html'))||Response.error();
+      return (await cache.match(request,{ignoreSearch:true}))||(await cache.match(BASE+'offline.html'))||Response.error();
     }));
     return;
   }
