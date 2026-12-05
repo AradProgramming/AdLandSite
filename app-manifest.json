@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-05",
   "manager": {
     "name": "Orbit",
     "version": "1.0.2",
@@ -402,6 +402,17 @@
       "platforms": {
         "web": {
           "status": "available"
+        },
+        "macos": {
+          "status": "available",
+          "architectures": [
+            "Apple Silicon",
+            "Intel"
+          ],
+          "version": "1.0.0",
+          "tag": "mac-v1.0.0",
+          "dmg": "https://github.com/AradProgramming/AdLandSite/releases/download/mac-v1.0.0/AdLand-AI-Tools-1.0.0-universal.dmg",
+          "zip": "https://github.com/AradProgramming/AdLandSite/releases/download/mac-v1.0.0/AdLand-AI-Tools-1.0.0-universal.zip"
         }
       }
     },

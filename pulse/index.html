@@ -57,7 +57,7 @@ html[lang="fa"] body,html[lang="fa"] h1,html[lang="fa"] h2,html[lang="fa"] h3{fo
 <link rel="stylesheet" href="../assets/adland-universal-glass.css?v=20261110">
 <script defer src="../assets/adland-universal-motion.js?v=20261110"></script>
 <link rel="stylesheet" href="../assets/adland-signature.css?v=20261202-brand1">
-<link rel="stylesheet" href="../assets/adland-brand-system-2026.css?v=20261205-brand15" data-adland-brand-system="2026">
+<link rel="stylesheet" href="../assets/adland-brand-system-2026.css?v=20261205-brand16" data-adland-brand-system="2026">
 </head><body>
 <div id="boot"><div class="boot-grid"></div><div class="boot-card"><img alt="AdLand Studio logo" src="../assets/logo/adland-logo-transparent.png"><small>ADLAND STUDIO</small><b>LOADING <span id="bootN">00</span>%</b><i><em></em></i></div></div>
 <nav class="top"><a class="brand" href="../"><span data-seo-product-logo="1"><img alt="AdLand Studio logo" src="../assets/logo/adland-logo-transparent.png"></span><div><b>PULSE</b><small>TELEMETRY / SYSTEM / SIGNAL</small></div></a><div class="nav"><a href="../" data-fa="استودیو" data-en="Studio">استودیو</a><a href="#features" data-fa="امکانات" data-en="Features">امکانات</a><a href="#download" data-fa="دانلود" data-en="Download">دانلود</a><button id="lang">FA → EN</button><button id="sound">SFX ON</button></div></nav>
@@ -102,5 +102,5 @@ qa('.feature').forEach((x,i)=>x.style.setProperty('--i',i));
 </style>
 <script>
 (()=>{const o=document.getElementById('siteIntro');if(!o)return;let done=false,p=0,start=performance.now();const fill=document.getElementById('siFill'),pct=document.getElementById('siPct'),txt=document.getElementById('siText');function exit(){if(done)return;done=true;o.style.opacity='0';o.style.visibility='hidden';setTimeout(()=>o.remove(),750)}if(sessionStorage.getItem('adland-site-intro-v3')==='1'||matchMedia('(prefers-reduced-motion:reduce)').matches){exit();return}function loop(t){if(done)return;p=Math.min(100,Math.floor((t-start)/15));fill.style.width=p+'%';pct.textContent=String(p).padStart(2,'0');txt.textContent=p<35?'STARTING EXPERIENCE ENGINE':p<70?'CALIBRATING INTERFACE':'READY';if(p>=100){sessionStorage.setItem('adland-site-intro-v3','1');setTimeout(exit,150)}else requestAnimationFrame(loop)}requestAnimationFrame(loop);setTimeout(()=>{if(!done){fill.style.width='100%';pct.textContent='100';txt.textContent='READY';exit()}},1900)})();
-</script><script defer src="../assets/adland-language.js?v=20261205-lang1"></script><script defer src="../assets/adland-ecosystem.js?v=20261205-eco5"></script><script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
+</script><script defer src="../assets/adland-language.js?v=20261205-lang1"></script><script defer src="../assets/adland-ecosystem.js?v=20261205-eco6"></script><script defer src="../assets/adland-signature.js?v=20261202-brand1"></script>
 </body></html>
