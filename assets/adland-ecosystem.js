@@ -4,7 +4,7 @@
   const TG='https://t.me/Arad_unk';
   const BALE='https://ble.ir/AdLandStudio';
   const products={
-    'ai-tools':{name:'AdLand AI Tools',fa:'ابزارهای هوش مصنوعی AdLand',kind:'web',version:'0.1.0',file:'AdLand-AI-Tools'},
+    'ai-tools':{name:'AdLand AI Tools',fa:'ابزارهای هوش مصنوعی AdLand',kind:'web',version:'0.1.0',macVersion:'1.0.0',file:'AdLand-AI-Tools'},
     nexus:{name:'Nexus',fa:'Nexus',version:'1.4.4',file:'AdLand-Nexus'},
     canvas:{name:'Canvas',fa:'Canvas',version:'1.1.1',file:'AdLand-Canvas'},
     pulse:{name:'Pulse',fa:'Pulse',version:'1.0.3',file:'AdLand-Pulse'},
@@ -16,10 +16,10 @@
     echo:{name:'Echo',fa:'Echo',version:'1.0.0',file:'AdLand-Echo'},
     relay:{name:'Relay',fa:'Relay',version:'1.0.0',file:'AdLand-Relay'},
     orbit:{name:'Orbit',fa:'Orbit',version:'1.0.2',file:'AdLand-Orbit'},
-    anidiary:{name:'AniDiary',fa:'AniDiary',version:'1.0.0',file:'AniDiary'},
-    roshd:{name:'Roshd',fa:'رشد',version:'1.0.1',file:'Roshd'},
-    face2face:{name:'Face2Face',fa:'Face2Face',version:'1.2.0',file:'Face2Face'},
-    keepkit:{name:'KeepKit',fa:'خزانه شخصی آفلاین',kind:'utility',version:'1.0.0',file:'KeepKit'}
+    anidiary:{name:'AniDiary',fa:'AniDiary',kind:'utility',version:'1.0.0'},
+    roshd:{name:'Roshd',fa:'رشد',kind:'education',version:'1.0.1'},
+    face2face:{name:'Face2Face',fa:'Face2Face',version:'1.2.0'},
+    keepkit:{name:'KeepKit',fa:'خزانه شخصی آفلاین',kind:'utility',version:'1.0.0'}
   };
   const path=location.pathname.split('/').filter(Boolean);
   const slug=path[path.length-1]&&path[path.length-1]!=='index.html'?path[path.length-1]:(path[path.length-2]||'home');
@@ -105,7 +105,17 @@
 
     `;document.head.appendChild(s);
   }
-  function setLocalized(scope=document){const l=lang();scope.querySelectorAll?.('[data-fa][data-en]').forEach(el=>el.innerHTML=l==='fa'?el.dataset.fa:el.dataset.en);scope.querySelectorAll?.('[data-fa-placeholder][data-en-placeholder]').forEach(el=>el.placeholder=l==='fa'?el.dataset.faPlaceholder:el.dataset.enPlaceholder);const title=scope.querySelector?.('[data-al-support-title]');if(title)title.textContent=text('پشتیبانی AdLand','AdLand Support Center')}
+  function setLocalizedValue(el,value){
+    // Keep counters, status badges and inline controls inside translated elements.
+    if(!el.children.length){el.innerHTML=value;return;}
+    const template=document.createElement('template');
+    template.innerHTML=value;
+    const label=template.content.textContent||'';
+    const direct=[...el.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE);
+    if(direct.length){direct[0].nodeValue=label;direct.slice(1).forEach(node=>{node.nodeValue='';});}
+    else el.insertBefore(document.createTextNode(label),el.firstChild);
+  }
+  function setLocalized(scope=document){const l=lang();scope.querySelectorAll?.('[data-fa][data-en]').forEach(el=>setLocalizedValue(el,l==='fa'?el.dataset.fa:el.dataset.en));scope.querySelectorAll?.('[data-fa-placeholder][data-en-placeholder]').forEach(el=>el.placeholder=l==='fa'?el.dataset.faPlaceholder:el.dataset.enPlaceholder);const title=scope.querySelector?.('[data-al-support-title]');if(title)title.textContent=text('پشتیبانی AdLand','AdLand Support Center')}
   function support(){
     if(document.getElementById('al-support-launcher'))return;style();
     const launcher=document.createElement('button');launcher.id='al-support-launcher';launcher.type='button';launcher.innerHTML='<i></i><span data-fa="ارتباط با پشتیبانی" data-en="Contact support">ارتباط با پشتیبانی</span>';document.body.appendChild(launcher);
@@ -208,20 +218,69 @@
   function productPlatform(){
     if(!product)return;
     style();
+    const actionSelectors=[
+      '#download .actions','#download .heroActions',
+      '.hero .actions','.hero .heroActions','.heroBtns',
+      '.release .actions','.download .actions'
+    ];
+    const actions=actionSelectors
+      .map(selector=>document.querySelector(selector))
+      .find(node=>node && !node.closest('header,.top,.nav,.al-nav'));
     let anchor=document.querySelector('.hero-meta,.heroMeta');
-    const actions=document.querySelector('#download .actions,#download .heroActions,.hero .actions,.hero .heroActions,.release .actions,.actions');
-    if(!anchor&&actions){anchor=document.createElement('div');anchor.className='al-platform-anchor';actions.parentElement.appendChild(anchor)}
+    if(!anchor && actions){
+      anchor=document.createElement('div');
+      anchor.className='al-platform-anchor';
+      actions.parentElement.appendChild(anchor);
+    }
+
+    if(slug==='ai-tools'){
+      if(anchor){
+        let rail=anchor.querySelector('.al-platform-rail');
+        if(!rail){
+          rail=document.createElement('div');
+          rail.className='al-platform-rail';
+          rail.innerHTML=
+            '<div class="al-platform web live"><b><span class="al-dot"></span><span data-fa="نسخه وب · آماده استفاده" data-en="Web app · available">نسخه وب · آماده استفاده</span></b><small data-fa="مستقیماً در مرورگر · بدون نصب" data-en="Runs in your browser · no install">مستقیماً در مرورگر · بدون نصب</small></div>'+
+            '<div class="al-platform mac live"><b><span class="al-dot"></span><span data-fa="macOS · نسخه native منتشر شده" data-en="macOS · native edition available">macOS · نسخه native منتشر شده</span></b><small data-fa="Universal · Apple Silicon + Intel · v1.0.0" data-en="Universal · Apple Silicon + Intel · v1.0.0">Universal · Apple Silicon + Intel</small></div>';
+          anchor.appendChild(rail);
+        }
+        setLocalized(rail);
+      }
+      if(!document.getElementById('al-update-cockpit')){
+        const mount=document.querySelector('.hero')||document.querySelector('main');
+        if(mount){
+          const version=esc(product.macVersion||'1.0.0');
+          const file=esc(product.file);
+          const base='https://github.com/AradProgramming/AdLandSite/releases/download/mac-v'+version+'/';
+          const box=document.createElement('section');
+          box.id='al-update-cockpit';
+          box.className='al-update-cockpit al-web-update-cockpit';
+          box.innerHTML=
+            '<div class="al-update-head"><div><small class="al-update-kicker">ADLAND / DELIVERY</small><h3 data-fa="نسخه وب و نسخه مک" data-en="Web and macOS editions">نسخه وب و نسخه مک</h3><p data-fa="ابزارها در مرورگر بدون نصب در دسترس‌اند؛ نسخه native مک نیز برای Apple Silicon و Intel منتشر شده است." data-en="The utilities are available in your browser with no install. A native macOS build is also published for Apple Silicon and Intel.">ابزارها در مرورگر بدون نصب در دسترس‌اند؛ نسخه native مک نیز برای Apple Silicon و Intel منتشر شده است.</p></div><div class="al-update-version"><small>macOS</small><b>v'+version+'</b></div></div>'+
+            '<div class="al-update-grid al-web-update-grid"><div class="al-update-os"><div class="al-update-os-head"><span class="al-update-os-icon">⌘</span><div><strong>macOS Universal</strong><small>Apple Silicon + Intel</small></div></div><div class="al-update-actions"><a class="al-update-btn primary" href="'+base+file+'-'+version+'-universal.dmg" target="_blank" rel="noopener noreferrer" data-fa="دانلود DMG مک" data-en="Download macOS DMG">دانلود DMG مک</a><a class="al-update-btn" href="'+base+file+'-'+version+'-universal.zip" target="_blank" rel="noopener noreferrer" data-fa="دانلود ZIP مک" data-en="Download macOS ZIP">دانلود ZIP مک</a></div></div><div class="al-update-os"><div class="al-update-os-head"><span class="al-update-os-icon">◎</span><div><strong>Web</strong><small>Browser · no installation</small></div></div><div class="al-update-actions"><a class="al-update-btn primary" href="#workspace" data-fa="باز کردن ابزارها" data-en="Open web tools">باز کردن ابزارها</a></div></div></div>'+
+            '<div class="al-update-foot" data-fa="نسخه وب و نسخه native مک دو مسیر جدا هستند؛ این صفحه، نسخه وب را اجرا می‌کند." data-en="The web app and native macOS app are separate delivery targets; this page runs the web edition.">نسخه وب و نسخه native مک دو مسیر جدا هستند؛ این صفحه، نسخه وب را اجرا می‌کند.</div>';
+          mount.insertAdjacentElement('afterend',box);
+          setLocalized(box);
+        }
+      }
+      return;
+    }
+    if(!product.file)return;
+
     if(anchor){
       let rail=anchor.querySelector('.al-platform-rail');
       if(!rail){
         rail=document.createElement('div');
         rail.className='al-platform-rail';
-        rail.innerHTML='<div class="al-platform live"><b><span class="al-dot"></span><span data-fa="Windows 10 / 11 · x64" data-en="Windows 10 / 11 · x64">Windows 10 / 11 · x64</span></b><small data-fa="نسخه دسکتاپ آماده است" data-en="Desktop release is live">نسخه دسکتاپ آماده است</small></div><div class="al-platform mac live"><b><span class="al-dot"></span><span data-fa="macOS · نسخه native منتشر شد" data-en="macOS · native edition is live">macOS · نسخه native منتشر شد</span></b><small data-fa="Apple Silicon + Intel · Universal" data-en="Apple Silicon + Intel · Universal">Apple Silicon + Intel · Universal</small></div>';
+        rail.innerHTML=
+          '<div class="al-platform live"><b><span class="al-dot"></span><span data-fa="Windows 10 / 11 · x64" data-en="Windows 10 / 11 · x64">Windows 10 / 11 · x64</span></b><small data-fa="نسخه دسکتاپ منتشر شده" data-en="Windows desktop release available">نسخه دسکتاپ منتشر شده</small></div>'+
+          '<div class="al-platform mac live"><b><span class="al-dot"></span><span data-fa="macOS · نسخه native منتشر شده" data-en="macOS · native edition available">macOS · نسخه native منتشر شده</span></b><small data-fa="Apple Silicon + Intel · Universal" data-en="Apple Silicon + Intel · Universal">Apple Silicon + Intel · Universal</small></div>';
         anchor.appendChild(rail);
       }
       setLocalized(rail);
     }
-    if(actions&&product.file){
+
+    if(actions){
       let b=actions.querySelector('.al-mac-action');
       if(!b){b=document.createElement('a');b.className='al-mac-action';actions.appendChild(b)}
       b.classList.remove('disabled');
@@ -239,27 +298,22 @@
       z.textContent=text('ZIP · macOS','ZIP · macOS');
       z.title=text('نسخه ZIP برای macOS','ZIP package for macOS');
     }
-    if(product.file && !document.getElementById('al-update-cockpit')){
-      const downloadHost=document.querySelector('#download,.download,.release,.panel');
+
+    if(!document.getElementById('al-update-cockpit')){
+      const downloadHost=document.querySelector('#download,.download,.release');
       const mount=downloadHost||actions?.parentElement||document.querySelector('.hero');
       if(mount){
-        const box=document.createElement('section');box.id='al-update-cockpit';box.className='al-update-cockpit';
         const version=product.version||'1.0.0';
-        const win=actions?.querySelector('a[href*="Setup.exe"],a[href*="setup"],a[href*="installer"]');
-        const release=actions?.querySelector('a[href*="/releases/"]');
-        const winHref=win?.href||release?.href||'';
-        const relHref=release?.href||('https://github.com/AradProgramming/AdLandSite/releases');
+        const win=actions?.querySelector('a[href$=".exe"],a[href*="Setup.exe"],a[href*="setup"],a[href*="installer"]');
+        const release=[...(actions?.querySelectorAll('a[href]')||[])].find(link=>/release/i.test(link.textContent||''));
+        const winHref=win?.href||'';
+        const relHref=release?.href||'https://github.com/AradProgramming/AdLandSite/releases';
+        const box=document.createElement('section');
+        box.id='al-update-cockpit';
+        box.className='al-update-cockpit';
         box.innerHTML='<div class="al-update-head"><div><small class="al-update-kicker">ADLAND UPDATE CENTER</small><h3 data-fa="آپدیت همین‌جاست." data-en="Your update, in one place.">آپدیت همین‌جاست.</h3><p data-fa="نسخهٔ فعلی و دریافت Windows و macOS را یک‌جا گذاشتیم؛ دیگه لازم نیست بین چند لینک بگردی." data-en="Current version plus Windows and macOS downloads are grouped here, so you do not have to hunt through several links.">نسخهٔ فعلی و دریافت Windows و macOS را یک‌جا گذاشتیم؛ دیگه لازم نیست بین چند لینک بگردی.</p></div><div class="al-update-version"><small>VERSION</small><b>v'+esc(version)+'</b></div></div><div class="al-update-grid"><div class="al-update-os"><div class="al-update-os-head"><span class="al-update-os-icon">▣</span><div><strong>Windows</strong><small>10 / 11 · x64</small></div></div><div class="al-update-actions">'+(winHref?'<a class="al-update-btn primary" href="'+esc(winHref)+'" target="_blank" rel="noopener noreferrer" data-fa="دریافت Windows" data-en="Download Windows">دریافت Windows</a>':'<span class="al-update-btn" data-fa="لینک نصب بالا" data-en="Installer link above">لینک نصب بالا</span>')+'<a class="al-update-btn" href="'+esc(relHref)+'" target="_blank" rel="noopener noreferrer" data-fa="Release ↗" data-en="Release ↗">Release ↗</a></div></div><div class="al-update-os"><div class="al-update-os-head"><span class="al-update-os-icon">⌘</span><div><strong>macOS</strong><small>Universal · Apple Silicon + Intel</small></div></div><div class="al-update-actions"><a class="al-update-btn primary" href="'+macAsset(product.file)+'.dmg" target="_blank" rel="noopener noreferrer" data-fa="DMG مک" data-en="macOS DMG">DMG مک</a><a class="al-update-btn" href="'+macAsset(product.file)+'.zip" target="_blank" rel="noopener noreferrer" data-fa="ZIP مک" data-en="macOS ZIP">ZIP مک</a></div></div></div><div class="al-update-foot" data-fa="این پنل لینک‌های انتشار فعلی سایت را جمع می‌کند. جزئیات بعضی قابلیت‌های محلی ممکن است بین دو سیستم‌عامل فرق داشته باشد." data-en="This panel groups the current release links wired into the site. Some local features can still differ between operating systems.">این پنل لینک‌های انتشار فعلی سایت را جمع می‌کند. جزئیات بعضی قابلیت‌های محلی ممکن است بین دو سیستم‌عامل فرق داشته باشد.</div>';
-        mount.insertAdjacentElement('afterend',box);setLocalized(box);
-      }
-    }
-        if(slug==='ai-tools'){
-      const meta=document.querySelector('.heroMeta,.hero-meta');
-      if(meta&&!meta.querySelector('.al-web-mac-live')){
-        const s=document.createElement('span');
-        s.className='pill al-web-mac-live';
-        s.textContent='⌘ macOS / Web · LIVE';
-        meta.appendChild(s);
+        mount.insertAdjacentElement('afterend',box);
+        setLocalized(box);
       }
     }
   }
@@ -281,9 +335,15 @@
           const bottom=card.querySelector('.appBottom');
           if(bottom)bottom.parentElement.insertBefore(row,bottom); else card.appendChild(row);
         }
-        row.innerHTML='<span class="al-card-platform">Windows 10/11 · x64</span><a class="al-card-platform mac mac-download" href="'+macAsset(file)+'.dmg" target="_blank" rel="noopener noreferrer">⌘ macOS · '+esc(text('DMG','DMG'))+'</a>';
-        const version=card.querySelector('.version');
-        if(version&&/WINDOWS/i.test(version.textContent||'')) version.textContent='WINDOWS + macOS · UNIVERSAL';
+        if(meta.kind==='web'){
+          row.innerHTML='<span class="al-card-platform web">WEB APP · BROWSER</span><a class="al-card-platform mac mac-download" href="'+macAsset(file)+'.dmg" target="_blank" rel="noopener noreferrer">⌘ macOS · '+esc(text('DMG','DMG'))+'</a>';
+          const version=card.querySelector('.version');
+          if(version&&/WINDOWS/i.test(version.textContent||'')) version.textContent='WEB + macOS';
+        }else{
+          row.innerHTML='<span class="al-card-platform">Windows 10/11 · x64</span><a class="al-card-platform mac mac-download" href="'+macAsset(file)+'.dmg" target="_blank" rel="noopener noreferrer">⌘ macOS · '+esc(text('DMG','DMG'))+'</a>';
+          const version=card.querySelector('.version');
+          if(version&&/WINDOWS/i.test(version.textContent||'')) version.textContent='WINDOWS + macOS · UNIVERSAL';
+        }
       });
     }
     const anchor=document.querySelector('#apps .appsGrid')||grid;
@@ -291,7 +351,7 @@
       const p=document.createElement('div');
       p.id='al-mac-panel';
       p.className='al-mac-panel live';
-      p.innerHTML='<div class="al-release-live"><span class="al-live-dot"></span><strong data-fa="macOS LIVE" data-en="macOS LIVE">macOS LIVE</strong><span>mac-v1.0.0</span></div><h3 data-fa="نسخه مک اکوسیستم AdLand منتشر شد." data-en="The AdLand macOS ecosystem is now live.">نسخه مک اکوسیستم AdLand منتشر شد.</h3><p data-fa="نسخه Universal همهٔ ۱۴ محصول/ابزار AdLand اکنون برای Mac با پردازنده‌های Apple Silicon و Intel آماده دانلود است. هر کارت محصول لینک مستقیم DMG دارد و فایل ZIP هم از صفحهٔ Release در دسترس است." data-en="The Universal build of all 14 AdLand products and tools is now available for Macs with Apple Silicon and Intel. Every product card has a direct DMG download, with ZIP packages also available from the release page.">نسخه Universal همهٔ ۱۴ محصول/ابزار AdLand اکنون برای Mac با پردازنده‌های Apple Silicon و Intel آماده دانلود است. هر کارت محصول لینک مستقیم DMG دارد و فایل ZIP هم از صفحهٔ Release در دسترس است.</p><div class="al-mac-meta"><span class="al-mac-pill">Apple Silicon</span><span class="al-mac-pill">Intel Mac</span><span class="al-mac-pill" data-fa="Universal · نسخه ۱.۰.۰" data-en="Universal · v1.0.0">Universal · نسخه ۱.۰.۰</span></div><div class="al-release-actions"><a class="al-release-btn primary" href="'+MAC_RELEASE_URL+'" target="_blank" rel="noopener noreferrer" data-fa="مشاهده Release ↗" data-en="Open Release ↗">مشاهده Release ↗</a><span class="al-release-note" data-fa="DMG مستقیم از کارت هر محصول" data-en="Direct DMG from every product card">DMG مستقیم از کارت هر محصول</span></div>';
+      p.innerHTML='<div class="al-release-live"><span class="al-live-dot"></span><strong data-fa="macOS LIVE" data-en="macOS LIVE">macOS LIVE</strong><span>mac-v1.0.0</span></div><h3 data-fa="نسخه مک اکوسیستم AdLand منتشر شد." data-en="The AdLand macOS ecosystem is now live.">نسخه مک اکوسیستم AdLand منتشر شد.</h3><p data-fa="نسخه Universal هر ۱۲ محصول/ابزار دارای نسخه مک اکنون برای Mac با پردازنده‌های Apple Silicon و Intel آماده دانلود است. هر کارت محصول لینک مستقیم DMG دارد و فایل ZIP هم از صفحهٔ Release در دسترس است." data-en="The Universal build of all 12 AdLand products and tools is now available for Macs with Apple Silicon and Intel. Every product card has a direct DMG download, with ZIP packages also available from the release page.">نسخه Universal هر ۱۲ محصول/ابزار دارای نسخه مک اکنون برای Mac با پردازنده‌های Apple Silicon و Intel آماده دانلود است. هر کارت محصول لینک مستقیم DMG دارد و فایل ZIP هم از صفحهٔ Release در دسترس است.</p><div class="al-mac-meta"><span class="al-mac-pill">Apple Silicon</span><span class="al-mac-pill">Intel Mac</span><span class="al-mac-pill" data-fa="Universal · نسخه ۱.۰.۰" data-en="Universal · v1.0.0">Universal · نسخه ۱.۰.۰</span></div><div class="al-release-actions"><a class="al-release-btn primary" href="'+MAC_RELEASE_URL+'" target="_blank" rel="noopener noreferrer" data-fa="مشاهده Release ↗" data-en="Open Release ↗">مشاهده Release ↗</a><span class="al-release-note" data-fa="DMG مستقیم از کارت هر محصول" data-en="Direct DMG from every product card">DMG مستقیم از کارت هر محصول</span></div>';
       anchor.insertAdjacentElement('afterend',p);
       setLocalized(p);
     }
@@ -308,7 +368,14 @@
     }
   }
   function activateMac(){}
-  function adminFeed(){if(document.querySelector('script[data-al-admin]'))return;const s=document.createElement('script');s.src=new URL('../assets/adland-admin.js',document.currentScript?.src||location.href).href;s.defer=true;s.dataset.alAdmin='1';document.head.appendChild(s)}
+  function adminFeed(){
+    if(document.querySelector('script[data-al-admin]'))return;
+    const ecosystemScript=[...document.scripts].find(el=>/adland-ecosystem\.js(?:\?|$)/.test(el.src));
+    const assetsBase=ecosystemScript?new URL('.',ecosystemScript.src):new URL('/AdLandSite/assets/',location.origin);
+    const script=document.createElement('script');
+    script.src=new URL('adland-admin.js?v=20261205-admin3',assetsBase).href;
+    script.defer=true;script.dataset.alAdmin='1';document.head.appendChild(script);
+  }
     function globalShortcuts(){
     if(window.__alShortcutsBound)return;window.__alShortcutsBound=true;
     addEventListener('keydown',e=>{
@@ -341,6 +408,6 @@
   }
 
 function installUniversalMotion(){const source=[...document.scripts].find(s=>/adland-ecosystem\.js(?:\?|$)/.test(s.src));if(!source)return;const base=new URL('.',source.src);if(!document.querySelector('link[data-adland-universal-glass]')){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('adland-universal-glass.css?v=20261110',base).href;link.dataset.adlandUniversalGlass='1';document.head.appendChild(link)}if(!document.querySelector('script[data-adland-universal-motion]')){const script=document.createElement('script');script.src=new URL('adland-universal-motion.js?v=20261110',base).href;script.defer=true;script.dataset.adlandUniversalMotion='1';document.head.appendChild(script)}}
-function sync(){installUniversalMotion();iconIntegrity();setLocalized();experience();globalShortcuts();productPlatform();homeMac();heroHome();upgradeUniverse();adminFeed();activateMac()}
+function sync(){installUniversalMotion();iconIntegrity();setLocalized();experience();globalShortcuts();productPlatform();homeMac();heroHome();adminFeed();activateMac()}
   document.addEventListener('adland:language',sync);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{support();sync()});else{support();sync()}
 })();
